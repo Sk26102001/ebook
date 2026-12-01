@@ -238,7 +238,7 @@ export default function HomePage() {
                   />
                 )}
                 {currentSlide.showTextOverlay !== false && (
-                  <div className="absolute inset-0 " />
+                  <div className="absolute inset-0 bg-gradient-to-b sm:bg-gradient-to-r from-slate-950/70 via-slate-950/40 to-slate-950/20 sm:to-transparent" />
                 )}
               </motion.div>
             </AnimatePresence>
@@ -251,9 +251,9 @@ export default function HomePage() {
                 aria-label={currentSlide.title || 'Promotional Banner'}
               />
             ) : (
-              <div className="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-                  <div className="lg:col-span-7 space-y-6">
+              <div className="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                  <div className="lg:col-span-7 space-y-5 sm:space-y-6">
                     <AnimatePresence mode="wait">
                       <motion.div
                         key={currentSlide.id}
@@ -261,20 +261,20 @@ export default function HomePage() {
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -10 }}
                         transition={{ duration: 0.35 }}
-                        className="space-y-5"
+                        className="space-y-4 sm:space-y-5"
                       >
-                        <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-[1.12] text-white drop-shadow-sm">
+                        <h1 className="font-display text-[26px] sm:text-4xl lg:text-5xl font-bold tracking-tight leading-[1.15] text-white drop-shadow-md">
                           {currentSlide.title}
                         </h1>
 
-                        <p className="text-base sm:text-lg text-white/95 max-w-2xl leading-relaxed font-medium">
+                        <p className="text-sm sm:text-lg text-white/95 max-w-2xl leading-relaxed font-medium drop-shadow-xs">
                           {currentSlide.subtitle}
                         </p>
 
-                        <div className="flex flex-wrap items-center gap-3 pt-1">
+                        <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-1">
                           <Link
                             to={currentSlide.ctaLink || '/ebooks'}
-                            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 text-sm font-extrabold shadow-lg shadow-slate-950/20 transition-all"
+                            className="inline-flex items-center justify-center gap-2 px-6 py-3 sm:px-7 sm:py-3.5 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 text-sm font-extrabold shadow-lg shadow-slate-950/20 transition-all"
                           >
                             {currentSlide.ctaText || 'Explore Coloring PDFs'}
                             <ArrowRight className="w-4 h-4" />
@@ -282,7 +282,7 @@ export default function HomePage() {
                           {currentSlide.secondaryCtaText && (
                             <Link
                               to={currentSlide.secondaryCtaLink || '/ebooks?maxPrice=199'}
-                              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white/20 hover:bg-white/30 border-2 border-white/40 text-white text-sm font-extrabold backdrop-blur-xs transition-all"
+                              className="inline-flex items-center justify-center gap-2 px-6 py-3 sm:py-3.5 rounded-full bg-slate-900/50 hover:bg-slate-900/65 border-2 border-white/60 text-white text-sm font-extrabold backdrop-blur-xs transition-all"
                             >
                               {currentSlide.secondaryCtaText}
                             </Link>
@@ -410,16 +410,16 @@ export default function HomePage() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5">
           {displayCategories.map((cat) => {
             const count = publishedEbooks.filter((b) => b.categoryId === cat.id).length;
             return (
               <Link
                 key={cat.id}
                 to={`/ebooks?category=${cat.id}`}
-                className="group relative rounded-3xl overflow-hidden border-2 border-amber-200/80 hover:border-cyan-300 bg-white shadow-card hover:shadow-card-hover transition-all"
+                className="group relative rounded-2xl sm:rounded-3xl overflow-hidden border-2 border-amber-200/80 hover:border-cyan-300 bg-white shadow-card hover:shadow-card-hover transition-all"
               >
-                <div className="h-36 sm:h-40 overflow-hidden bg-sky-50 relative">
+                <div className="h-28 sm:h-40 overflow-hidden bg-sky-50 relative">
                   <img
                     src={cat.image}
                     alt={cat.name}
@@ -427,14 +427,14 @@ export default function HomePage() {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-900/15 via-transparent to-transparent pointer-events-none" />
                 </div>
-                <div className="p-4 flex items-center justify-between gap-2">
+                <div className="p-3 sm:p-4 flex items-center justify-between gap-2">
                   <div className="min-w-0">
-                    <h3 className="font-display text-sm sm:text-base font-bold text-slate-900 truncate group-hover:text-cyan-700 transition-colors">
+                    <h3 className="font-display text-xs sm:text-base font-bold text-slate-900 truncate group-hover:text-cyan-700 transition-colors">
                       {cat.name}
                     </h3>
-                    <p className="text-xs font-semibold text-slate-500 mt-0.5">{count} Printable PDFs</p>
+                    <p className="text-[11px] sm:text-xs font-semibold text-slate-500 mt-0.5">{count} Printable PDFs</p>
                   </div>
-                  <span className="w-8 h-8 rounded-full bg-amber-100 group-hover:bg-cyan-600 group-hover:text-white text-amber-900 flex items-center justify-center shrink-0 transition-colors">
+                  <span className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-amber-100 group-hover:bg-cyan-600 group-hover:text-white text-amber-900 flex items-center justify-center shrink-0 transition-colors">
                     <ArrowRight className="w-3.5 h-3.5" />
                   </span>
                 </div>
@@ -445,15 +445,15 @@ export default function HomePage() {
       </section>
 
       {/* 2B. LITTLE ARTISTS DRAWING & COLORING BOOK CARTOON SHOWCASE */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12">
-        <div className="rounded-3xl bg-gradient-to-br from-amber-50 via-[#FFFDF7] to-cyan-50 border-2 border-amber-200/90 shadow-card overflow-hidden p-6 sm:p-8 lg:p-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-12">
+        <div className="rounded-3xl bg-gradient-to-br from-amber-50 via-[#FFFDF7] to-cyan-50 border-2 border-amber-200/90 shadow-card overflow-hidden p-5 sm:p-8 lg:p-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center">
             <div className="lg:col-span-6 relative">
               <div className="relative rounded-3xl overflow-hidden border-4 border-white shadow-xl bg-amber-50">
                 <img
                   src={kidsDrawingHeroImg}
                   alt="Happy cartoon child coloring and drawing inside an open sketchbook"
-                  className="w-full h-72 sm:h-80 lg:h-[340px] object-cover"
+                  className="w-full h-56 sm:h-80 lg:h-[340px] object-cover"
                 />
                 <span className="absolute top-3.5 left-3.5 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/95 border border-amber-200 text-amber-900 text-xs font-extrabold shadow-sm">
                   <Palette className="w-3.5 h-3.5 text-brand-600" />
@@ -770,13 +770,13 @@ export default function HomePage() {
       </section>
 
       {/* 10. NEWSLETTER */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14">
-        <div className="rounded-3xl bg-gradient-to-r from-cyan-600 via-teal-500 to-indigo-600 text-white p-8 sm:p-12 flex flex-col lg:flex-row items-center justify-between gap-8 shadow-xl border-2 border-cyan-300/40">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-14">
+        <div className="rounded-3xl bg-gradient-to-r from-cyan-600 via-teal-500 to-indigo-600 text-white p-6 sm:p-10 lg:p-12 flex flex-col lg:flex-row items-center justify-between gap-6 sm:gap-8 shadow-xl border-2 border-cyan-300/40">
           <div className="max-w-xl">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 text-xs font-extrabold uppercase tracking-wider text-amber-200">
               <Mail className="w-4 h-4" /> Weekly Kids Activity Club
             </span>
-            <h2 className="font-display text-2xl sm:text-3xl font-bold mt-3">
+            <h2 className="font-display text-xl sm:text-3xl font-bold mt-3">
               Get Free Printable Coloring Pages &amp; Family Coupons
             </h2>
             <p className="text-sm text-cyan-50 mt-2 leading-relaxed font-medium">

@@ -176,7 +176,7 @@ export default function CartPage() {
           </div>
 
           {/* Order Summary + Coupon Box */}
-          <div className="lg:col-span-4 space-y-5 sticky top-36">
+          <div className="lg:col-span-4 space-y-5 lg:sticky lg:top-36">
             {/* Coupon Box */}
             <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
               <div className="flex items-center gap-2 mb-3">
@@ -215,11 +215,11 @@ export default function CartPage() {
                       value={couponInput}
                       onChange={(e) => setCouponInput(e.target.value.toUpperCase())}
                       placeholder="Enter code (e.g. READ20)"
-                      className="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold uppercase placeholder:normal-case focus:outline-none focus:border-brand-500"
+                      className="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold uppercase placeholder:normal-case focus:outline-none focus:border-brand-500"
                     />
                     <button
                       type="submit"
-                      className="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-brand-600 text-white text-xs font-bold transition-colors"
+                      className="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-brand-600 text-white text-xs font-bold transition-colors shrink-0"
                     >
                       Apply
                     </button>

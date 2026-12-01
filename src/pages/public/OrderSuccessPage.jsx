@@ -25,7 +25,7 @@ export default function OrderSuccessPage() {
     }
   }
 
-  const order = orders.find((o) => o.id === orderId) || orders[0];
+  const order = orders.find((o) => o.id === orderId);
 
   if (!order) {
     return (

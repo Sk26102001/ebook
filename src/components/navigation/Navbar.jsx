@@ -88,9 +88,9 @@ export default function Navbar() {
 
       {/* Main Header */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="h-16 sm:h-[72px] flex items-center justify-between gap-3 sm:gap-6">
+        <div className="h-16 sm:h-[72px] flex items-center justify-between gap-2 sm:gap-6">
           {/* Mobile menu toggle + Brand */}
-          <div className="flex items-center gap-2.5 min-w-0">
+          <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
@@ -99,10 +99,10 @@ export default function Navbar() {
             >
               <Menu className="w-5 h-5" />
             </button>
-            <Link to="/" className="flex items-center gap-2.5 group min-w-0">
-              <BrandLogo className="w-10 h-10 sm:w-11 sm:h-11 rounded-full shadow-sm ring-2 ring-amber-200 group-hover:scale-105 group-hover:rotate-3 transition-transform" />
+            <Link to="/" className="flex items-center gap-2 sm:gap-2.5 group min-w-0">
+              <BrandLogo className="w-9 h-9 sm:w-11 sm:h-11 rounded-full shadow-sm ring-2 ring-amber-200 group-hover:scale-105 group-hover:rotate-3 transition-transform shrink-0" />
               <div className="min-w-0">
-                <span className="font-display text-sm sm:text-base lg:text-lg font-bold tracking-tight text-slate-900 block leading-tight truncate max-w-[145px] sm:max-w-[270px] lg:max-w-[300px] xl:max-w-none">
+                <span className="font-display text-[13px] sm:text-base lg:text-lg font-bold tracking-tight text-slate-900 block leading-tight line-clamp-2 sm:line-clamp-1 max-w-[175px] sm:max-w-[270px] lg:max-w-[300px] xl:max-w-none">
                   {settings.siteName || 'Educational Downloadable Ebook'}
                 </span>
                 <span className="hidden sm:block text-[10px] font-extrabold uppercase tracking-widest text-cyan-600 mt-0.5">

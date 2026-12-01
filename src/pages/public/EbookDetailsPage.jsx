@@ -199,12 +199,12 @@ export default function EbookDetailsPage() {
       />
 
       {/* Main Product Showcase */}
-      <div className="mt-6 bg-white rounded-3xl border-2 border-amber-200/80 p-6 sm:p-10 shadow-card grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+      <div className="mt-5 sm:mt-6 bg-white rounded-3xl border-2 border-amber-200/80 p-4 sm:p-8 lg:p-10 shadow-card grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12">
         {/* Left: Cover Column */}
         <div className="lg:col-span-5 flex flex-col items-center">
-          <div className="relative w-full max-w-sm rounded-3xl bg-gradient-to-br from-sky-50 via-amber-50/70 to-rose-50/70 border-2 border-amber-200/70 p-8 flex items-center justify-center">
+          <div className="relative w-full max-w-sm rounded-3xl bg-gradient-to-br from-sky-50 via-amber-50/70 to-rose-50/70 border-2 border-amber-200/70 pt-14 pb-7 px-5 sm:pt-16 sm:pb-10 sm:px-8 flex items-center justify-center">
             {book.discountPercent > 0 && (
-              <span className="absolute top-4 left-4 px-3.5 py-1 rounded-full bg-gradient-to-r from-brand-500 to-orange-500 text-white text-xs font-extrabold shadow-sm">
+              <span className="absolute top-3.5 left-3.5 sm:top-4 sm:left-4 z-20 px-3.5 py-1 rounded-full bg-gradient-to-r from-brand-500 to-orange-500 text-white text-xs font-extrabold shadow-sm">
                 SAVE {book.discountPercent}%
               </span>
             )}
@@ -212,7 +212,7 @@ export default function EbookDetailsPage() {
               type="button"
               onClick={handleWishlist}
               aria-label="Toggle wishlist"
-              className={`absolute top-4 right-4 w-10 h-10 rounded-full flex items-center justify-center border-2 transition-colors ${wishlisted
+              className={`absolute top-3.5 right-3.5 sm:top-4 sm:right-4 z-20 w-10 h-10 rounded-full flex items-center justify-center border-2 transition-colors ${wishlisted
                 ? 'bg-rose-50 border-rose-300 text-brand-600'
                 : 'bg-white border-amber-200 text-slate-500 hover:text-brand-600'
                 }`}
@@ -220,7 +220,7 @@ export default function EbookDetailsPage() {
               <Heart className={`w-5 h-5 ${wishlisted ? 'fill-brand-600' : ''}`} />
             </button>
 
-            <div className="w-56 sm:w-64 aspect-[3/4] rounded-2xl overflow-hidden shadow-book book-spine-effect bg-white ring-4 ring-white/80">
+            <div className="w-48 sm:w-64 aspect-[3/4] rounded-2xl overflow-hidden shadow-book book-spine-effect bg-white ring-4 ring-white/80">
               <img
                 src={book.coverImage}
                 alt={book.title}
@@ -312,11 +312,11 @@ export default function EbookDetailsPage() {
           </div>
 
           {/* Action Buttons */}
-          <div className="mt-6 flex flex-wrap items-center gap-3">
+          <div className="mt-6 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
             {isPurchased ? (
               <Link
                 to="/account/downloads"
-                className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-extrabold shadow-md transition-colors"
+                className="w-full sm:w-auto sm:flex-initial inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-extrabold shadow-md transition-colors"
               >
                 <Check className="w-5 h-5" />
                 Already Purchased — Download PDF
@@ -326,7 +326,7 @@ export default function EbookDetailsPage() {
                 <button
                   type="button"
                   onClick={handleAddToCart}
-                  className={`flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-sm font-extrabold transition-colors ${inCart
+                  className={`w-full sm:w-auto sm:flex-initial inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-sm font-extrabold transition-colors ${inCart
                     ? 'bg-cyan-600 hover:bg-cyan-700 text-white'
                     : 'bg-white border-2 border-cyan-600 text-cyan-700 hover:bg-cyan-50'
                     }`}
@@ -337,7 +337,7 @@ export default function EbookDetailsPage() {
                 <button
                   type="button"
                   onClick={handleBuyNow}
-                  className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-gradient-to-r from-brand-500 to-rose-500 hover:from-brand-600 hover:to-rose-600 text-white text-sm font-extrabold shadow-lg shadow-rose-500/25 transition-all"
+                  className="w-full sm:w-auto sm:flex-initial inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-gradient-to-r from-brand-500 to-rose-500 hover:from-brand-600 hover:to-rose-600 text-white text-sm font-extrabold shadow-lg shadow-rose-500/25 transition-all"
                 >
                   <Zap className="w-4 h-4" />
                   Buy Printable PDF
@@ -348,13 +348,13 @@ export default function EbookDetailsPage() {
             <button
               type="button"
               onClick={handleWishlist}
-              className={`inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full border-2 text-sm font-bold transition-colors ${wishlisted
+              className={`w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full border-2 text-sm font-bold transition-colors ${wishlisted
                 ? 'border-rose-300 bg-rose-50 text-brand-700'
                 : 'border-amber-200 bg-white text-slate-700 hover:bg-amber-50'
                 }`}
             >
               <Heart className={`w-4 h-4 ${wishlisted ? 'fill-brand-600 text-brand-600' : ''}`} />
-              <span className="hidden sm:inline">{wishlisted ? 'Saved' : 'Wishlist'}</span>
+              <span>{wishlisted ? 'Saved in Wishlist' : 'Wishlist'}</span>
             </button>
           </div>
 

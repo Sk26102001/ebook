@@ -163,7 +163,7 @@ export default function CheckoutPage() {
             Simulated instant digital checkout — your e-books unlock immediately after placing the order.
           </p>
         </div>
-        <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold">
+        <span className="inline-flex self-start sm:self-auto shrink-0 items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold">
           <Lock className="w-3.5 h-3.5" /> Demo Secure Payment Flow
         </span>
       </div>

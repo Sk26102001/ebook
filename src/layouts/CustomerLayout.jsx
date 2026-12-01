@@ -87,39 +87,39 @@ export default function CustomerLayout() {
         noIndex
       />
       {/* Top Header */}
-      <header className="sticky top-0 z-30 bg-[#FFFDF7]/95 backdrop-blur-md border-b-2 border-amber-200/70 px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-        <div className="flex items-center gap-3">
+      <header className="sticky top-0 z-30 bg-[#FFFDF7]/95 backdrop-blur-md border-b-2 border-amber-200/70 px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4">
+        <div className="flex items-center gap-2 sm:gap-3 min-w-0">
           <button
             type="button"
             onClick={() => setSidebarOpen(true)}
-            className="lg:hidden p-2 rounded-xl text-slate-600 hover:bg-slate-100"
+            className="lg:hidden p-2 rounded-xl text-slate-600 hover:bg-slate-100 shrink-0"
             aria-label="Open account navigation"
           >
             <Menu className="w-5 h-5" />
           </button>
-          <Link to="/" className="flex items-center gap-2.5">
-            <BrandLogo className="w-9 h-9 rounded-full shadow-xs" />
-            <span className="font-extrabold text-slate-900 truncate max-w-[180px] sm:max-w-none">
+          <Link to="/" className="flex items-center gap-2 sm:gap-2.5 min-w-0">
+            <BrandLogo className="w-9 h-9 rounded-full shadow-xs shrink-0" />
+            <span className="text-[13px] sm:text-base font-extrabold text-slate-900 leading-tight line-clamp-2 sm:line-clamp-1 max-w-[175px] sm:max-w-none">
               Educational Downloadable Ebook
             </span>
           </Link>
-          <span className="hidden sm:inline-block text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600">
+          <span className="hidden sm:inline-block text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 shrink-0">
             Customer Dashboard
           </span>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
           <Link
             to="/ebooks"
-            className="hidden sm:inline-flex text-xs font-bold text-slate-600 hover:text-brand-600 px-3 py-2 rounded-xl hover:bg-slate-100"
+            className="hidden sm:inline-flex text-xs font-bold text-slate-600 hover:text-brand-600 px-3 py-2 rounded-xl hover:bg-slate-100 whitespace-nowrap"
           >
             Browse E-Books
           </Link>
           <Link
             to="/cart"
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-700 hover:bg-slate-50"
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-700 hover:bg-slate-50 whitespace-nowrap shrink-0"
           >
-            <ShoppingCart className="w-4 h-4" />
+            <ShoppingCart className="w-4 h-4 shrink-0" />
             Cart ({cartCount})
           </Link>
         </div>

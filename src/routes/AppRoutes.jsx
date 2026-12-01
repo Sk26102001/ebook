@@ -5,6 +5,8 @@ import MainLayout from '../layouts/MainLayout';
 import CustomerLayout from '../layouts/CustomerLayout';
 import AdminLayout from '../layouts/AdminLayout';
 import AdminProtectedRoute from '../components/common/AdminProtectedRoute';
+import ProtectedRoute from '../components/common/ProtectedRoute';
+import { useAuth } from '../context/AuthContext';
 
 import HomePage from '../pages/public/HomePage';
 import BrowseEbooksPage from '../pages/public/BrowseEbooksPage';
@@ -70,6 +72,46 @@ function ScrollToTop() {
   );
 }
 
+function OrderSuccessProtectedRoute({ children }) {
+  const location = useLocation();
+  let lastOrderId = location.state?.orderId || null;
+  if (!lastOrderId) {
+    try {
+      lastOrderId = window.sessionStorage.getItem('rv_last_order_id');
+    } catch {
+      lastOrderId = null;
+    }
+  }
+
+  return (
+    <ProtectedRoute isAllowed={Boolean(lastOrderId)} redirectTo="/ebooks" preserveFrom={false}>
+      {children}
+    </ProtectedRoute>
+  );
+}
+
+function AdminGuestRoute({ children }) {
+  const { isAdminAuthenticated, adminUser } = useAuth();
+  const location = useLocation();
+  const targetFrom = location.state?.from;
+  const destination =
+    typeof targetFrom === 'string'
+      ? targetFrom
+      : targetFrom?.pathname
+        ? `${targetFrom.pathname}${targetFrom.search || ''}`
+        : '/admin/dashboard';
+
+  return (
+    <ProtectedRoute
+      isAllowed={!(isAdminAuthenticated && adminUser?.email)}
+      redirectTo={destination}
+      preserveFrom={false}
+    >
+      {children}
+    </ProtectedRoute>
+  );
+}
+
 export default function AppRoutes() {
   return (
     <>
@@ -82,7 +124,14 @@ export default function AppRoutes() {
           <Route path="/ebooks/:id" element={<EbookDetailsPage />} />
           <Route path="/cart" element={<CartPage />} />
           <Route path="/checkout" element={<CheckoutPage />} />
-          <Route path="/order-success" element={<OrderSuccessPage />} />
+          <Route
+            path="/order-success"
+            element={
+              <OrderSuccessProtectedRoute>
+                <OrderSuccessPage />
+              </OrderSuccessProtectedRoute>
+            }
+          />
           <Route path="/about" element={<AboutUsPage />} />
           <Route path="/contact" element={<ContactUsPage />} />
           <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
@@ -103,11 +152,25 @@ export default function AppRoutes() {
           <Route path="wishlist" element={<WishlistPage />} />
         </Route>
 
-        {/* Admin Auth */}
-        <Route path="/admin/login" element={<AdminLoginPage />} />
+        {/* Admin Auth (Redirects straight to Admin Dashboard if already signed in) */}
+        <Route
+          path="/admin/login"
+          element={
+            <AdminGuestRoute>
+              <AdminLoginPage />
+            </AdminGuestRoute>
+          }
+        />
 
-        {/* Admin Management Panel */}
-        <Route path="/admin" element={<AdminProtectedRoute><AdminLayout /></AdminProtectedRoute>}>
+        {/* Admin Management Panel (All /admin/* routes protected) */}
+        <Route
+          path="/admin"
+          element={
+            <AdminProtectedRoute>
+              <AdminLayout />
+            </AdminProtectedRoute>
+          }
+        >
           <Route index element={<Navigate to="/admin/dashboard" replace />} />
           <Route path="dashboard" element={<AdminDashboardPage />} />
           <Route path="ebooks" element={<AdminEbooksPage />} />

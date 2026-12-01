@@ -1,21 +1,20 @@
 import React from 'react';
-import { Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
+import ProtectedRoute from './ProtectedRoute';
 
 /**
  * Guard component for admin routes.
- * If the admin user is not authenticated, redirects to the admin login page.
+ * Redirects unauthenticated visitors to `/admin/login` while preserving the attempted URL.
  */
 const AdminProtectedRoute = ({ children }) => {
-  const { isAdminAuthenticated } = useAuth();
-  const location = useLocation();
+  const { isAdminAuthenticated, adminUser } = useAuth();
+  const hasValidAdminSession = Boolean(isAdminAuthenticated && adminUser?.email);
 
-  if (!isAdminAuthenticated) {
-    // Preserve the attempted location so the login page can redirect back after a successful login.
-    return <Navigate to="/admin/login" replace state={{ from: location }} />;
-  }
-
-  return <>{children}</>;
+  return (
+    <ProtectedRoute isAllowed={hasValidAdminSession} redirectTo="/admin/login" preserveFrom>
+      {children}
+    </ProtectedRoute>
+  );
 };
 
 export default AdminProtectedRoute;

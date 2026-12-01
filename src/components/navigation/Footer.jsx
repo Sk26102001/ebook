@@ -242,19 +242,19 @@ export default function Footer() {
       </div>
 
       {/* Main 4-Column Content Area */}
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 sm:pt-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1.3fr_0.9fr_0.98fr_1.32fr] gap-8 lg:gap-0 items-start">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 lg:pt-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1.3fr_0.9fr_0.98fr_1.32fr] gap-7 md:gap-8 lg:gap-0 items-start">
           {/* Column 1: Brand, Tagline & Kids Drawing Desk */}
-          <div className="lg:pr-6 flex flex-col justify-between h-full">
+          <div className="lg:pr-6 pb-5 border-b border-slate-200/75 lg:border-b-0 lg:pb-0 flex flex-col justify-between h-full">
             <div>
               <Link to="/" className="inline-flex items-center gap-3 group">
-                <BrandLogo className="w-12 h-12 rounded-full ring-2 ring-amber-300 shadow-xs shrink-0 group-hover:scale-105 transition-transform" />
+                <BrandLogo className="w-11 h-11 sm:w-12 sm:h-12 rounded-full ring-2 ring-amber-300 shadow-xs shrink-0 group-hover:scale-105 transition-transform" />
                 <div>
-                  <span className="font-display text-xl sm:text-[22px] font-bold tracking-tight block leading-tight">
+                  <span className="font-display text-lg sm:text-[22px] font-bold tracking-tight block leading-tight">
                     <span className="text-[#0EA5E9]">Educational</span>{' '}
                     <span className="text-[#F43F5E]">E-Book</span>
                   </span>
-                  <span className="font-display text-sm font-bold text-[#0F2744] block leading-tight">
+                  <span className="font-display text-xs sm:text-sm font-bold text-[#0F2744] block leading-tight">
                     {settings.tagline || 'Kids Coloring & Drawing PDFs'}
                   </span>
                   <OrangeUnderline widthClass="w-36" />
@@ -269,7 +269,7 @@ export default function Footer() {
               </p>
             </div>
 
-            <div className="mt-4 relative z-20 translate-y-6 sm:translate-y-7 max-w-[325px]">
+            <div className="mt-5 relative z-20 lg:translate-y-7 max-w-[270px] sm:max-w-[325px] mx-auto lg:mx-0">
               <img
                 src={footerKidsDeskImg}
                 alt="Happy children drawing sun and flower on coloring sheets"
@@ -279,12 +279,12 @@ export default function Footer() {
           </div>
 
           {/* Column 2: Quick Links */}
-          <div className="lg:px-6 lg:border-l lg:border-slate-200/80 lg:pb-12">
+          <div className="pb-5 border-b border-slate-200/75 lg:border-b-0 lg:px-6 lg:border-l lg:border-slate-200/80 lg:pb-12">
             <FooterNavColumn title="Quick Links" items={QUICK_LINKS} underlineWidth="w-24" />
           </div>
 
           {/* Column 3: Support */}
-          <div className="lg:px-6 lg:border-l lg:border-slate-200/80 lg:pb-12">
+          <div className="pb-5 border-b border-slate-200/75 lg:border-b-0 lg:px-6 lg:border-l lg:border-slate-200/80 lg:pb-12">
             <FooterNavColumn title="Support" items={SUPPORT_LINKS} underlineWidth="w-20" />
           </div>
 

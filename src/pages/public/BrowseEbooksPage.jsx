@@ -383,7 +383,7 @@ export default function BrowseEbooksPage() {
           <p className="text-sm text-slate-500 mt-1">
             {activeCategoryObj
               ? activeCategoryObj.description
-              : 'Browse curated digital editions across tech, business, finance, self-growth & fiction.'}
+              : 'Browse joyful kids printable PDFs across Robots & Rockets, Arts & Crafts, Space & Planets, and Animals & Dinosaurs.'}
           </p>
         </div>
 
