@@ -106,9 +106,13 @@ export default function CustomerLayout() {
           >
             <Menu className="w-5 h-5" />
           </button>
-          <Link to="/" className="flex items-center gap-2 sm:gap-2.5 min-w-0">
+          <Link
+            to="/"
+            aria-label="Educational Downloadable Ebook"
+            className="flex items-center gap-2 sm:gap-2.5 min-w-0"
+          >
             <BrandLogo className="w-9 h-9 rounded-full shadow-xs shrink-0" />
-            <span className="text-[13px] sm:text-base font-extrabold text-slate-900 leading-tight line-clamp-2 sm:line-clamp-1 max-w-[175px] sm:max-w-none">
+            <span className="hidden md:inline text-base font-extrabold text-slate-900 leading-tight line-clamp-1">
               Educational Downloadable Ebook
             </span>
           </Link>

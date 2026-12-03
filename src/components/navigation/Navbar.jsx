@@ -231,13 +231,17 @@ export default function Navbar() {
               >
                 <Menu className="w-5 h-5" />
               </button>
-              <Link to="/" className="flex items-center gap-2 sm:gap-2.5 group min-w-0">
+              <Link
+                to="/"
+                aria-label={settings.siteName || 'Educational Downloadable Ebook'}
+                className="flex items-center gap-2 sm:gap-2.5 group min-w-0"
+              >
                 <BrandLogo className="w-9 h-9 sm:w-11 sm:h-11 rounded-full shadow-sm ring-2 ring-amber-200 group-hover:scale-105 group-hover:rotate-3 transition-transform shrink-0" />
-                <div className="min-w-0">
-                  <span className="font-display text-[13px] sm:text-base lg:text-lg font-bold tracking-tight text-slate-900 block leading-tight line-clamp-2 sm:line-clamp-1 max-w-[175px] sm:max-w-[270px] lg:max-w-[300px] xl:max-w-none">
+                <div className="hidden md:block min-w-0">
+                  <span className="font-display text-base lg:text-lg font-bold tracking-tight text-slate-900 block leading-tight line-clamp-1 max-w-[270px] lg:max-w-[300px] xl:max-w-none">
                     {settings.siteName || 'Educational Downloadable Ebook'}
                   </span>
-                  <span className="hidden sm:block text-[10px] font-extrabold uppercase tracking-widest text-cyan-600 mt-0.5">
+                  <span className="block text-[10px] font-extrabold uppercase tracking-widest text-cyan-600 mt-0.5">
                     Kids Coloring &amp; PDF Library
                   </span>
                 </div>
