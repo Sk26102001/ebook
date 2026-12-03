@@ -99,13 +99,13 @@ export default function AdminDashboardPage() {
       icon: Users,
       bg: 'bg-sky-50 text-sky-600',
     },
-    {
-      label: 'Total Downloads',
-      value: totalDownloads,
-      sub: `${downloads.length} licensed copies`,
-      icon: Download,
-      bg: 'bg-purple-50 text-purple-600',
-    },
+    // {
+    //   label: 'Total Downloads',
+    //   value: totalDownloads,
+    //   sub: `${downloads.length} licensed copies`,
+    //   icon: Download,
+    //   bg: 'bg-purple-50 text-purple-600',
+    // },
     {
       label: 'Pending Orders',
       value: pendingOrders.length,
@@ -136,7 +136,7 @@ export default function AdminDashboardPage() {
       </div>
 
       {/* 6 Summary Cards */}
-      <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-4">
+      <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-4">
         {summaryCards.map((card) => {
           const Icon = card.icon;
           return (

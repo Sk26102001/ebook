@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   ShoppingCart,
   Zap,
@@ -14,6 +15,10 @@ import {
   ListOrdered,
   Lightbulb,
   MessageSquare,
+  ChevronLeft,
+  ChevronRight,
+  ZoomIn,
+  X,
 } from 'lucide-react';
 import { useEbooks } from '../../context/EbookContext';
 import { useCart } from '../../context/CartContext';
@@ -21,12 +26,14 @@ import { useWishlist } from '../../context/WishlistContext';
 import { useToast } from '../../context/ToastContext';
 import { useAuth } from '../../context/AuthContext';
 import { useOrders } from '../../context/OrderContext';
+import { useMobileDrawer } from '../../hooks/useMobileDrawer';
 import Breadcrumb from '../../components/common/Breadcrumb';
 import SEO from '../../components/common/SEO';
 import StarRating from '../../components/common/StarRating';
 import BookCard from '../../components/ebooks/BookCard';
 import EmptyState from '../../components/common/EmptyState';
 import { formatPrice, formatDate } from '../../utils/formatters';
+import { getBookPreviewImages } from '../../utils/previewGallery';
 
 export default function EbookDetailsPage() {
   const { id } = useParams();
@@ -41,9 +48,53 @@ export default function EbookDetailsPage() {
   const book = publishedEbooks.find((b) => b.id === id);
 
   const [activeTab, setActiveTab] = useState('overview');
+  const [activeImageIndex, setActiveImageIndex] = useState(0);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
   const [reviewName, setReviewName] = useState(customerUser?.name || '');
   const [reviewRating, setReviewRating] = useState(5);
   const [reviewComment, setReviewComment] = useState('');
+
+  const previewImages = useMemo(() => getBookPreviewImages(book), [book]);
+  const safeImageIndex =
+    previewImages.length > 0 ? Math.min(activeImageIndex, previewImages.length - 1) : 0;
+  const activePreview = previewImages[safeImageIndex] || {
+    src: book?.coverImage || '',
+    alt: book?.title || 'E-Book preview',
+    label: 'Front Cover',
+    isCover: true,
+  };
+
+  useMobileDrawer(lightboxOpen, () => setLightboxOpen(false));
+
+  useEffect(() => {
+    setActiveImageIndex(0);
+    setLightboxOpen(false);
+  }, [id]);
+
+  useEffect(() => {
+    if (!lightboxOpen || previewImages.length <= 1) return undefined;
+    const handleArrowKeys = (e) => {
+      if (e.key === 'ArrowLeft') {
+        setActiveImageIndex((prev) => (prev - 1 + previewImages.length) % previewImages.length);
+      } else if (e.key === 'ArrowRight') {
+        setActiveImageIndex((prev) => (prev + 1) % previewImages.length);
+      }
+    };
+    document.addEventListener('keydown', handleArrowKeys);
+    return () => document.removeEventListener('keydown', handleArrowKeys);
+  }, [lightboxOpen, previewImages.length]);
+
+  const handlePrevImage = (e) => {
+    e?.stopPropagation();
+    if (previewImages.length <= 1) return;
+    setActiveImageIndex((prev) => (prev - 1 + previewImages.length) % previewImages.length);
+  };
+
+  const handleNextImage = (e) => {
+    e?.stopPropagation();
+    if (previewImages.length <= 1) return;
+    setActiveImageIndex((prev) => (prev + 1) % previewImages.length);
+  };
 
   if (!book) {
     return (
@@ -200,9 +251,9 @@ export default function EbookDetailsPage() {
 
       {/* Main Product Showcase */}
       <div className="mt-5 sm:mt-6 bg-white rounded-3xl border-2 border-amber-200/80 p-4 sm:p-8 lg:p-10 shadow-card grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12">
-        {/* Left: Cover Column */}
+        {/* Left: Cover & Interactive Preview Gallery */}
         <div className="lg:col-span-5 flex flex-col items-center">
-          <div className="relative w-full max-w-sm rounded-3xl bg-gradient-to-br from-sky-50 via-amber-50/70 to-rose-50/70 border-2 border-amber-200/70 pt-14 pb-7 px-5 sm:pt-16 sm:pb-10 sm:px-8 flex items-center justify-center">
+          <div className="relative w-full max-w-sm rounded-3xl bg-gradient-to-br from-sky-50 via-amber-50/70 to-rose-50/70 border-2 border-amber-200/70 pt-14 pb-5 px-5 sm:pt-16 sm:pb-6 sm:px-8 flex flex-col items-center justify-center">
             {book.discountPercent > 0 && (
               <span className="absolute top-3.5 left-3.5 sm:top-4 sm:left-4 z-20 px-3.5 py-1 rounded-full bg-gradient-to-r from-brand-500 to-orange-500 text-white text-xs font-extrabold shadow-sm">
                 SAVE {book.discountPercent}%
@@ -220,26 +271,102 @@ export default function EbookDetailsPage() {
               <Heart className={`w-5 h-5 ${wishlisted ? 'fill-brand-600' : ''}`} />
             </button>
 
-            <div className="w-48 sm:w-64 aspect-[3/4] rounded-2xl overflow-hidden shadow-book book-spine-effect bg-white ring-4 ring-white/80">
-              <img
-                src={book.coverImage}
-                alt={book.title}
-                className="w-full h-full object-cover"
-              />
+            {previewImages.length > 1 && (
+              <>
+                <button
+                  type="button"
+                  onClick={handlePrevImage}
+                  aria-label="Previous preview image"
+                  className="absolute left-2.5 sm:left-3 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-white/95 hover:bg-white border border-amber-200 text-slate-700 hover:text-brand-600 shadow-sm flex items-center justify-center transition-colors"
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={handleNextImage}
+                  aria-label="Next preview image"
+                  className="absolute right-2.5 sm:right-3 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-white/95 hover:bg-white border border-amber-200 text-slate-700 hover:text-brand-600 shadow-sm flex items-center justify-center transition-colors"
+                >
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+              </>
+            )}
+
+            <button
+              type="button"
+              onClick={() => setLightboxOpen(true)}
+              aria-label={`Zoom ${activePreview.label}`}
+              className="group relative focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 rounded-2xl"
+            >
+              <div
+                className={`w-48 sm:w-64 aspect-[3/4] rounded-2xl overflow-hidden shadow-book bg-white ring-4 ring-white/80 transition-transform duration-200 group-hover:scale-[1.02] ${
+                  activePreview.isCover ? 'book-spine-effect' : ''
+                }`}
+              >
+                <img
+                  src={activePreview.src}
+                  alt={activePreview.alt}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-2 py-1 rounded-full bg-slate-900/70 text-white text-[10px] font-bold opacity-85 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
+                <ZoomIn className="w-3 h-3" />
+                Zoom
+              </span>
+            </button>
+
+            <div className="mt-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/90 border border-amber-200/80 text-[11px] font-extrabold text-slate-700 shadow-2xs">
+              <span>{activePreview.label}</span>
+              {previewImages.length > 1 && (
+                <span className="text-cyan-700">
+                  • {safeImageIndex + 1}/{previewImages.length}
+                </span>
+              )}
             </div>
           </div>
 
-          <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
-            {/* {(book.tags || []).map((tag) => (
-              <Link
-                key={tag}
-                to={`/ebooks?q=${encodeURIComponent(tag)}`}
-                className="px-3 py-1 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition-colors"
-              >
-                #{tag}
-              </Link>
-            ))} */}
-          </div>
+          {/* Clickable Preview Thumbnails Strip Below Main Image */}
+          {previewImages.length > 1 && (
+            <div
+              className="mt-3.5 w-full max-w-sm grid grid-cols-4 gap-2 sm:gap-2.5"
+              role="tablist"
+              aria-label="Book preview thumbnails"
+            >
+              {previewImages.map((img, idx) => {
+                const isActive = idx === safeImageIndex;
+                return (
+                  <button
+                    key={img.id || idx}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    aria-label={`View ${img.label}`}
+                    onClick={() => setActiveImageIndex(idx)}
+                    className={`group flex flex-col items-center rounded-2xl p-1.5 bg-white border-2 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
+                      isActive
+                        ? 'border-brand-500 ring-2 ring-brand-200 shadow-sm'
+                        : 'border-amber-200/80 hover:border-cyan-300 opacity-85 hover:opacity-100'
+                    }`}
+                  >
+                    <div className="w-full aspect-[3/4] rounded-xl overflow-hidden bg-amber-50/50">
+                      <img
+                        src={img.src}
+                        alt={img.alt}
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                    <span
+                      className={`mt-1 text-[10px] font-extrabold leading-tight truncate max-w-full ${
+                        isActive ? 'text-brand-600' : 'text-slate-600'
+                      }`}
+                    >
+                      {img.shortLabel || img.label}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          )}
         </div>
 
         {/* Right: Info & Actions */}
@@ -552,6 +679,96 @@ export default function EbookDetailsPage() {
           </div>
         </section>
       )}
+
+      {/* Preview Image Lightbox Modal */}
+      <AnimatePresence>
+        {lightboxOpen && (
+          <div
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
+            role="dialog"
+            aria-modal="true"
+            aria-label={`${book.title} preview gallery`}
+          >
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setLightboxOpen(false)}
+              className="fixed inset-0 bg-slate-950/80 backdrop-blur-xs"
+            />
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.95 }}
+              className="relative z-10 w-full max-w-lg rounded-3xl bg-[#FFFDF7] border-2 border-amber-200 p-4 sm:p-6 shadow-2xl flex flex-col items-center"
+            >
+              <div className="w-full flex items-center justify-between gap-3 mb-3">
+                <span className="text-xs sm:text-sm font-extrabold text-slate-900 truncate">
+                  {activePreview.label} ({safeImageIndex + 1}/{previewImages.length})
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setLightboxOpen(false)}
+                  aria-label="Close preview modal"
+                  className="p-2 rounded-full bg-amber-100/80 hover:bg-amber-200 text-slate-700 shrink-0"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              <div className="relative w-full flex items-center justify-center">
+                {previewImages.length > 1 && (
+                  <button
+                    type="button"
+                    onClick={handlePrevImage}
+                    aria-label="Previous zoomed preview"
+                    className="absolute left-0 sm:left-2 z-10 w-9 h-9 rounded-full bg-white/95 hover:bg-white border border-amber-200 text-slate-800 shadow-md flex items-center justify-center"
+                  >
+                    <ChevronLeft className="w-5 h-5" />
+                  </button>
+                )}
+                <div className="w-60 sm:w-80 max-h-[65dvh] aspect-[3/4] rounded-2xl overflow-hidden bg-white shadow-xl border border-amber-200">
+                  <img
+                    src={activePreview.src}
+                    alt={activePreview.alt}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                {previewImages.length > 1 && (
+                  <button
+                    type="button"
+                    onClick={handleNextImage}
+                    aria-label="Next zoomed preview"
+                    className="absolute right-0 sm:right-2 z-10 w-9 h-9 rounded-full bg-white/95 hover:bg-white border border-amber-200 text-slate-800 shadow-md flex items-center justify-center"
+                  >
+                    <ChevronRight className="w-5 h-5" />
+                  </button>
+                )}
+              </div>
+
+              {previewImages.length > 1 && (
+                <div className="mt-4 flex items-center justify-center gap-2 overflow-x-auto max-w-full py-1">
+                  {previewImages.map((img, idx) => (
+                    <button
+                      key={img.id || idx}
+                      type="button"
+                      onClick={() => setActiveImageIndex(idx)}
+                      aria-label={`Select ${img.label}`}
+                      className={`w-12 aspect-[3/4] rounded-xl overflow-hidden border-2 shrink-0 transition-all ${
+                        idx === safeImageIndex
+                          ? 'border-brand-500 ring-2 ring-brand-200 scale-105'
+                          : 'border-amber-200 opacity-75 hover:opacity-100'
+                      }`}
+                    >
+                      <img src={img.src} alt={img.alt} className="w-full h-full object-cover" />
+                    </button>
+                  ))}
+                </div>
+              )}
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

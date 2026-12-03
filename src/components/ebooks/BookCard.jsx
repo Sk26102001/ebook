@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Heart, ShoppingCart, Star, Check, FileText, Eye } from 'lucide-react';
+import { Heart, ShoppingCart, Star, Check, FileText, Download } from 'lucide-react';
 import { useCart } from '../../context/CartContext';
 import { useWishlist } from '../../context/WishlistContext';
 import { useToast } from '../../context/ToastContext';
@@ -25,6 +25,15 @@ export default function BookCard({ book, compact = false }) {
     }
     addToCart(book.id);
     toast.success(`"${book.title}" added to your cart.`, 'Added to Cart');
+  };
+
+  const handleDownloadNow = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (!inCart) {
+      addToCart(book.id);
+    }
+    navigate('/checkout');
   };
 
   const handleToggleWishlist = (e) => {
@@ -107,38 +116,46 @@ export default function BookCard({ book, compact = false }) {
         <p className="text-xs font-medium text-slate-500 mt-1 truncate">by {book.author}</p>
 
         <div className="mt-auto pt-3.5">
-          <div className="flex items-baseline gap-2 mb-3">
-            <span className="text-lg font-extrabold text-slate-900">{formatPrice(book.price)}</span>
-            {book.originalPrice > book.price && (
-              <span className="text-xs text-slate-400 line-through">
-                {formatPrice(book.originalPrice)}
-              </span>
-            )}
-            <span className="text-[11px] font-extrabold text-emerald-700 ml-auto">
-              Printable PDF
-            </span>
+          <div className="flex items-center justify-between gap-2 mb-3">
+            <div className="flex items-baseline gap-1.5 min-w-0">
+              <span className="text-lg font-extrabold text-slate-900">{formatPrice(book.price)}</span>
+              {book.originalPrice > book.price && (
+                <span className="text-xs text-slate-400 line-through">
+                  {formatPrice(book.originalPrice)}
+                </span>
+              )}
+            </div>
+            <button
+              type="button"
+              onClick={handleAddToCart}
+              className={`ml-auto shrink-0 inline-flex items-center justify-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-full text-[11px] font-extrabold transition-all whitespace-nowrap ${
+                inCart
+                  ? 'bg-cyan-600 hover:bg-cyan-700 text-white shadow-xs'
+                  : 'bg-cyan-50 hover:bg-cyan-100 border border-cyan-200 text-cyan-800'
+              }`}
+            >
+              {inCart ? (
+                <>
+                  <Check className="w-3.5 h-3.5" />
+                  Go to Cart
+                </>
+              ) : (
+                <>
+                  <ShoppingCart className="w-3.5 h-3.5" />
+                  Add to Cart
+                </>
+              )}
+            </button>
           </div>
 
           <div className="flex items-center gap-2">
             <button
               type="button"
-              onClick={handleAddToCart}
-              className={`flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-full text-xs font-extrabold transition-all ${inCart
-                  ? 'bg-cyan-600 hover:bg-cyan-700 text-white shadow-sm'
-                  : 'bg-gradient-to-r from-brand-500 to-rose-500 hover:from-brand-600 hover:to-rose-600 text-white shadow-md shadow-rose-500/20'
-                }`}
+              onClick={handleDownloadNow}
+              className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-full text-xs font-extrabold transition-all bg-gradient-to-r from-brand-500 to-rose-500 hover:from-brand-600 hover:to-rose-600 text-white shadow-md shadow-rose-500/20"
             >
-              {inCart ? (
-                <>
-                  <Check className="w-4 h-4" />
-                  Go to Cart
-                </>
-              ) : (
-                <>
-                  <ShoppingCart className="w-4 h-4" />
-                  Add to Cart
-                </>
-              )}
+              <Download className="w-4 h-4" />
+              Download Now
             </button>
           </div>
         </div>

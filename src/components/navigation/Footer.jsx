@@ -22,7 +22,7 @@ import footerKidsDeskImg from '../../assets/footer-kids-desk.png';
 const QUICK_LINKS = [
   { to: '/', label: 'Home', icon: Home },
   { to: '/ebooks', label: 'E-Books', icon: BookOpen },
-  { to: '/ebooks?category=cat-business', label: 'Arts & Crafts', icon: Scissors },
+
   { to: '/ebooks?category=cat-design', label: 'Drawing Books', icon: Palette },
   { to: '/about', label: 'About Us', icon: Info },
   { to: '/contact', label: 'Contact Us', icon: Mail },

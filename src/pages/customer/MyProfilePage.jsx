@@ -119,7 +119,7 @@ export default function MyProfilePage() {
         </form>
 
         {/* Delivery Preferences UI */}
-        <form
+        {/* <form
           onSubmit={handleSavePreferences}
           className="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-4 h-fit"
         >
@@ -169,7 +169,7 @@ export default function MyProfilePage() {
             <CheckCircle2 className="w-4 h-4" />
             Save Preferences
           </button>
-        </form>
+        </form> */}
       </div>
     </div>
   );

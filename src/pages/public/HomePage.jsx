@@ -678,7 +678,7 @@ export default function HomePage() {
               Our Kid-Safe PDF Promise
             </span>
             <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 mt-2">
-              Why Families Love Educational Downloadable Ebook
+              Why Families Love Our Ebooks
             </h2>
           </div>
 

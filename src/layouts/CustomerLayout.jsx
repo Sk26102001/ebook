@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { NavLink, Link, Outlet } from 'react-router-dom';
+import React, { useState, useEffect } from 'react';
+import { NavLink, Link, Outlet, useLocation } from 'react-router-dom';
 import {
   LayoutDashboard,
   User,
@@ -15,6 +15,7 @@ import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
 import SEO from '../components/common/SEO';
 import BrandLogo from '../components/common/BrandLogo';
+import { useMobileDrawer } from '../hooks/useMobileDrawer';
 
 const NAV_LINKS = [
   { to: '/account', label: 'Overview', icon: LayoutDashboard, end: true },
@@ -25,10 +26,17 @@ const NAV_LINKS = [
 ];
 
 export default function CustomerLayout() {
+  const location = useLocation();
   const { customerUser } = useAuth();
   const { cartCount } = useCart();
 
   const [sidebarOpen, setSidebarOpen] = useState(false);
+
+  useMobileDrawer(sidebarOpen, () => setSidebarOpen(false));
+
+  useEffect(() => {
+    setSidebarOpen(false);
+  }, [location.pathname]);
 
   const SidebarNav = ({ mobile = false }) => (
     <div className="flex flex-col h-full">
@@ -94,6 +102,7 @@ export default function CustomerLayout() {
             onClick={() => setSidebarOpen(true)}
             className="lg:hidden p-2 rounded-xl text-slate-600 hover:bg-slate-100 shrink-0"
             aria-label="Open account navigation"
+            aria-expanded={sidebarOpen}
           >
             <Menu className="w-5 h-5" />
           </button>
@@ -103,9 +112,9 @@ export default function CustomerLayout() {
               Educational Downloadable Ebook
             </span>
           </Link>
-          <span className="hidden sm:inline-block text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 shrink-0">
+          {/* <span className="hidden sm:inline-block text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 shrink-0">
             Customer Dashboard
-          </span>
+          </span> */}
         </div>
 
         <div className="flex items-center gap-2 sm:gap-3 shrink-0">
@@ -139,23 +148,24 @@ export default function CustomerLayout() {
 
       {/* Mobile Drawer */}
       {sidebarOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden flex">
+        <div className="fixed inset-0 z-50 lg:hidden flex" role="dialog" aria-modal="true" aria-label="Account navigation">
           <div
             onClick={() => setSidebarOpen(false)}
             className="fixed inset-0 bg-slate-900/50"
           />
-          <div className="relative z-10 w-72 bg-white h-full shadow-2xl flex flex-col">
-            <div className="flex items-center justify-between px-4 py-3 border-b border-slate-100">
+          <div className="relative z-10 w-72 max-w-[85vw] bg-white h-full max-h-dvh shadow-2xl flex flex-col overflow-hidden">
+            <div className="flex items-center justify-between px-4 py-3 border-b border-slate-100 shrink-0">
               <span className="font-bold text-slate-900 text-sm">My Account</span>
               <button
                 type="button"
                 onClick={() => setSidebarOpen(false)}
-                className="p-1.5 rounded-lg text-slate-500"
+                className="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 shrink-0"
+                aria-label="Close account navigation"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <div className="flex-1 overflow-y-auto">
+            <div className="flex-1 overflow-y-auto overscroll-contain">
               <SidebarNav mobile />
             </div>
           </div>

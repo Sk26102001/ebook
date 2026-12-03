@@ -10,6 +10,7 @@ import {
   BookOpen,
 } from 'lucide-react';
 import { useEbooks } from '../../context/EbookContext';
+import { useMobileDrawer } from '../../hooks/useMobileDrawer';
 import BookCard from '../../components/ebooks/BookCard';
 import Breadcrumb from '../../components/common/Breadcrumb';
 import SEO from '../../components/common/SEO';
@@ -46,6 +47,8 @@ export default function BrowseEbooksPage() {
   const [sortBy, setSortBy] = useState(initialSort);
   const [currentPage, setCurrentPage] = useState(1);
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
+
+  useMobileDrawer(mobileDrawerOpen, () => setMobileDrawerOpen(false));
 
   // Sync URL query params when navigated from Navbar category strip or Hero deals
   useEffect(() => {
@@ -514,7 +517,7 @@ export default function BrowseEbooksPage() {
       {/* Mobile Filter Drawer */}
       <AnimatePresence>
         {mobileDrawerOpen && (
-          <div className="fixed inset-0 z-50 lg:hidden flex">
+          <div className="fixed inset-0 z-50 lg:hidden flex" role="dialog" aria-modal="true" aria-label="Filter e-books">
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -527,22 +530,23 @@ export default function BrowseEbooksPage() {
               animate={{ x: 0 }}
               exit={{ x: '-100%' }}
               transition={{ type: 'spring', damping: 28, stiffness: 280 }}
-              className="relative z-10 w-80 max-w-[85vw] bg-white h-full shadow-2xl flex flex-col"
+              className="relative z-10 w-80 max-w-[85vw] bg-white h-full max-h-dvh shadow-2xl flex flex-col overflow-hidden"
             >
-              <div className="flex items-center justify-between px-5 py-4 border-b border-slate-100">
+              <div className="flex items-center justify-between px-5 py-4 border-b border-slate-100 shrink-0">
                 <h3 className="font-bold text-slate-900">Filter E-Books</h3>
                 <button
                   type="button"
                   onClick={() => setMobileDrawerOpen(false)}
-                  className="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100"
+                  className="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 shrink-0"
+                  aria-label="Close filters"
                 >
                   <X className="w-5 h-5" />
                 </button>
               </div>
-              <div className="p-5 overflow-y-auto flex-1">
+              <div className="p-5 overflow-y-auto overscroll-contain flex-1">
                 <FilterPanelContent />
               </div>
-              <div className="p-4 border-t border-slate-100">
+              <div className="p-4 border-t border-slate-100 shrink-0">
                 <button
                   type="button"
                   onClick={() => setMobileDrawerOpen(false)}

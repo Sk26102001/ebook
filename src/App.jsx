@@ -6,7 +6,6 @@ import { EbookProvider } from './context/EbookContext';
 import { AuthProvider } from './context/AuthContext';
 import { WishlistProvider } from './context/WishlistContext';
 import { CartProvider } from './context/CartContext';
-import Preloader from './components/common/Preloader';
 import AppRoutes from './routes/AppRoutes';
 
 export default function App() {
@@ -18,7 +17,6 @@ export default function App() {
             <AuthProvider>
               <WishlistProvider>
                 <CartProvider>
-                  <Preloader />
                   <AppRoutes />
                 </CartProvider>
               </WishlistProvider>
