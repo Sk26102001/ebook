@@ -112,7 +112,7 @@ export default function Navbar() {
       initial={{ opacity: 0, y: 6 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: 6 }}
-      className="absolute left-0 right-0 top-full mt-2 bg-white rounded-3xl border-2 border-amber-200/80 shadow-2xl overflow-hidden z-50"
+      className="absolute left-0 right-0 md:right-auto md:w-full md:min-w-[360px] top-full mt-2 bg-white rounded-3xl border-2 border-amber-200/80 shadow-2xl overflow-hidden z-50"
     >
       {searchResults.length > 0 ? (
         <div className="divide-y divide-amber-100">
@@ -158,7 +158,7 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 bg-[#FFFDF7]/95 backdrop-blur-md border-b-2 border-amber-200/70 shadow-xs">
+      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b-2 border-amber-200/70 shadow-xs">
         {/* Top Playful Announcement Strip */}
         {/* <div className="bg-gradient-to-r from-cyan-600 via-teal-500 to-indigo-600 text-white text-xs py-2 px-4">
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
@@ -219,65 +219,64 @@ export default function Navbar() {
             </div>
           ) : null}
 
-          <div className={`${mobileSearchOpen ? 'hidden md:flex' : 'flex'} h-16 sm:h-[72px] items-center justify-between gap-2 sm:gap-5`}>
-            {/* Mobile menu toggle + Brand */}
-            <div className="flex items-center gap-1.5 sm:gap-2.5 flex-1 min-w-0 lg:flex-initial">
+          <div className={`${mobileSearchOpen ? 'hidden md:grid' : 'grid'} grid-cols-[1fr_auto_1fr] h-16 md:h-[78px] items-center gap-2 sm:gap-4`}>
+            {/* Left: Mobile Menu Toggle (Tablet/Mobile) & Live Search Bar (Desktop lg+) */}
+            <div className="flex items-center justify-start min-w-0">
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(true)}
-                className="lg:hidden p-2 rounded-2xl text-slate-700 hover:bg-amber-100/70 shrink-0"
+                className="lg:hidden p-1.5 sm:p-2 -ml-1 rounded-2xl text-black md:text-slate-700 hover:bg-slate-100 md:hover:bg-amber-100/70 shrink-0"
                 aria-label="Open menu"
                 aria-expanded={mobileMenuOpen}
               >
-                <Menu className="w-5 h-5" />
+                <Menu className="w-[22px] h-[22px] md:w-5 md:h-5" />
               </button>
+
+              {/* Live Search Bar (Desktop lg+) */}
+              <div ref={desktopSearchRef} className="hidden lg:block w-full max-w-[310px] xl:max-w-[360px] relative">
+                <form onSubmit={handleSearchSubmit} className="relative">
+                  <Search className="w-4 h-4 text-cyan-600 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <input
+                    type="text"
+                    value={searchQuery}
+                    onFocus={() => setSearchFocused(true)}
+                    onChange={(e) => {
+                      setSearchQuery(e.target.value);
+                      setSearchFocused(true);
+                    }}
+                    placeholder="Search kids coloring PDFs, books..."
+                    className="w-full pl-11 pr-20 py-2 rounded-full bg-amber-50/70 border-2 border-amber-200/80 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-cyan-400/30 focus:border-cyan-400 transition-all"
+                  />
+                  <button
+                    type="submit"
+                    className="absolute right-1.5 top-1/2 -translate-y-1/2 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-brand-500 to-rose-500 hover:from-brand-600 hover:to-rose-600 text-white text-xs font-extrabold shadow-xs transition-all"
+                  >
+                    Search
+                  </button>
+                </form>
+
+                <AnimatePresence>
+                  {searchFocused && searchQuery.trim().length > 0 && renderSearchSuggestions()}
+                </AnimatePresence>
+              </div>
+            </div>
+
+            {/* Center: Centered Brand Logo (All Viewports: Mobile, Tablet & Laptop/Desktop) */}
+            <div className="justify-self-center shrink-0">
               <Link
                 to="/"
                 aria-label={settings.siteName || 'Educational Downloadable Ebook'}
-                className="flex items-center gap-2 sm:gap-2.5 group min-w-0"
+                className="flex flex-col items-center justify-center group text-center"
               >
-                <BrandLogo className="w-9 h-9 sm:w-11 sm:h-11 rounded-full shadow-sm ring-2 ring-amber-200 group-hover:scale-105 group-hover:rotate-3 transition-transform shrink-0" />
-                <div className="hidden md:block min-w-0">
-                  <span className="font-display text-base lg:text-lg font-bold tracking-tight text-slate-900 block leading-tight line-clamp-1 max-w-[270px] lg:max-w-[300px] xl:max-w-none">
-                    {settings.siteName || 'Educational Downloadable Ebook'}
-                  </span>
-                  <span className="block text-[10px] font-extrabold uppercase tracking-widest text-cyan-600 mt-0.5">
-                    Kids Coloring &amp; PDF Library
-                  </span>
-                </div>
+                <BrandLogo className="w-10 h-10 md:w-11 md:h-11 rounded-full shadow-sm ring-2 ring-amber-200 group-hover:scale-105 group-hover:rotate-3 transition-transform shrink-0" />
+                <span className="hidden md:block font-display text-xs lg:text-[13px] font-bold tracking-tight text-slate-900 leading-none mt-1 whitespace-nowrap">
+                  {settings.siteName || 'Educational Downloadable Ebook'}
+                </span>
               </Link>
             </div>
 
-            {/* Central Live Search Bar (Desktop lg+) */}
-            <div ref={desktopSearchRef} className="hidden lg:block flex-1 min-w-0 max-w-xl relative">
-              <form onSubmit={handleSearchSubmit} className="relative">
-                <Search className="w-4 h-4 text-cyan-600 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
-                <input
-                  type="text"
-                  value={searchQuery}
-                  onFocus={() => setSearchFocused(true)}
-                  onChange={(e) => {
-                    setSearchQuery(e.target.value);
-                    setSearchFocused(true);
-                  }}
-                  placeholder="Search kids coloring PDFs, animals, activities, books..."
-                  className="w-full pl-11 pr-24 py-2.5 rounded-full bg-amber-50/70 border-2 border-amber-200/80 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-cyan-400/30 focus:border-cyan-400 transition-all"
-                />
-                <button
-                  type="submit"
-                  className="absolute right-1.5 top-1/2 -translate-y-1/2 px-4 py-1.5 rounded-full bg-gradient-to-r from-brand-500 to-rose-500 hover:from-brand-600 hover:to-rose-600 text-white text-xs font-extrabold shadow-xs transition-all"
-                >
-                  Search
-                </button>
-              </form>
-
-              <AnimatePresence>
-                {searchFocused && searchQuery.trim().length > 0 && renderSearchSuggestions()}
-              </AnimatePresence>
-            </div>
-
-            {/* Right Utility Actions: Mobile uses Search/Cart/Profile; Tablet/Desktop show Wishlist/Cart/Profile */}
-            <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+            {/* Right Utility Actions: Mobile = Black Search & Cart only; Tablet/Desktop = Wishlist, Cart & Profile */}
+            <div className="flex items-center justify-end gap-2 sm:gap-2.5 shrink-0">
               <button
                 type="button"
                 onClick={() => {
@@ -285,11 +284,11 @@ export default function Navbar() {
                   setMobileSearchOpen(true);
                   setSearchFocused(true);
                 }}
-                className="md:hidden relative p-2 rounded-full bg-amber-50/90 hover:bg-amber-100 border border-amber-200/90 text-cyan-700 transition-colors inline-flex items-center justify-center"
+                className="md:hidden relative p-1.5 rounded-full bg-transparent hover:bg-slate-100/80 text-black transition-colors inline-flex items-center justify-center"
                 aria-label="Search coloring books"
                 aria-expanded={mobileSearchOpen}
               >
-                <Search className="w-4 h-4 text-cyan-700" />
+                <Search className="w-[22px] h-[22px] text-black" strokeWidth={2.1} />
               </button>
 
               <Link
@@ -308,20 +307,20 @@ export default function Navbar() {
 
               <Link
                 to="/cart"
-                className="relative p-2 sm:px-3.5 sm:py-2 rounded-full bg-cyan-50/90 hover:bg-cyan-100 border border-cyan-200 text-cyan-800 transition-colors inline-flex items-center gap-1.5"
+                className="relative p-1.5 md:px-3.5 md:py-2 rounded-full bg-transparent md:bg-cyan-50/90 hover:bg-slate-100/80 md:hover:bg-cyan-100 md:border md:border-cyan-200 text-black md:text-cyan-800 transition-colors inline-flex items-center gap-1.5"
                 aria-label="Shopping Cart"
               >
-                <ShoppingCart className="w-4 h-4 sm:w-5 sm:h-5 text-cyan-700" />
+                <ShoppingCart className="w-[22px] h-[22px] md:w-5 md:h-5 text-black md:text-cyan-700" strokeWidth={2.1} />
                 <span className="hidden xl:inline text-xs font-extrabold">Cart</span>
                 {cartCount > 0 && (
-                  <span className="absolute -top-1 -right-1 sm:static sm:ml-0.5 min-w-[20px] h-[20px] px-1 rounded-full bg-cyan-600 text-white text-[10px] font-extrabold flex items-center justify-center">
+                  <span className="absolute -top-0.5 -right-0.5 md:static md:ml-0.5 min-w-[18px] h-[18px] md:min-w-[20px] md:h-[20px] px-1 rounded-full bg-black md:bg-cyan-600 text-white text-[10px] font-extrabold flex items-center justify-center">
                     {cartCount}
                   </span>
                 )}
               </Link>
 
-              {/* User Profile / Account Pages Menu */}
-              <div ref={userMenuRef} className="relative">
+              {/* User Profile / Account Pages Menu (Tablet/Desktop md+ only; mobile uses drawer) */}
+              <div ref={userMenuRef} className="hidden md:block relative">
                 <button
                   type="button"
                   onClick={() => {
@@ -442,7 +441,7 @@ export default function Navbar() {
               animate={{ x: 0 }}
               exit={{ x: '-100%' }}
               transition={{ type: 'spring', damping: 28, stiffness: 280 }}
-              className="relative z-10 w-80 max-w-[85vw] bg-[#FFFDF7] h-full max-h-dvh shadow-2xl flex flex-col overflow-hidden"
+              className="relative z-10 w-80 max-w-[85vw] bg-white h-full max-h-dvh shadow-2xl flex flex-col overflow-hidden"
             >
               <div className="flex items-center justify-between px-5 py-4 border-b border-amber-100 bg-white shrink-0">
                 <div className="flex items-center gap-2.5 min-w-0">

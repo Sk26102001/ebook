@@ -88,14 +88,14 @@ export default function CustomerLayout() {
   );
 
   return (
-    <div className="min-h-screen bg-[#FFFDF7] flex flex-col">
+    <div className="min-h-screen bg-white flex flex-col">
       <SEO
         title="My Account & Digital Library"
         description="Access your purchased children's coloring PDFs, e-books, order history, wishlist, and instant downloads."
         noIndex
       />
       {/* Top Header */}
-      <header className="sticky top-0 z-30 bg-[#FFFDF7]/95 backdrop-blur-md border-b-2 border-amber-200/70 px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4">
+      <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b-2 border-amber-200/70 px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4">
         <div className="flex items-center gap-2 sm:gap-3 min-w-0">
           <button
             type="button"

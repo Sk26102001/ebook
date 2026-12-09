@@ -262,7 +262,7 @@ export default function Footer() {
               </Link>
 
               <p className="mt-3 text-sm font-medium text-slate-700 leading-relaxed max-w-xs">
-                Discover creative coloring books, printable PDF packs, and fun activities for kids. Let their imagination grow!{' '}
+                Discover creative coloring books, printable PDF packs, and fun activities for kids. Let their imagination grow!
                 <svg viewBox="0 0 24 22" className="inline-block w-4 h-4 text-rose-400 align-text-bottom" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
                   <path d="M12 20s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 5.8-8 11-8 11z" />
                 </svg>
@@ -387,10 +387,7 @@ export default function Footer() {
               </span>
               <span className="hidden sm:inline-block w-px h-4 bg-[#0F2744]/25" aria-hidden="true" />
               <span className="inline-flex items-center gap-1.5">
-                Made with{' '}
-                <span className="text-rose-500 text-base leading-none" aria-label="love">
-                  ♥
-                </span>{' '}
+                Made with
                 for Creative Kids
               </span>
             </div>
