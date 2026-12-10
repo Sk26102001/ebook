@@ -125,7 +125,7 @@ function OrangeUnderline({ widthClass = 'w-24' }) {
 function FooterNavColumn({ title, items, underlineWidth }) {
   return (
     <div>
-      <h4 className="font-display text-lg font-bold text-[#0F2744] tracking-tight">{title}</h4>
+      <h4 className="font-display text-base sm:text-lg font-bold text-[#0F2744] tracking-tight">{title}</h4>
       <OrangeUnderline widthClass={underlineWidth} />
       <ul className="mt-4 space-y-2.5">
         {items.map((item) => {
@@ -134,9 +134,9 @@ function FooterNavColumn({ title, items, underlineWidth }) {
             <li key={item.label}>
               <Link
                 to={item.to}
-                className="group inline-flex items-center gap-2.5 text-[15px] font-semibold text-slate-800 hover:text-sky-600 transition-colors"
+                className="group inline-flex items-center gap-2 sm:gap-2.5 text-[13px] sm:text-[15px] font-semibold text-slate-800 hover:text-sky-600 transition-colors"
               >
-                <Icon className="w-[18px] h-[18px] text-[#2563EB] group-hover:scale-110 transition-transform shrink-0" />
+                <Icon className="w-4 h-4 sm:w-[18px] sm:h-[18px] text-[#2563EB] group-hover:scale-110 transition-transform shrink-0" />
                 <span>{item.label}</span>
               </Link>
             </li>
@@ -241,177 +241,177 @@ export default function Footer() {
         </svg>
       </div>
 
-      {/* Main 4-Column Content Area */}
+      {/* Main 4-Column Content Area (Quick Links & Support sit in 2 columns on mobile) */}
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 lg:pt-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1.3fr_0.9fr_0.98fr_1.32fr] gap-7 md:gap-8 lg:gap-0 items-start">
-          {/* Column 1: Brand, Tagline & Kids Drawing Desk */}
-          <div className="lg:pr-6 pb-5 border-b border-slate-200/75 lg:border-b-0 lg:pb-0 flex flex-col justify-between h-full">
-            <div>
-              <Link to="/" className="inline-flex items-center gap-3 group">
-                <BrandLogo className="w-11 h-11 sm:w-12 sm:h-12 rounded-full ring-2 ring-amber-300 shadow-xs shrink-0 group-hover:scale-105 transition-transform" />
+          <div className="grid grid-cols-2 lg:grid-cols-[1.3fr_0.9fr_0.98fr_1.32fr] gap-x-4 gap-y-6 md:gap-8 lg:gap-0 items-start">
+            {/* Column 1: Brand, Tagline & Kids Drawing Desk */}
+              <div className="col-span-2 md:col-span-1 lg:pr-6 pb-5 border-b border-slate-200/75 lg:border-b-0 lg:pb-0 flex flex-col justify-between h-full">
                 <div>
-                  <span className="font-display text-lg sm:text-[22px] font-bold tracking-tight block leading-tight">
-                    <span className="text-[#0EA5E9]">Educational</span>{' '}
-                    <span className="text-[#F43F5E]">E-Book</span>
-                  </span>
-                  <span className="font-display text-xs sm:text-sm font-bold text-[#0F2744] block leading-tight">
-                    {settings.tagline || 'Kids Coloring & Drawing PDFs'}
-                  </span>
-                  <OrangeUnderline widthClass="w-36" />
-                </div>
-              </Link>
+                  <Link to="/" className="inline-flex items-center gap-3 group">
+                    <BrandLogo className="w-11 h-11 sm:w-12 sm:h-12 rounded-full ring-2 ring-amber-300 shadow-xs shrink-0 group-hover:scale-105 transition-transform" />
+                    <div>
+                      <span className="font-display text-lg sm:text-[22px] font-bold tracking-tight block leading-tight">
+                        <span className="text-[#0EA5E9]">Educational</span>{' '}
+                        <span className="text-[#F43F5E]">E-Book</span>
+                      </span>
+                      <span className="font-display text-xs sm:text-sm font-bold text-[#0F2744] block leading-tight">
+                        {settings.tagline || 'Kids Coloring & Drawing PDFs'}
+                      </span>
+                      <OrangeUnderline widthClass="w-36" />
+                    </div>
+                  </Link>
 
-              <p className="mt-3 text-sm font-medium text-slate-700 leading-relaxed max-w-xs">
-                Discover creative coloring books, printable PDF packs, and fun activities for kids. Let their imagination grow!
-                <svg viewBox="0 0 24 22" className="inline-block w-4 h-4 text-rose-400 align-text-bottom" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
+                  <p className="mt-3 text-sm font-medium text-slate-700 leading-relaxed max-w-xs">
+                    Discover creative coloring books, printable PDF packs, and fun activities for kids. Let their imagination grow!
+                    {/* <svg viewBox="0 0 24 22" className="inline-block w-4 h-4 text-rose-400 align-text-bottom" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
                   <path d="M12 20s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 5.8-8 11-8 11z" />
-                </svg>
-              </p>
-            </div>
+                </svg> */}
+                  </p>
+                </div>
 
-            <div className="mt-5 relative z-20 lg:translate-y-7 max-w-[270px] sm:max-w-[325px] mx-auto lg:mx-0">
-              <img
-                src={footerKidsDeskImg}
-                alt="Happy children drawing sun and flower on coloring sheets"
-                className="w-full h-auto object-contain select-none"
-              />
-            </div>
-          </div>
-
-          {/* Column 2: Quick Links */}
-          <div className="pb-5 border-b border-slate-200/75 lg:border-b-0 lg:px-6 lg:border-l lg:border-slate-200/80 lg:pb-12">
-            <FooterNavColumn title="Quick Links" items={QUICK_LINKS} underlineWidth="w-24" />
-          </div>
-
-          {/* Column 3: Support */}
-          <div className="pb-5 border-b border-slate-200/75 lg:border-b-0 lg:px-6 lg:border-l lg:border-slate-200/80 lg:pb-12">
-            <FooterNavColumn title="Support" items={SUPPORT_LINKS} underlineWidth="w-20" />
-          </div>
-
-          {/* Column 4: Secure Payments */}
-          <div className="lg:pl-7 lg:pr-16 xl:pr-20 lg:border-l lg:border-slate-200/80 pb-6 lg:pb-12">
-            <h4 className="font-display text-lg font-bold text-[#0F2744] tracking-tight">
-              Secure Payments
-            </h4>
-            <OrangeUnderline widthClass="w-32" />
-
-            <p className="mt-4 mb-2.5 text-sm font-semibold text-slate-700">
-              Pay safely and securely with
-            </p>
-
-            <Link
-              to="/checkout"
-              aria-label="Pay safely and securely via Razorpay"
-              className="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-5 py-2 shadow-2xs hover:border-sky-400 hover:shadow-sm transition-all mb-4"
-            >
-              <img
-                src={razorpayBadge}
-                alt="Secured and powered by Razorpay - UPI and Cards"
-                className="h-7 sm:h-8 w-auto object-contain"
-              />
-            </Link>
-
-            {/* UPI / VISA / Mastercard / RuPay Row */}
-            <div className="flex flex-wrap items-center gap-3.5 mb-5" aria-label="Accepted payment methods">
-              {/* UPI Mark */}
-              <svg viewBox="0 0 64 22" className="h-5 w-auto" aria-label="UPI">
-                <text x="2" y="16" fontFamily="Arial, sans-serif" fontWeight="900" fontStyle="italic" fontSize="16" fill="#4B5563">
-                  UPI
-                </text>
-                <polygon points="36,3 44,11 36,19 38,11" fill="#F97316" />
-                <polygon points="41,3 49,11 41,19 43,11" fill="#16A34A" />
-              </svg>
-
-              {/* VISA Mark */}
-              <span className="font-sans font-black italic text-lg tracking-tight text-[#1A1F71]">
-                VISA
-              </span>
-
-              {/* Mastercard Circles */}
-              <svg viewBox="0 0 40 24" className="h-5 w-auto" aria-label="Mastercard">
-                <circle cx="14" cy="12" r="9.5" fill="#EB001B" />
-                <circle cx="25" cy="12" r="9.5" fill="#F79E1B" fillOpacity="0.92" />
-              </svg>
-
-              {/* RuPay Mark */}
-              <svg viewBox="0 0 76 22" className="h-5 w-auto" aria-label="RuPay">
-                <text x="1" y="16" fontFamily="Arial, sans-serif" fontWeight="900" fontStyle="italic" fontSize="15" fill="#1E3A8A">
-                  RuPay
-                </text>
-                <polygon points="56,4 65,11 56,18 59,11" fill="#F97316" />
-                <polygon points="61,4 70,11 61,18 64,11" fill="#16A34A" />
-              </svg>
-            </div>
-
-            {/* Bottom Security Shields */}
-            <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5 text-[11px] font-bold text-[#0F2744]">
-              <div className="inline-flex items-center gap-1.5 whitespace-nowrap">
-                <span className="w-6 h-6 rounded-lg bg-[#0F2744] text-white flex items-center justify-center shadow-2xs shrink-0">
-                  <Lock className="w-3 h-3" />
-                </span>
-                <span>100% Secure Checkout</span>
+                <div className="mt-5 relative z-20 lg:translate-y-7 max-w-[270px] sm:max-w-[325px] mx-auto lg:mx-0">
+                  <img
+                    src={footerKidsDeskImg}
+                    alt="Happy children drawing sun and flower on coloring sheets"
+                    className="w-full h-auto object-contain select-none"
+                  />
+                </div>
               </div>
 
-              <span className="hidden sm:inline-block w-px h-5 bg-slate-300 shrink-0" aria-hidden="true" />
+              {/* Column 2: Quick Links */}
+                <div className="h-full pb-5 border-b border-slate-200/75 lg:border-b-0 lg:px-6 lg:border-l lg:border-slate-200/80 lg:pb-12">
+                  <FooterNavColumn title="Quick Links" items={QUICK_LINKS} underlineWidth="w-24" />
+                </div>
 
-              <div className="inline-flex items-center gap-1.5 whitespace-nowrap">
-                <span className="w-6 h-6 rounded-lg bg-emerald-600 text-white flex items-center justify-center shadow-2xs shrink-0">
-                  <ShieldCheck className="w-3.5 h-3.5" />
-                </span>
-                <span>Your Data is Safe</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+                {/* Column 3: Support */}
+                  <div className="h-full pb-5 border-b border-slate-200/75 lg:border-b-0 lg:px-6 lg:border-l lg:border-slate-200/80 lg:pb-12">
+                    <FooterNavColumn title="Support" items={SUPPORT_LINKS} underlineWidth="w-20" />
+                  </div>
 
-      {/* Bottom Wavy Pastel Baby-Blue Strip */}
-      <div className="relative z-10 w-full leading-none">
-        <svg
-          viewBox="0 0 1440 46"
-          preserveAspectRatio="none"
-          className="w-full h-7 sm:h-9 block"
-          aria-hidden="true"
-        >
-          <path
-            d="M0,26 C260,4 520,38 780,18 C1040,0 1260,34 1440,18 L1440,46 L0,46 Z"
-            fill="#CFE6FF"
-          />
-        </svg>
+                  {/* Column 4: Secure Payments */}
+                    <div className="col-span-2 md:col-span-1 lg:pl-7 lg:pr-16 xl:pr-20 lg:border-l lg:border-slate-200/80 pb-6 lg:pb-12">
+                      <h4 className="font-display text-lg font-bold text-[#0F2744] tracking-tight">
+                        Secure Payments
+                      </h4>
+                      <OrangeUnderline widthClass="w-32" />
 
-        <div className="bg-[#CFE6FF] py-4 sm:py-5 border-t border-[#C4DDF9]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4">
-            <div className="flex flex-wrap items-center justify-center md:justify-start gap-3 text-sm font-semibold text-[#0F2744]">
-              <span>
-                © {new Date().getFullYear()} {settings.siteName || 'Educational Downloadable Ebook'}. All rights reserved.
-              </span>
-              <span className="hidden sm:inline-block w-px h-4 bg-[#0F2744]/25" aria-hidden="true" />
-              <span className="inline-flex items-center gap-1.5">
-                Made with
-                for Creative Kids
-              </span>
-            </div>
+                      <p className="mt-4 mb-2.5 text-sm font-semibold text-slate-700">
+                        Pay safely and securely with
+                      </p>
 
-            {visibleSocials.length > 0 && (
-              <div className="flex items-center gap-2.5" aria-label="Social media links">
-                {visibleSocials.map((item) => (
-                  <a
-                    key={item.key}
-                    href={socialLinks[item.key]}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`Follow Educational Downloadable Ebook on ${item.label}`}
-                    title={item.label}
-                    className={`w-9 h-9 rounded-full text-white shadow-sm flex items-center justify-center transition-all duration-200 hover:scale-110 hover:-translate-y-0.5 ${item.className}`}
+                      <Link
+                        to="/checkout"
+                        aria-label="Pay safely and securely via Razorpay"
+                        className="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-5 py-2 shadow-2xs hover:border-sky-400 hover:shadow-sm transition-all mb-4"
+                      >
+                        <img
+                          src={razorpayBadge}
+                          alt="Secured and powered by Razorpay - UPI and Cards"
+                          className="h-7 sm:h-8 w-auto object-contain"
+                        />
+                      </Link>
+
+                      {/* UPI / VISA / Mastercard / RuPay Row */}
+                      <div className="flex flex-wrap items-center gap-3.5 mb-5" aria-label="Accepted payment methods">
+                        {/* UPI Mark */}
+                        <svg viewBox="0 0 64 22" className="h-5 w-auto" aria-label="UPI">
+                          <text x="2" y="16" fontFamily="Arial, sans-serif" fontWeight="900" fontStyle="italic" fontSize="16" fill="#4B5563">
+                            UPI
+                          </text>
+                          <polygon points="36,3 44,11 36,19 38,11" fill="#F97316" />
+                          <polygon points="41,3 49,11 41,19 43,11" fill="#16A34A" />
+                        </svg>
+
+                        {/* VISA Mark */}
+                        <span className="font-sans font-black italic text-lg tracking-tight text-[#1A1F71]">
+                          VISA
+                        </span>
+
+                        {/* Mastercard Circles */}
+                        <svg viewBox="0 0 40 24" className="h-5 w-auto" aria-label="Mastercard">
+                          <circle cx="14" cy="12" r="9.5" fill="#EB001B" />
+                          <circle cx="25" cy="12" r="9.5" fill="#F79E1B" fillOpacity="0.92" />
+                        </svg>
+
+                        {/* RuPay Mark */}
+                        <svg viewBox="0 0 76 22" className="h-5 w-auto" aria-label="RuPay">
+                          <text x="1" y="16" fontFamily="Arial, sans-serif" fontWeight="900" fontStyle="italic" fontSize="15" fill="#1E3A8A">
+                            RuPay
+                          </text>
+                          <polygon points="56,4 65,11 56,18 59,11" fill="#F97316" />
+                          <polygon points="61,4 70,11 61,18 64,11" fill="#16A34A" />
+                        </svg>
+                      </div>
+
+                      {/* Bottom Security Shields */}
+                      <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5 text-[11px] font-bold text-[#0F2744]">
+                        <div className="inline-flex items-center gap-1.5 whitespace-nowrap">
+                          <span className="w-6 h-6 rounded-lg bg-[#0F2744] text-white flex items-center justify-center shadow-2xs shrink-0">
+                            <Lock className="w-3 h-3" />
+                          </span>
+                          <span>100% Secure Checkout</span>
+                        </div>
+
+                        <span className="hidden sm:inline-block w-px h-5 bg-slate-300 shrink-0" aria-hidden="true" />
+
+                        <div className="inline-flex items-center gap-1.5 whitespace-nowrap">
+                          <span className="w-6 h-6 rounded-lg bg-emerald-600 text-white flex items-center justify-center shadow-2xs shrink-0">
+                            <ShieldCheck className="w-3.5 h-3.5" />
+                          </span>
+                          <span>Your Data is Safe</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Bottom Wavy Pastel Baby-Blue Strip */}
+                <div className="relative z-10 w-full leading-none">
+                  <svg
+                    viewBox="0 0 1440 46"
+                    preserveAspectRatio="none"
+                    className="w-full h-7 sm:h-9 block"
+                    aria-hidden="true"
                   >
-                    {item.icon}
-                  </a>
-                ))}
-              </div>
-            )}
-          </div>
-        </div>
-      </div>
-    </footer>
-  );
+                    <path
+                      d="M0,26 C260,4 520,38 780,18 C1040,0 1260,34 1440,18 L1440,46 L0,46 Z"
+                      fill="#CFE6FF"
+                    />
+                  </svg>
+
+                  <div className="bg-[#CFE6FF] py-4 sm:py-5 border-t border-[#C4DDF9]">
+                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4">
+                      <div className="flex flex-wrap items-center justify-center md:justify-start gap-3 text-sm font-semibold text-[#0F2744]">
+                        <span>
+                          © {new Date().getFullYear()} {settings.siteName || 'Educational Downloadable Ebook'}. All rights reserved.
+                        </span>
+                        <span className="hidden sm:inline-block w-px h-4 bg-[#0F2744]/25" aria-hidden="true" />
+                        <span className="inline-flex items-center gap-1.5">
+                          Made with
+                          for Creative Kids
+                        </span>
+                      </div>
+
+                      {visibleSocials.length > 0 && (
+                        <div className="flex items-center gap-2.5" aria-label="Social media links">
+                          {visibleSocials.map((item) => (
+                            <a
+                              key={item.key}
+                              href={socialLinks[item.key]}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              aria-label={`Follow Educational Downloadable Ebook on ${item.label}`}
+                              title={item.label}
+                              className={`w-9 h-9 rounded-full text-white shadow-sm flex items-center justify-center transition-all duration-200 hover:scale-110 hover:-translate-y-0.5 ${item.className}`}
+                            >
+                              {item.icon}
+                            </a>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              </footer>
+              );
 }
