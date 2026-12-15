@@ -43,7 +43,7 @@ export default function HeroBannerCarousel({ slides = [], heroThemes = DEFAULT_H
     >
       <div
         {...containerProps}
-        className={`relative overflow-hidden select-none touch-pan-y rounded-3xl sm:rounded-none border-2 border-amber-200/80 sm:border-0 shadow-card sm:shadow-none text-white min-h-[235px] sm:min-h-[490px] lg:min-h-[540px] ${
+        className={`relative overflow-hidden select-none touch-pan-y rounded-3xl sm:rounded-none border-2 border-amber-200/80 sm:border-0 shadow-card sm:shadow-none text-white min-h-[280px] sm:min-h-[490px] lg:min-h-[540px] ${
           currentSlide.bannerImage
             ? 'bg-transparent'
             : `bg-gradient-to-br ${heroThemes[currentSlide.theme] || heroThemes.crimson}`
@@ -51,7 +51,7 @@ export default function HeroBannerCarousel({ slides = [], heroThemes = DEFAULT_H
       >
         <div
           {...trackProps}
-          className="flex items-stretch w-full min-h-[235px] sm:min-h-[490px] lg:min-h-[540px] will-change-transform"
+          className="flex items-stretch w-full min-h-[280px] sm:min-h-[490px] lg:min-h-[540px] will-change-transform"
         >
           {extendedSlides.map((slide, idx) => {
             const isActiveSlot = idx === activeTrackIdx;
@@ -60,7 +60,7 @@ export default function HeroBannerCarousel({ slides = [], heroThemes = DEFAULT_H
               <div
                 key={`${slide.id}-slot-${idx}`}
                 aria-hidden={!isActiveSlot}
-                className={`w-full shrink-0 relative flex items-end overflow-hidden min-h-[235px] sm:min-h-[490px] lg:min-h-[540px] ${
+                className={`w-full shrink-0 relative flex items-end overflow-hidden min-h-[280px] sm:min-h-[490px] lg:min-h-[540px] ${
                   slide.bannerImage
                     ? 'bg-transparent'
                     : `bg-gradient-to-br ${heroThemes[slide.theme] || heroThemes.crimson}`
@@ -85,7 +85,7 @@ export default function HeroBannerCarousel({ slides = [], heroThemes = DEFAULT_H
                   draggable={false}
                   tabIndex={isActiveSlot ? undefined : -1}
                   aria-label={slide.title || 'Promotional Banner'}
-                  className="relative z-10 w-full h-full min-h-[235px] sm:min-h-[490px] lg:min-h-[540px] flex items-end"
+                  className="relative z-10 w-full h-full min-h-[280px] sm:min-h-[490px] lg:min-h-[540px] flex items-end"
                 >
                   {slide.showTextOverlay !== false && slide.subtitle && (
                     <div className="w-full max-w-4xl mx-auto px-4 pb-8 pt-4 sm:px-14 lg:px-16 sm:pb-12 sm:pt-6 text-center">

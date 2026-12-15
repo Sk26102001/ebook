@@ -70,11 +70,11 @@ export default function ShowcaseBannerSlider() {
     >
       <div
         {...containerProps}
-        className="relative w-full overflow-hidden select-none touch-pan-y bg-amber-50 min-h-[220px] sm:min-h-[340px] lg:min-h-[410px] cursor-grab active:cursor-grabbing flex items-stretch"
+        className="relative w-full overflow-hidden select-none touch-pan-y bg-amber-50 min-h-[290px] sm:min-h-[400px] lg:min-h-[480px] cursor-grab active:cursor-grabbing flex items-stretch"
       >
         <div
           {...trackProps}
-          className="flex items-stretch w-full min-h-[220px] sm:min-h-[340px] lg:min-h-[410px] will-change-transform"
+          className="flex items-stretch w-full min-h-[290px] sm:min-h-[400px] lg:min-h-[480px] will-change-transform"
         >
           {extendedSlides.map((slide, idx) => {
             const isActiveSlot = idx === activeTrackIdx;
@@ -82,7 +82,7 @@ export default function ShowcaseBannerSlider() {
               <div
                 key={`${slide.id}-slot-${idx}`}
                 aria-hidden={!isActiveSlot}
-                className="w-full shrink-0 relative overflow-hidden min-h-[220px] sm:min-h-[340px] lg:min-h-[410px]"
+                className="w-full shrink-0 relative overflow-hidden min-h-[290px] sm:min-h-[400px] lg:min-h-[480px]"
               >
                 <img
                   src={slide.image}

@@ -21,6 +21,9 @@ import PromoBannerScroller from '../../components/home/PromoBannerScroller';
 import { useToast } from '../../context/ToastContext';
 import BookCard from '../../components/ebooks/BookCard';
 import StarRating from '../../components/common/StarRating';
+import Pagination from '../../components/common/Pagination';
+
+const HOME_SECTION_PAGE_SIZE = 8;
 
 const PROMO_GRADIENTS = {
   rose: {
@@ -71,9 +74,9 @@ function SectionHeader({
         {ctaTo && ctaLabel && (
           <Link
             to={ctaTo}
-            className={`text-xs sm:text-sm font-extrabold inline-flex items-center gap-1 shrink-0 whitespace-nowrap transition-colors ${ctaClassName}`}
+            className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-xl border shadow-2xs text-xs sm:text-sm font-extrabold shrink-0 whitespace-nowrap transition-all hover:shadow-sm ${ctaClassName}`}
           >
-            {ctaLabel} <ArrowRight className="w-4 h-4" />
+            {ctaLabel} <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
           </Link>
         )}
       </div>
@@ -93,19 +96,30 @@ export default function HomePage() {
 
   const slides = (homepageContent.heroSlides || []).filter((s) => s.isActive !== false);
   const [newsletterEmail, setNewsletterEmail] = useState('');
+  const [categoryPage, setCategoryPage] = useState(1);
+  const [trendingPage, setTrendingPage] = useState(1);
 
   const featuredCategories = activeCategories.filter((c) =>
     homepageContent.featuredCategoryIds?.includes(c.id)
   );
   const displayCategories =
     featuredCategories.length > 0 ? featuredCategories : activeCategories;
+  const categoryTotalPages = Math.max(1, Math.ceil(displayCategories.length / HOME_SECTION_PAGE_SIZE));
+  const safeCategoryPage = Math.min(categoryPage, categoryTotalPages);
+  const paginatedCategories = displayCategories.slice(
+    (safeCategoryPage - 1) * HOME_SECTION_PAGE_SIZE,
+    safeCategoryPage * HOME_SECTION_PAGE_SIZE
+  );
 
-  const trendingBooks = publishedEbooks
-    .filter(
-      (b) =>
-        homepageContent.trendingBookIds?.includes(b.id) || b.isTrending
-    )
-    .slice(0, 4);
+  const trendingBooks = publishedEbooks.filter(
+    (b) => homepageContent.trendingBookIds?.includes(b.id) || b.isTrending
+  );
+  const trendingTotalPages = Math.max(1, Math.ceil(trendingBooks.length / HOME_SECTION_PAGE_SIZE));
+  const safeTrendingPage = Math.min(trendingPage, trendingTotalPages);
+  const paginatedTrendingBooks = trendingBooks.slice(
+    (safeTrendingPage - 1) * HOME_SECTION_PAGE_SIZE,
+    safeTrendingPage * HOME_SECTION_PAGE_SIZE
+  );
 
   const bestSellerBooks = [...publishedEbooks]
     .filter(
@@ -216,18 +230,18 @@ export default function HomePage() {
       <HeroBannerCarousel slides={slides} />
 
       {/* 2. FEATURED CATEGORIES */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12">
+      {/* <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 sm:pt-12">
         <SectionHeader
           badgeText="Explore Activity & Coloring Books"
           badgeClassName="bg-cyan-50 border-cyan-200 text-cyan-700"
-          title="New Arrivals"
+          title="New Launch"
           ctaTo="/ebooks"
           ctaLabel="View All"
-          ctaClassName="text-brand-600 hover:text-brand-700"
+          ctaClassName="border-rose-200 bg-rose-50/70 text-brand-600 hover:bg-rose-100/80 hover:border-rose-300 hover:text-brand-700"
         />
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5">
-          {displayCategories.map((cat) => {
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
+          {paginatedCategories.map((cat) => {
             const count = publishedEbooks.filter((b) => b.categoryId === cat.id).length;
             return (
               <Link
@@ -245,9 +259,7 @@ export default function HomePage() {
                 </div>
                 <div className="p-3 sm:p-4 flex-1 flex items-center justify-between gap-2">
                   <div className="min-w-0">
-                    {/* <h3 className="font-display text-xs sm:text-base font-bold text-slate-900 truncate group-hover:text-cyan-700 transition-colors">
-                      {cat.name}
-                    </h3> */}
+                
                     <p className="text-[11px] sm:text-xs font-semibold text-slate-500 mt-0.5">{count} Printable PDFs</p>
                   </div>
                   <span className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-amber-100 group-hover:bg-cyan-600 group-hover:text-white text-amber-900 flex items-center justify-center shrink-0 transition-colors">
@@ -258,10 +270,56 @@ export default function HomePage() {
             );
           })}
         </div>
+
+        <div className="mt-4">
+          <Pagination
+            currentPage={safeCategoryPage}
+            totalItems={displayCategories.length}
+            pageSize={HOME_SECTION_PAGE_SIZE}
+            onPageChange={setCategoryPage}
+          />
+        </div>
+      </section> */}
+
+
+      {/* 3. TRENDING E-BOOKS */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 sm:pt-12">
+        <SectionHeader
+          badgeText="Explore Activity & Coloring Books"
+          BadgeIcon={Flame}
+          badgeClassName="bg-rose-50 border-rose-200 text-brand-600"
+          title="New Launch"
+          ctaTo="/ebooks?sort=popular"
+          ctaLabel="View all"
+          ctaClassName="border-rose-200 bg-rose-50/70 text-brand-600 hover:bg-rose-100/80 hover:border-rose-300 hover:text-brand-700"
+        />
+
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
+          {paginatedTrendingBooks.map((book) => (
+            <BookCard key={book.id} book={book} />
+          ))}
+        </div>
+
+        <div className="mt-4">
+          <Pagination
+            currentPage={safeTrendingPage}
+            totalItems={trendingBooks.length}
+            pageSize={HOME_SECTION_PAGE_SIZE}
+            onPageChange={setTrendingPage}
+          />
+        </div>
       </section>
 
       {/* 2B. LITTLE ARTISTS DRAWING & COLORING BOOK CARTOON SHOWCASE */}
+
+
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-12">
+        <SectionHeader
+          badgeText="Bundle & Save Deals"
+          BadgeIcon={Tag}
+          badgeClassName="bg-[#2FCFAD] border-[#20B896] text-white shadow-2xs"
+          ctaClassName="border-amber-200 bg-amber-50/70 text-amber-700 hover:bg-amber-100/80 hover:border-amber-300 hover:text-amber-800"
+        />
         <div className="rounded-3xl bg-white border-2 border-amber-200/90 shadow-card overflow-hidden">
           <ShowcaseBannerSlider />
 
@@ -287,37 +345,20 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3. TRENDING E-BOOKS (temporarily disabled)
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14">
-        <SectionHeader
-          badgeText="Kid Favorites This Week"
-          BadgeIcon={Flame}
-          badgeClassName="bg-rose-50 border-rose-200 text-brand-600"
-          title="Trending Printable PDFs"
-          ctaTo="/ebooks?sort=popular"
-          ctaLabel="Explore More"
-          ctaClassName="text-brand-600 hover:text-brand-700"
-        />
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
-          {trendingBooks.map((book) => (
-            <BookCard key={book.id} book={book} />
-          ))}
-        </div>
-      </section>
-      */}
+
 
       {/* 4. PROMOTIONAL BANNERS */}
       {activePromoBanners.length > 0 && (
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14">
           <SectionHeader
-            badgeText="Bundle & Save Deals"
+            // badgeText="Bundle & Save Deals"
             BadgeIcon={Tag}
             badgeClassName="bg-amber-100 border-amber-200 text-amber-800"
             title="Shop By Category"
             ctaTo="/ebooks"
             ctaLabel="View All Category"
-            ctaClassName="text-amber-700 hover:text-amber-800"
+            ctaClassName="border-amber-200 bg-amber-50/70 text-amber-700 hover:bg-amber-100/80 hover:border-amber-300 hover:text-amber-800"
           />
 
           <PromoBannerScroller banners={activePromoBanners} promoGradients={PROMO_GRADIENTS} />

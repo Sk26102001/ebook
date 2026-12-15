@@ -43,6 +43,7 @@ export default function Pagination({
               key={page}
               type="button"
               onClick={() => onPageChange(page)}
+              aria-current={page === currentPage ? 'page' : undefined}
               className={`w-9 h-9 rounded-full text-sm font-extrabold transition-colors ${
                 page === currentPage
                   ? 'bg-cyan-600 text-white shadow-sm'

@@ -211,7 +211,7 @@ export default function Footer() {
       >
         <Link
           to="/ebooks"
-          className="group relative block w-full overflow-hidden border-y border-amber-200/75"
+          className="group relative block w-full overflow-hidden border-t border-amber-200/75"
           style={{
             background:
               'linear-gradient(90deg, #FFF8EA 0%, #FFF7EB 44%, #EAF6FC 72%, #D0EEF8 100%)',
@@ -341,7 +341,7 @@ export default function Footer() {
         </Link>
       </section>
 
-      <footer className="relative mt-8 sm:mt-10 overflow-hidden bg-gradient-to-b from-[#FFFFFF] via-[#F9FCFF] to-[#EEF7FF] border-t border-slate-200/75 text-slate-700">
+      <footer className="relative mt-0 overflow-hidden bg-gradient-to-b from-[#FFFFFF] via-[#F9FCFF] to-[#EEF7FF] border-t border-slate-200/75 text-slate-700">
       {/* Top Decorative Paper Airplane, Stars & Corner Rainbow Pencil Cup */}
       <div className="pointer-events-none absolute inset-x-0 top-0 h-72" aria-hidden="true">
         {/* Small Yellow Star Top-Left (above title area, never overlapping letters) */}
@@ -430,7 +430,7 @@ export default function Footer() {
       </div>
 
       {/* Main 4-Column Content Area (Quick Links & Support sit in 2 columns on mobile) */}
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 lg:pt-16 pb-4 lg:pb-8">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-10 lg:pt-12 pb-4 lg:pb-8">
           <div className="grid grid-cols-2 lg:grid-cols-[1.14fr_0.92fr_0.96fr_1.34fr] gap-3 sm:gap-4 lg:gap-5 items-stretch lg:pr-14 xl:pr-16">
             {/* Column 1: Brand, Tagline & Kids Drawing Desk */}
               <div className="col-span-2 lg:col-span-1 lg:pr-2 pb-2 lg:pb-0 flex flex-col justify-between h-full">

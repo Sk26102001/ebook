@@ -25,8 +25,17 @@ const LEGACY_CATEGORY_NAMES = new Set([
 export function EbookProvider({ children }) {
   const [storedCategories, setCategories] = useLocalStorage('rv_categories', initialCategories);
 
+  // Merge any newly introduced built-in categories when upgrading stored state, plus legacy cleanup
+  const storedCatList = storedCategories || initialCategories;
+  const mergedRawCategories = !storedCatList.some((c) => c.id === 'cat-dinos')
+    ? [
+        ...storedCatList,
+        ...initialCategories.filter((ic) => !storedCatList.some((sc) => sc.id === ic.id)),
+      ]
+    : storedCatList;
+
   // Upgrade legacy category images and names to relatable children's themes
-  const categories = (storedCategories || initialCategories).map((cat) => {
+  const categories = mergedRawCategories.map((cat) => {
     const freshMatch = initialCategories.find((c) => c.id === cat.id);
     const isBuiltInOrSvg =
       typeof cat.image === 'string' &&
@@ -52,8 +61,17 @@ export function EbookProvider({ children }) {
 
   const [storedEbooks, setEbooks] = useLocalStorage('rv_ebooks', initialEbooks);
 
+  // Merge newly added catalog books when upgrading stored localStorage snapshots
+  const storedEbookList = storedEbooks || initialEbooks;
+  const mergedRawEbooks = !storedEbookList.some((b) => b.id === 'ebk-119')
+    ? [
+        ...storedEbookList,
+        ...initialEbooks.filter((ib) => !storedEbookList.some((sb) => sb.id === ib.id)),
+      ]
+    : storedEbookList;
+
   // Upgrade legacy SVG covers and legacy adult category names to children's categories
-  const ebooks = (storedEbooks || initialEbooks).map((book) => {
+  const ebooks = mergedRawEbooks.map((book) => {
     const freshMatch = initialEbooks.find((b) => b.id === book.id);
     const isBuiltInOrSvg =
       typeof book.coverImage === 'string' &&
@@ -80,11 +98,31 @@ export function EbookProvider({ children }) {
     initialHomepageContent
   );
 
+  const storedFeaturedCats = storedHomepageContent?.featuredCategoryIds;
+  const mergedFeaturedCategoryIds =
+    Array.isArray(storedFeaturedCats) &&
+    storedFeaturedCats.length > 0 &&
+    storedFeaturedCats.length <= 8 &&
+    !storedFeaturedCats.includes('cat-dinos')
+      ? Array.from(new Set([...storedFeaturedCats, ...initialHomepageContent.featuredCategoryIds]))
+      : storedFeaturedCats || initialHomepageContent.featuredCategoryIds;
+
+  const storedTrendingIds = storedHomepageContent?.trendingBookIds;
+  const mergedTrendingBookIds =
+    Array.isArray(storedTrendingIds) &&
+    storedTrendingIds.length > 0 &&
+    storedTrendingIds.length <= 8 &&
+    !storedTrendingIds.includes('ebk-119')
+      ? Array.from(new Set([...storedTrendingIds, ...initialHomepageContent.trendingBookIds]))
+      : storedTrendingIds || initialHomepageContent.trendingBookIds;
+
   // Hydrate missing or legacy SVG/asset/adult hero content with children's defaults
   const LEGACY_HERO_PATTERN = /tech\s*&\s*ai|indian book fest|career,\s*mindset|nifty|react|exam prep/i;
   const homepageContent = {
     ...initialHomepageContent,
     ...storedHomepageContent,
+    featuredCategoryIds: mergedFeaturedCategoryIds,
+    trendingBookIds: mergedTrendingBookIds,
     announcementText:
       storedHomepageContent?.announcementText &&
       !/book fest|500\+\s*e-books/i.test(storedHomepageContent.announcementText)
