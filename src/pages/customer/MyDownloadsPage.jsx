@@ -94,7 +94,7 @@ export default function MyDownloadsPage() {
             return (
               <div
                 key={dl.id}
-                className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-5"
+                className="bg-white rounded-2xl border border-yellow-400 p-4 sm:p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-5"
               >
                 <div className="flex items-start sm:items-center gap-4 min-w-0">
                   <img

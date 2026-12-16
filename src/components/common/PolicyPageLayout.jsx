@@ -57,7 +57,7 @@ export default function PolicyPageLayout({
 
       <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Quick Section Jump */}
-        <aside className="lg:col-span-4 bg-white rounded-2xl border border-slate-200 p-5 shadow-xs lg:sticky lg:top-36">
+        <aside className="lg:col-span-4 bg-white rounded-2xl border border-yellow-400 p-5 shadow-xs lg:sticky lg:top-36">
           <h2 className="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-3">
             In This Document
           </h2>
@@ -94,7 +94,7 @@ export default function PolicyPageLayout({
             <section
               key={sec.id}
               id={sec.id}
-              className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs scroll-mt-36"
+              className="bg-white rounded-2xl border border-yellow-400 p-6 shadow-xs scroll-mt-36"
             >
               <h2 className="text-lg font-extrabold text-slate-900">
                 {idx + 1}. {sec.heading}

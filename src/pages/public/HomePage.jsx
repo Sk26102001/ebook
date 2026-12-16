@@ -23,24 +23,24 @@ import BookCard from '../../components/ebooks/BookCard';
 import StarRating from '../../components/common/StarRating';
 import Pagination from '../../components/common/Pagination';
 
-const HOME_SECTION_PAGE_SIZE = 8;
+const HOME_SECTION_PAGE_SIZE = 10;
 
 const PROMO_GRADIENTS = {
   rose: {
     gradient: 'from-rose-500 via-pink-500 to-orange-400',
-    border: 'border-rose-200 hover:border-rose-300',
+    border: 'border-yellow-400 hover:border-yellow-500',
     tagText: 'text-rose-700',
     ctaText: 'text-rose-600',
   },
   indigo: {
     gradient: 'from-sky-500 via-cyan-500 to-indigo-500',
-    border: 'border-cyan-200 hover:border-cyan-300',
+    border: 'border-yellow-400 hover:border-yellow-500',
     tagText: 'text-cyan-700',
     ctaText: 'text-cyan-700',
   },
   amber: {
     gradient: 'from-amber-500 via-orange-400 to-rose-500',
-    border: 'border-amber-200 hover:border-amber-300',
+    border: 'border-yellow-400 hover:border-yellow-500',
     tagText: 'text-amber-800',
     ctaText: 'text-amber-700',
   },
@@ -186,7 +186,7 @@ export default function HomePage() {
   ];
 
   return (
-    <div className="pb-12">
+    <div className="pb-12 bg-white">
       <SEO
         title="Educational Downloadable Ebook — India's Premier Digital E-Book Store"
         description="Explore curated digital e-books in Technology, AI, Business, Finance, Self-Growth, Design, and Competitive Exams with instant lifetime PDF & EPUB downloads."
@@ -240,7 +240,7 @@ export default function HomePage() {
           ctaClassName="border-rose-200 bg-rose-50/70 text-brand-600 hover:bg-rose-100/80 hover:border-rose-300 hover:text-brand-700"
         />
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
+        <div className="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
           {paginatedCategories.map((cat) => {
             const count = publishedEbooks.filter((b) => b.categoryId === cat.id).length;
             return (
@@ -294,7 +294,7 @@ export default function HomePage() {
           ctaClassName="border-rose-200 bg-rose-50/70 text-brand-600 hover:bg-rose-100/80 hover:border-rose-300 hover:text-brand-700"
         />
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
+        <div className="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
           {paginatedTrendingBooks.map((book) => (
             <BookCard key={book.id} book={book} />
           ))}
@@ -320,7 +320,7 @@ export default function HomePage() {
           badgeClassName="bg-[#2FCFAD] border-[#20B896] text-white shadow-2xs"
           ctaClassName="border-amber-200 bg-amber-50/70 text-amber-700 hover:bg-amber-100/80 hover:border-amber-300 hover:text-amber-800"
         />
-        <div className="rounded-3xl bg-white border-2 border-amber-200/90 shadow-card overflow-hidden">
+        <div className="rounded-3xl bg-white border border-yellow-400 shadow-card overflow-hidden">
           <ShowcaseBannerSlider />
 
           <div className="p-5 sm:p-8 lg:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-5 sm:gap-6">
@@ -378,7 +378,7 @@ export default function HomePage() {
           ctaClassName="text-indigoPro-600 hover:text-indigoPro-700"
         />
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
+        <div className="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
           {bestSellerBooks.map((book) => (
             <BookCard key={book.id} book={book} />
           ))}
@@ -397,7 +397,7 @@ export default function HomePage() {
           ctaClassName="text-emerald-700 hover:text-emerald-800"
         />
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
+        <div className="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
           {recentlyAddedBooks.map((book) => (
             <BookCard key={book.id} book={book} />
           ))}
@@ -406,7 +406,7 @@ export default function HomePage() {
 
       {/* 8. WHY CHOOSE US */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14">
-        <div className="rounded-3xl bg-white border-2 border-cyan-200/80 p-6 sm:p-10 shadow-card">
+        <div className="rounded-3xl bg-white border border-yellow-400 p-6 sm:p-10 shadow-card">
           <SectionHeader
             badgeText="Our Kid-Safe PDF Promise"
             badgeClassName="bg-amber-100 border-transparent text-amber-900"
@@ -420,33 +420,33 @@ export default function HomePage() {
                 title: 'Instant Printable PDFs',
                 desc: 'Zero shipping delays — download crisp coloring books in PDF form right after checkout.',
                 color: 'bg-rose-100 text-brand-600',
-                cardBg: 'bg-rose-50/50 border-rose-200/70',
+                cardBg: 'bg-rose-50/50 border-yellow-400',
               },
               {
                 icon: InfinityIcon,
                 title: 'Reprint Unlimited Times',
                 desc: 'Keep copies forever in My Downloads so kids can print and color favorite pages again.',
                 color: 'bg-cyan-100 text-cyan-700',
-                cardBg: 'bg-cyan-50/50 border-cyan-200/70',
+                cardBg: 'bg-cyan-50/50 border-yellow-400',
               },
               {
                 icon: Award,
                 title: 'Kid-Friendly Artwork',
                 desc: 'Bold lines, clear page layouts, and joyful educational themes built for crayons & markers.',
                 color: 'bg-amber-100 text-amber-700',
-                cardBg: 'bg-amber-50/60 border-amber-200/70',
+                cardBg: 'bg-amber-50/60 border-yellow-400',
               },
               {
                 icon: ShieldCheck,
                 title: 'Parent-Safe Checkout',
                 desc: 'Quick no-signup shopping with instant coupon savings and simulated UPI, cards & wallets.',
                 color: 'bg-emerald-100 text-emerald-700',
-                cardBg: 'bg-emerald-50/50 border-emerald-200/70',
+                cardBg: 'bg-emerald-50/50 border-yellow-400',
               },
             ].map((item) => {
               const Icon = item.icon;
               return (
-                <div key={item.title} className={`p-5 rounded-3xl border-2 ${item.cardBg}`}>
+                <div key={item.title} className={`p-5 rounded-3xl border ${item.cardBg}`}>
                   <div className={`w-12 h-12 rounded-2xl ${item.color} flex items-center justify-center mb-3.5 shadow-xs`}>
                     <Icon className="w-6 h-6" />
                   </div>
@@ -471,7 +471,7 @@ export default function HomePage() {
           {(homepageContent.testimonials || []).map((t) => (
             <div
               key={t.id}
-              className="rounded-3xl bg-white border-2 border-amber-200/75 p-6 shadow-card flex flex-col justify-between"
+              className="rounded-3xl bg-white border border-yellow-400 p-6 shadow-card flex flex-col justify-between"
             >
               <div>
                 <StarRating rating={t.rating} size="sm" />

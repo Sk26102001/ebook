@@ -47,7 +47,7 @@ export default function Pagination({
               className={`w-9 h-9 rounded-full text-sm font-extrabold transition-colors ${
                 page === currentPage
                   ? 'bg-cyan-600 text-white shadow-sm'
-                  : 'border-2 border-amber-200 bg-white text-slate-700 hover:bg-amber-50'
+                  : 'border border-yellow-400 bg-white text-slate-700 hover:bg-yellow-50'
               }`}
             >
               {page}

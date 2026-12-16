@@ -43,7 +43,7 @@ export default function HeroBannerCarousel({ slides = [], heroThemes = DEFAULT_H
     >
       <div
         {...containerProps}
-        className={`relative overflow-hidden select-none touch-pan-y rounded-3xl sm:rounded-none border-2 border-amber-200/80 sm:border-0 shadow-card sm:shadow-none text-white min-h-[280px] sm:min-h-[490px] lg:min-h-[540px] ${
+        className={`relative overflow-hidden select-none touch-pan-y rounded-3xl sm:rounded-none border border-yellow-400 sm:border-0 shadow-card sm:shadow-none text-white min-h-[280px] sm:min-h-[490px] lg:min-h-[540px] ${
           currentSlide.bannerImage
             ? 'bg-transparent'
             : `bg-gradient-to-br ${heroThemes[currentSlide.theme] || heroThemes.crimson}`

@@ -39,7 +39,7 @@ export default function PromoBannerScroller({ banners = [], promoGradients = {} 
                     to={banner.ctaLink || '/ebooks'}
                     draggable={false}
                     tabIndex={isPrimary ? 0 : -1}
-                    className={`w-[82vw] max-w-[330px] sm:w-[340px] lg:w-[385px] shrink-0 group rounded-3xl overflow-hidden bg-white border-2 ${theme.border} shadow-card hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300 flex flex-col`}
+                    className={`w-[82vw] max-w-[330px] sm:w-[340px] lg:w-[385px] shrink-0 group rounded-3xl overflow-hidden bg-white border ${theme.border} shadow-card hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300 flex flex-col`}
                   >
                     <div className="relative h-64 sm:h-[264px] overflow-hidden bg-amber-50 shrink-0">
                       <img

@@ -52,7 +52,7 @@ export default function MyProfilePage() {
         {/* Edit Personal Details */}
         <form
           onSubmit={handleSaveProfile}
-          className="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-4"
+          className="lg:col-span-7 bg-white rounded-2xl border border-yellow-400 p-6 shadow-xs space-y-4"
         >
           <h2 className="text-base font-extrabold text-slate-900">Personal Information</h2>
 

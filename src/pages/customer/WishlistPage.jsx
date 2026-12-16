@@ -43,7 +43,7 @@ export default function WishlistPage() {
             return (
               <div
                 key={book.id}
-                className="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs flex flex-col"
+                className="bg-white rounded-2xl border border-yellow-400 p-4 shadow-xs flex flex-col"
               >
                 <Link
                   to={`/ebooks/${book.id}`}

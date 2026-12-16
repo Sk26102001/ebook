@@ -73,7 +73,7 @@ export default function CartPage() {
             {cartItems.map((book) => (
               <div
                 key={book.id}
-                className="bg-white rounded-2xl border border-slate-200 p-3.5 sm:p-5 flex items-center gap-3.5 sm:gap-6 shadow-xs"
+                className="bg-white rounded-2xl border border-yellow-400 p-3.5 sm:p-5 flex items-center gap-3.5 sm:gap-6 shadow-xs"
               >
                 <Link
                   to={`/ebooks/${book.id}`}
@@ -140,7 +140,7 @@ export default function CartPage() {
           {/* Order Summary */}
           <div className="lg:col-span-4 space-y-5 lg:sticky lg:top-36">
             {/* Summary Card */}
-            <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-4">
+            <div className="bg-white rounded-2xl border border-yellow-400 p-5 shadow-xs space-y-4">
               <h3 className="text-base font-extrabold text-slate-900">Order Summary</h3>
 
               <div className="space-y-2.5 text-sm">

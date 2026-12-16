@@ -19,7 +19,7 @@ export default function CategoryScrollerBar({ activeCategories = [] }) {
     location.pathname === '/ebooks' && !activeCategoryId && !isUnder199Active;
 
   return (
-    <div className="border-t border-amber-100 bg-white/85">
+    <div className="border-t border-yellow-300/70 bg-white">
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
         <nav
           aria-label="Category quick scroller"

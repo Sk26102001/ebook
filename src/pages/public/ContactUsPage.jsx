@@ -157,7 +157,7 @@ export default function ContactUsPage() {
           return (
             <div
               key={card.title}
-              className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs"
+              className="bg-white rounded-2xl border border-yellow-400 p-5 shadow-xs"
             >
               <div className={`w-10 h-10 rounded-xl ${card.color} flex items-center justify-center mb-3.5`}>
                 <Icon className="w-5 h-5" />
@@ -174,7 +174,7 @@ export default function ContactUsPage() {
 
       {/* Contact Form + FAQ */}
       <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        <div className="lg:col-span-7 bg-white rounded-3xl border-2 border-amber-200/80 p-6 sm:p-8 shadow-card">
+        <div className="lg:col-span-7 bg-white rounded-3xl border border-yellow-400 p-6 sm:p-8 shadow-card">
           <h2 className="font-display text-xl font-bold text-slate-900">Send Us a Message</h2>
           <p className="text-xs sm:text-sm text-slate-500 mt-1">
             Fill out the form below and our parent &amp; teacher support desk will get back to you.
@@ -258,7 +258,7 @@ export default function ContactUsPage() {
         </div>
 
         {/* FAQ Accordion */}
-        <div className="lg:col-span-5 bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-xs space-y-4">
+        <div className="lg:col-span-5 bg-white rounded-3xl border border-yellow-400 p-6 sm:p-8 shadow-xs space-y-4">
           <div className="flex items-center gap-2">
             <HelpCircle className="w-5 h-5 text-indigoPro-600" />
             <h2 className="text-lg font-extrabold text-slate-900">Frequently Asked Questions</h2>

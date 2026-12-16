@@ -40,7 +40,7 @@ export default function Modal({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 12 }}
             transition={{ duration: 0.18 }}
-            className={`relative z-10 w-full ${maxWidth} rounded-3xl bg-white shadow-2xl border-2 border-amber-200/80 overflow-hidden flex flex-col max-h-[90vh]`}
+            className={`relative z-10 w-full ${maxWidth} rounded-3xl bg-white shadow-2xl border border-yellow-400 overflow-hidden flex flex-col max-h-[90vh]`}
           >
             {(title || subtitle) && (
               <div className="flex items-start justify-between gap-4 px-6 py-4 border-b border-amber-100 bg-amber-50/40">

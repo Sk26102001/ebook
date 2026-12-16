@@ -17,7 +17,7 @@ import SEO from '../../components/common/SEO';
 import Pagination from '../../components/common/Pagination';
 import EmptyState from '../../components/common/EmptyState';
 
-const PAGE_SIZE = 8;
+const PAGE_SIZE = 12;
 
 const PRICE_RANGES = [
   { id: 'all', label: 'All Prices', min: 0, max: Infinity },
@@ -470,7 +470,7 @@ export default function BrowseEbooksPage() {
 
       <div className="mt-7 grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
         {/* Desktop Sidebar */}
-        <aside className="hidden lg:block lg:col-span-3 bg-white rounded-3xl border-2 border-amber-200/80 p-5 shadow-card sticky top-36">
+        <aside className="hidden lg:block lg:col-span-3 bg-white rounded-3xl border border-yellow-400 p-5 shadow-card sticky top-36">
           <FilterPanelContent />
         </aside>
 
@@ -485,7 +485,7 @@ export default function BrowseEbooksPage() {
 
           {paginatedBooks.length > 0 ? (
             <>
-              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 lg:gap-4">
                 {paginatedBooks.map((book) => (
                   <BookCard key={book.id} book={book} />
                 ))}

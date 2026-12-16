@@ -5,9 +5,9 @@ import Footer from '../components/navigation/Footer';
 
 export default function MainLayout() {
   return (
-    <div className="min-h-screen flex flex-col bg-transparent">
+    <div className="min-h-screen flex flex-col bg-white">
       <Navbar />
-      <main className="flex-1">
+      <main className="flex-1 bg-white">
         <Outlet />
       </main>
       <Footer />

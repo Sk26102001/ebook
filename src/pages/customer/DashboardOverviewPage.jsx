@@ -94,7 +94,7 @@ export default function DashboardOverviewPage() {
           return (
             <div
               key={s.label}
-              className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs"
+              className="bg-white rounded-2xl border border-yellow-400 p-4 sm:p-5 shadow-xs"
             >
               <div className={`w-10 h-10 rounded-xl ${s.color} flex items-center justify-center mb-3`}>
                 <Icon className="w-5 h-5" />
@@ -107,7 +107,7 @@ export default function DashboardOverviewPage() {
       </div>
 
       {/* Recent Orders */}
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+      <div className="bg-white rounded-2xl border border-yellow-400 shadow-xs overflow-hidden">
         <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
           <h2 className="text-base font-extrabold text-slate-900">Recent Orders</h2>
           <Link
@@ -160,7 +160,7 @@ export default function DashboardOverviewPage() {
       </div>
 
       {/* Recently Purchased Books */}
-      <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs">
+      <div className="bg-white rounded-2xl border border-yellow-400 p-6 shadow-xs">
         <div className="flex items-center justify-between mb-4">
           <h2 className="text-base font-extrabold text-slate-900">Recently Purchased Books</h2>
           <Link

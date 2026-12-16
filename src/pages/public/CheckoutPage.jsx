@@ -172,7 +172,7 @@ export default function CheckoutPage() {
         {/* Left: Customer Details & Payment Methods */}
         <div className="lg:col-span-7 space-y-6">
           {/* Customer Details */}
-          <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs">
+          <div className="bg-white rounded-2xl border border-yellow-400 p-6 shadow-xs">
             <h2 className="text-lg font-extrabold text-slate-900 mb-1">1. Customer Details</h2>
             <p className="text-xs text-slate-500 mb-5">
               Download access and receipt details will be linked to this customer profile.
@@ -224,7 +224,7 @@ export default function CheckoutPage() {
           </div>
 
           {/* Payment Method Selection */}
-          <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs">
+          <div className="bg-white rounded-2xl border border-yellow-400 p-6 shadow-xs">
             <h2 className="text-lg font-extrabold text-slate-900 mb-1">
               2. Payment Method (Simulated)
             </h2>
@@ -332,7 +332,7 @@ export default function CheckoutPage() {
         </div>
 
         {/* Right: Order Summary */}
-        <div className="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-6 shadow-xs sticky top-36 space-y-5">
+        <div className="lg:col-span-5 bg-white rounded-2xl border border-yellow-400 p-6 shadow-xs sticky top-36 space-y-5">
           <div className="flex items-center justify-between">
             <h2 className="text-lg font-extrabold text-slate-900">Order Summary</h2>
             <Link to="/cart" className="text-xs font-bold text-brand-600 hover:underline">

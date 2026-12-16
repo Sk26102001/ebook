@@ -37,7 +37,7 @@ export default function MyOrdersPage() {
           onAction={() => (window.location.href = '/ebooks')}
         />
       ) : (
-        <div className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+        <div className="bg-white rounded-2xl border border-yellow-400 shadow-xs overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
               <thead className="bg-slate-50 text-xs text-slate-500 uppercase border-b border-slate-200">

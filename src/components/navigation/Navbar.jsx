@@ -112,7 +112,7 @@ export default function Navbar() {
       initial={{ opacity: 0, y: 6 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: 6 }}
-      className="absolute left-0 right-0 md:right-auto md:w-full md:min-w-[360px] top-full mt-2 bg-white rounded-3xl border-2 border-amber-200/80 shadow-2xl overflow-hidden z-50"
+      className="absolute left-0 right-0 md:right-auto md:w-full md:min-w-[360px] top-full mt-2 bg-white rounded-3xl border border-yellow-400 shadow-2xl overflow-hidden z-50"
     >
       {searchResults.length > 0 ? (
         <div className="divide-y divide-amber-100">
@@ -158,7 +158,7 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b-2 border-amber-200/70 shadow-xs">
+      <header className="sticky top-0 z-40 bg-white border-b border-yellow-400/70 shadow-xs">
         {/* Top Playful Announcement Strip */}
         {/* <div className="bg-gradient-to-r from-cyan-600 via-teal-500 to-indigo-600 text-white text-xs py-2 px-4">
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
@@ -345,7 +345,7 @@ export default function Navbar() {
                       transition={{ duration: 0.15 }}
                       role="menu"
                       aria-label="User account links"
-                      className="absolute right-0 top-full mt-2 w-52 bg-white rounded-3xl border-2 border-amber-200/80 shadow-2xl p-2 z-50"
+                      className="absolute right-0 top-full mt-2 w-52 bg-white rounded-3xl border border-yellow-400 shadow-2xl p-2 z-50"
                     >
                       <Link
                         to="/account/profile"
@@ -472,7 +472,7 @@ export default function Navbar() {
                     </Link>
                     <Link
                       to="/ebooks"
-                      className="block px-3 py-2 rounded-2xl text-sm font-bold text-slate-800 hover:bg-amber-100/60"
+                      className="block px-3 py-2 rounded-2xl text-sm font-bold text-slate-600 hover:bg-amber-100/60"
                     >
                       Explore All PDF Books
                     </Link>
@@ -488,7 +488,7 @@ export default function Navbar() {
                   </div>
                 </div>
 
-                <div className="border-t border-amber-100 pt-4">
+                {/* <div className="border-t border-amber-100 pt-4">
                   <p className="text-[11px] font-extrabold uppercase tracking-wider text-cyan-700 mb-2">
                     Quick Links
                   </p>
@@ -540,7 +540,7 @@ export default function Navbar() {
                       Admin Management Panel
                     </Link>
                   </div>
-                </div>
+                </div> */}
 
                 <div className="border-t border-amber-100 pt-4">
                   <p className="text-[11px] font-extrabold uppercase tracking-wider text-cyan-700 mb-2">

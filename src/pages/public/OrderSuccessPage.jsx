@@ -60,7 +60,7 @@ export default function OrderSuccessPage() {
         initial={{ opacity: 0, y: 18 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4 }}
-        className="bg-white rounded-3xl border-2 border-amber-200/80 shadow-card overflow-hidden"
+        className="bg-white rounded-3xl border border-yellow-400 shadow-card overflow-hidden"
       >
         {/* Celebration Banner */}
         <div className="bg-gradient-to-br from-emerald-500 via-teal-500 to-cyan-600 text-white p-8 sm:p-10 text-center relative overflow-hidden">

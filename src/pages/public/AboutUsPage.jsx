@@ -140,7 +140,7 @@ export default function AboutUsPage() {
             return (
               <div
                 key={pillar.title}
-                className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs"
+                className="bg-white rounded-2xl border border-yellow-400 p-5 shadow-xs"
               >
                 <div className={`w-10 h-10 rounded-xl ${pillar.color} flex items-center justify-center mb-3`}>
                   <Icon className="w-5 h-5" />
@@ -154,7 +154,7 @@ export default function AboutUsPage() {
       </section>
 
       {/* Bottom CTA */}
-      <section className="rounded-3xl bg-white border border-slate-200 p-8 sm:p-10 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-xs">
+      <section className="rounded-3xl bg-white border border-yellow-400 p-8 sm:p-10 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-xs">
         <div>
           <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900">
             Ready to start building your digital library?

@@ -4,14 +4,12 @@ import { AnimatePresence, motion } from 'framer-motion';
 import {
   ShoppingCart,
   Zap,
-  Heart,
   CheckCircle2,
   FileText,
   Globe,
   BookOpen,
   HardDrive,
   ShieldCheck,
-  Check,
   ListOrdered,
   Lightbulb,
   MessageSquare,
@@ -19,13 +17,13 @@ import {
   ChevronRight,
   ZoomIn,
   X,
+  Star,
+  Check,
 } from 'lucide-react';
 import { useEbooks } from '../../context/EbookContext';
 import { useCart } from '../../context/CartContext';
-import { useWishlist } from '../../context/WishlistContext';
 import { useToast } from '../../context/ToastContext';
 import { useAuth } from '../../context/AuthContext';
-import { useOrders } from '../../context/OrderContext';
 import { useMobileDrawer } from '../../hooks/useMobileDrawer';
 import Breadcrumb from '../../components/common/Breadcrumb';
 import SEO from '../../components/common/SEO';
@@ -40,10 +38,8 @@ export default function EbookDetailsPage() {
   const navigate = useNavigate();
   const { publishedEbooks, reviews, addReview } = useEbooks();
   const { addToCart, isInCart } = useCart();
-  const { toggleWishlist, isInWishlist } = useWishlist();
   const { toast } = useToast();
   const { customerUser } = useAuth();
-  const { downloads } = useOrders();
 
   const book = publishedEbooks.find((b) => b.id === id);
 
@@ -115,16 +111,6 @@ export default function EbookDetailsPage() {
   }
 
   const inCart = isInCart(book.id);
-  const wishlisted = isInWishlist(book.id);
-  const isPurchased = Boolean(
-    customerUser &&
-    downloads.some(
-      (d) =>
-        (d.customerId === customerUser.id ||
-          d.customerEmail.toLowerCase() === customerUser.email.toLowerCase()) &&
-        d.bookId === book.id
-    )
-  );
 
   const approvedReviews = reviews.filter(
     (r) => r.bookId === book.id && r.status === 'Approved'
@@ -148,11 +134,6 @@ export default function EbookDetailsPage() {
       addToCart(book.id);
     }
     navigate('/checkout');
-  };
-
-  const handleWishlist = () => {
-    const added = toggleWishlist(book.id);
-    toast.success(added ? 'Added to wishlist.' : 'Removed from wishlist.');
   };
 
   const handleSubmitReview = (e) => {
@@ -182,7 +163,7 @@ export default function EbookDetailsPage() {
       : 'https://educationaldownloadableebook.com';
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 pb-8 sm:pt-4">
       <SEO
         title={book.seoTitle || `${book.title} by ${book.author}`}
         description={book.seoDescription || book.shortDescription || book.description}
@@ -245,31 +226,17 @@ export default function EbookDetailsPage() {
           { label: 'Home', to: '/' },
           { label: 'E-Books', to: '/ebooks' },
           { label: book.category, to: `/ebooks?category=${book.categoryId}` },
-          { label: book.title },
+
         ]}
       />
 
       {/* Main Product Showcase */}
-      <div className="mt-5 sm:mt-6 bg-white rounded-3xl border-2 border-amber-200/80 p-4 sm:p-8 lg:p-10 shadow-card grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12">
+      <div className="mt-2.5 sm:mt-3 bg-white rounded-3xl border border-yellow-400 p-4 sm:p-8 lg:p-10 shadow-card grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12">
         {/* Left: Cover & Interactive Preview Gallery */}
         <div className="lg:col-span-5 flex flex-col items-center">
-          <div className="relative w-full max-w-sm rounded-3xl bg-gradient-to-br from-sky-50 via-amber-50/70 to-rose-50/70 border-2 border-amber-200/70 pt-14 pb-5 px-5 sm:pt-16 sm:pb-6 sm:px-8 flex flex-col items-center justify-center">
-            {book.discountPercent > 0 && (
-              <span className="absolute top-3.5 left-3.5 sm:top-4 sm:left-4 z-20 px-3.5 py-1 rounded-full bg-gradient-to-r from-brand-500 to-orange-500 text-white text-xs font-extrabold shadow-sm">
-                SAVE {book.discountPercent}%
-              </span>
-            )}
-            <button
-              type="button"
-              onClick={handleWishlist}
-              aria-label="Toggle wishlist"
-              className={`absolute top-3.5 right-3.5 sm:top-4 sm:right-4 z-20 w-10 h-10 rounded-full flex items-center justify-center border-2 transition-colors ${wishlisted
-                ? 'bg-rose-50 border-rose-300 text-brand-600'
-                : 'bg-white border-amber-200 text-slate-500 hover:text-brand-600'
-                }`}
-            >
-              <Heart className={`w-5 h-5 ${wishlisted ? 'fill-brand-600' : ''}`} />
-            </button>
+          <div className="relative w-full max-w-sm py-2 px-4 sm:py-3 sm:px-6 flex flex-col items-center justify-center">
+
+
 
             {previewImages.length > 1 && (
               <>
@@ -299,9 +266,8 @@ export default function EbookDetailsPage() {
               className="group relative focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 rounded-2xl"
             >
               <div
-                className={`w-48 sm:w-64 aspect-[3/4] rounded-2xl overflow-hidden shadow-book bg-white ring-4 ring-white/80 transition-transform duration-200 group-hover:scale-[1.02] ${
-                  activePreview.isCover ? 'book-spine-effect' : ''
-                }`}
+                className={`w-56 sm:w-72 md:w-80 aspect-[3/4] rounded-2xl overflow-hidden shadow-book bg-white transition-transform duration-200 group-hover:scale-[1.02] ${activePreview.isCover ? 'book-spine-effect' : ''
+                  }`}
               >
                 <img
                   src={activePreview.src}
@@ -342,11 +308,10 @@ export default function EbookDetailsPage() {
                     aria-selected={isActive}
                     aria-label={`View ${img.label}`}
                     onClick={() => setActiveImageIndex(idx)}
-                    className={`group flex flex-col items-center rounded-2xl p-1.5 bg-white border-2 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
-                      isActive
-                        ? 'border-brand-500 ring-2 ring-brand-200 shadow-sm'
-                        : 'border-amber-200/80 hover:border-cyan-300 opacity-85 hover:opacity-100'
-                    }`}
+                    className={`group flex flex-col items-center rounded-2xl p-1.5 bg-white border transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${isActive
+                      ? 'border-black ring-1 ring-black shadow-sm'
+                      : 'border-yellow-400 hover:border-yellow-500 opacity-85 hover:opacity-100'
+                      }`}
                   >
                     <div className="w-full aspect-[3/4] rounded-xl overflow-hidden bg-amber-50/50">
                       <img
@@ -356,9 +321,8 @@ export default function EbookDetailsPage() {
                       />
                     </div>
                     <span
-                      className={`mt-1 text-[10px] font-extrabold leading-tight truncate max-w-full ${
-                        isActive ? 'text-brand-600' : 'text-slate-600'
-                      }`}
+                      className={`mt-1 text-[10px] font-extrabold leading-tight truncate max-w-full ${isActive ? 'text-black' : 'text-slate-600'
+                        }`}
                     >
                       {img.shortLabel || img.label}
                     </span>
@@ -371,52 +335,37 @@ export default function EbookDetailsPage() {
 
         {/* Right: Info & Actions */}
         <div className="lg:col-span-7 flex flex-col">
-          <div className="flex flex-wrap items-center gap-2 mb-3">
-            <Link
-              to={`/ebooks?category=${book.categoryId}`}
-              className="px-3.5 py-1 rounded-full bg-cyan-100 text-cyan-800 text-xs font-extrabold"
-            >
-              {book.category}
-            </Link>
-            {book.subcategory && (
-              <span className="px-3.5 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold">
-                {book.subcategory}
-              </span>
-            )}
-            {book.isBestSeller && (
-              <span className="px-3.5 py-1 rounded-full bg-amber-300 text-amber-950 text-xs font-extrabold">
-                ★ Kids Pick
-              </span>
-            )}
-          </div>
+
 
           <h1 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-900 tracking-tight leading-tight">
             {book.title}
           </h1>
-          <p className="text-base text-slate-600 mt-2">
-            By <span className="font-bold text-slate-900">{book.author}</span>
-          </p>
 
-          <div className="mt-4 flex flex-wrap items-center gap-4">
-            <div className="inline-flex items-center gap-2">
-              <StarRating rating={book.rating} size="md" />
-              <span className="text-sm font-bold text-slate-900">{book.rating}</span>
-              <span className="text-sm text-slate-500">
+
+          <div className="mt-4 flex items-center justify-between gap-2 flex-nowrap whitespace-nowrap">
+            <div className="inline-flex items-center gap-1 sm:gap-1.5 min-w-0">
+              <Star className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-amber-400 text-amber-400 shrink-0" />
+              <span className="text-xs sm:text-sm font-bold text-slate-900">{book.rating}</span>
+              <span className="text-[11px] sm:text-sm text-slate-500">
                 ({approvedReviews.length || book.reviewCount} reviews)
               </span>
+              <span
+                aria-label="Verified"
+                className="inline-flex items-center justify-center w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-blue-600 border border-blue-700 text-white shrink-0"
+              >
+                <Check className="w-2.5 h-2.5 sm:w-3 sm:h-3 stroke-[3]" />
+              </span>
             </div>
-            <span className="text-amber-300">|</span>
-            <span className="text-sm font-bold text-emerald-700">
-              {book.sales || 0}+ Copies Downloaded
+            <span className="text-amber-300 text-xs sm:text-sm shrink-0">|</span>
+            <span className="text-[11px] sm:text-sm font-bold text-emerald-700 shrink-0">
+              {book.sales || 0}+ PDF Downloaded
             </span>
           </div>
 
-          <p className="mt-5 text-sm sm:text-base text-slate-600 leading-relaxed">
-            {book.shortDescription}
-          </p>
+
 
           {/* Price Box */}
-          <div className="mt-6 p-4 sm:p-5 rounded-3xl bg-amber-50/70 border-2 border-amber-200/80">
+          <div className="mt-6 p-4 sm:p-5 rounded-3xl bg-amber-50/70 border border-yellow-400">
             <div className="flex flex-wrap items-baseline gap-3">
               <span className="text-3xl sm:text-4xl font-extrabold text-slate-900">
                 {formatPrice(book.price)}
@@ -440,48 +389,24 @@ export default function EbookDetailsPage() {
 
           {/* Action Buttons */}
           <div className="mt-6 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
-            {isPurchased ? (
-              <Link
-                to="/account/downloads"
-                className="w-full sm:w-auto sm:flex-initial inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-extrabold shadow-md transition-colors"
-              >
-                <Check className="w-5 h-5" />
-                Already Purchased — Download PDF
-              </Link>
-            ) : (
-              <>
-                <button
-                  type="button"
-                  onClick={handleAddToCart}
-                  className={`w-full sm:w-auto sm:flex-initial inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-sm font-extrabold transition-colors ${inCart
-                    ? 'bg-cyan-600 hover:bg-cyan-700 text-white'
-                    : 'bg-white border-2 border-cyan-600 text-cyan-700 hover:bg-cyan-50'
-                    }`}
-                >
-                  <ShoppingCart className="w-4 h-4" />
-                  {inCart ? 'Go to Cart' : 'Add to Cart'}
-                </button>
-                <button
-                  type="button"
-                  onClick={handleBuyNow}
-                  className="w-full sm:w-auto sm:flex-initial inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-gradient-to-r from-brand-500 to-rose-500 hover:from-brand-600 hover:to-rose-600 text-white text-sm font-extrabold shadow-lg shadow-rose-500/25 transition-all"
-                >
-                  <Zap className="w-4 h-4" />
-                  Buy Printable PDF
-                </button>
-              </>
-            )}
-
             <button
               type="button"
-              onClick={handleWishlist}
-              className={`w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full border-2 text-sm font-bold transition-colors ${wishlisted
-                ? 'border-rose-300 bg-rose-50 text-brand-700'
-                : 'border-amber-200 bg-white text-slate-700 hover:bg-amber-50'
+              onClick={handleAddToCart}
+              className={`w-full sm:w-auto sm:flex-initial inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-sm font-extrabold transition-colors ${inCart
+                ? 'bg-cyan-600 hover:bg-cyan-700 text-white'
+                : 'bg-white border-2 border-cyan-600 text-cyan-700 hover:bg-cyan-50'
                 }`}
             >
-              <Heart className={`w-4 h-4 ${wishlisted ? 'fill-brand-600 text-brand-600' : ''}`} />
-              <span>{wishlisted ? 'Saved in Wishlist' : 'Wishlist'}</span>
+              <ShoppingCart className="w-4 h-4" />
+              {inCart ? 'Go to Cart' : 'Add to Cart'}
+            </button>
+            <button
+              type="button"
+              onClick={handleBuyNow}
+              className="w-full sm:w-auto sm:flex-initial inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-gradient-to-r from-brand-500 to-rose-500 hover:from-brand-600 hover:to-rose-600 text-white text-sm font-extrabold shadow-lg shadow-rose-500/25 transition-all"
+            >
+              <Zap className="w-4 h-4" />
+              Buy Printable PDF
             </button>
           </div>
 
@@ -520,7 +445,7 @@ export default function EbookDetailsPage() {
       </div>
 
       {/* Detailed Tabs: Overview & What You'll Learn, TOC, Reviews */}
-      <div className="mt-8 bg-white rounded-3xl border border-slate-200 shadow-xs overflow-hidden">
+      <div className="mt-8 bg-white rounded-3xl border border-yellow-400 shadow-xs overflow-hidden">
         <div className="flex overflow-x-auto border-b border-slate-200 bg-slate-50/70 px-4 sm:px-8">
           {[
             { id: 'overview', label: "Description & What You'll Learn", icon: Lightbulb },
@@ -700,7 +625,7 @@ export default function EbookDetailsPage() {
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="relative z-10 w-full max-w-lg rounded-3xl bg-white border-2 border-amber-200 p-4 sm:p-6 shadow-2xl flex flex-col items-center"
+              className="relative z-10 w-full max-w-lg rounded-3xl bg-white border border-yellow-400 p-4 sm:p-6 shadow-2xl flex flex-col items-center"
             >
               <div className="w-full flex items-center justify-between gap-3 mb-3">
                 <span className="text-xs sm:text-sm font-extrabold text-slate-900 truncate">
@@ -727,7 +652,7 @@ export default function EbookDetailsPage() {
                     <ChevronLeft className="w-5 h-5" />
                   </button>
                 )}
-                <div className="w-60 sm:w-80 max-h-[65dvh] aspect-[3/4] rounded-2xl overflow-hidden bg-white shadow-xl border border-amber-200">
+                <div className="w-60 sm:w-80 max-h-[65dvh] aspect-[3/4] rounded-2xl overflow-hidden bg-white shadow-xl border border-yellow-400">
                   <img
                     src={activePreview.src}
                     alt={activePreview.alt}
@@ -754,11 +679,10 @@ export default function EbookDetailsPage() {
                       type="button"
                       onClick={() => setActiveImageIndex(idx)}
                       aria-label={`Select ${img.label}`}
-                      className={`w-12 aspect-[3/4] rounded-xl overflow-hidden border-2 shrink-0 transition-all ${
-                        idx === safeImageIndex
-                          ? 'border-brand-500 ring-2 ring-brand-200 scale-105'
-                          : 'border-amber-200 opacity-75 hover:opacity-100'
-                      }`}
+                      className={`w-12 aspect-[3/4] rounded-xl overflow-hidden border shrink-0 transition-all ${idx === safeImageIndex
+                        ? 'border-black ring-1 ring-black scale-105'
+                        : 'border-yellow-400 opacity-75 hover:opacity-100'
+                        }`}
                     >
                       <img src={img.src} alt={img.alt} className="w-full h-full object-cover" />
                     </button>
