@@ -103,12 +103,12 @@ export default function BookCard({ book, compact = false }) {
         </Link>
         {/* <p className="text-[10px] sm:text-xs font-medium text-slate-500 mt-0.5 sm:mt-1 truncate">by {book.author}</p> */}
 
-        <div className="mt-auto pt-2.5 lg:pt-2">
+        <div className="mt-1.5 flex flex-col flex-1">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 sm:gap-2 mb-1.5 sm:mb-2">
-            <div className="flex items-baseline gap-1 sm:gap-1.5 min-w-0">
-              <span className="text-sm sm:text-base font-extrabold text-slate-900">{formatPrice(book.price)}</span>
+            <div className="flex items-baseline gap-1.5 min-w-0">
+              <span className="text-xl sm:text-2xl font-extrabold text-slate-900 leading-none">{formatPrice(book.price)}</span>
               {book.originalPrice > book.price && (
-                <span className="text-[10px] sm:text-xs text-slate-400 line-through">
+                <span className="text-xs sm:text-sm text-slate-400 line-through">
                   {formatPrice(book.originalPrice)}
                 </span>
               )}
@@ -135,7 +135,7 @@ export default function BookCard({ book, compact = false }) {
             </button>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="mt-auto pt-0.5 flex items-center gap-2">
             <button
               type="button"
               onClick={handleDownloadNow}

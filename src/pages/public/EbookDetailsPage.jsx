@@ -116,9 +116,13 @@ export default function EbookDetailsPage() {
     (r) => r.bookId === book.id && r.status === 'Approved'
   );
 
-  const relatedBooks = publishedEbooks
-    .filter((b) => b.id !== book.id && b.categoryId === book.categoryId)
-    .slice(0, 4);
+  const sameCategoryBooks = publishedEbooks.filter(
+    (b) => b.id !== book.id && b.categoryId === book.categoryId
+  );
+  const otherBooks = publishedEbooks.filter(
+    (b) => b.id !== book.id && b.categoryId !== book.categoryId
+  );
+  const relatedBooks = [...sameCategoryBooks, ...otherBooks].slice(0, 4);
 
   const handleAddToCart = () => {
     if (inCart) {
@@ -231,10 +235,10 @@ export default function EbookDetailsPage() {
       />
 
       {/* Main Product Showcase */}
-      <div className="mt-2.5 sm:mt-3 bg-white rounded-3xl border border-yellow-400 p-4 sm:p-8 lg:p-10 shadow-card grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12">
+      <div className="mt-2.5 sm:mt-3 bg-white rounded-3xl border border-yellow-400 p-3 sm:p-6 lg:p-8 shadow-card grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 lg:gap-10">
         {/* Left: Cover & Interactive Preview Gallery */}
         <div className="lg:col-span-5 flex flex-col items-center">
-          <div className="relative w-full max-w-sm py-2 px-4 sm:py-3 sm:px-6 flex flex-col items-center justify-center">
+          <div className="relative w-full max-w-sm flex flex-col items-center justify-center">
 
 
 
@@ -263,10 +267,10 @@ export default function EbookDetailsPage() {
               type="button"
               onClick={() => setLightboxOpen(true)}
               aria-label={`Zoom ${activePreview.label}`}
-              className="group relative focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 rounded-2xl"
+              className="group relative w-full focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 rounded-2xl"
             >
               <div
-                className={`w-56 sm:w-72 md:w-80 aspect-[3/4] rounded-2xl overflow-hidden shadow-book bg-white transition-transform duration-200 group-hover:scale-[1.02] ${activePreview.isCover ? 'book-spine-effect' : ''
+                className={`w-full aspect-[3/4] rounded-2xl overflow-hidden shadow-book bg-white transition-transform duration-200 group-hover:scale-[1.01] ${activePreview.isCover ? 'book-spine-effect' : ''
                   }`}
               >
                 <img
@@ -281,7 +285,7 @@ export default function EbookDetailsPage() {
               </span>
             </button>
 
-            <div className="mt-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/90 border border-amber-200/80 text-[11px] font-extrabold text-slate-700 shadow-2xs">
+            <div className="mt-2.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/90 border border-amber-200/80 text-[11px] font-extrabold text-slate-700 shadow-2xs">
               <span>{activePreview.label}</span>
               {previewImages.length > 1 && (
                 <span className="text-cyan-700">
@@ -294,7 +298,7 @@ export default function EbookDetailsPage() {
           {/* Clickable Preview Thumbnails Strip Below Main Image */}
           {previewImages.length > 1 && (
             <div
-              className="mt-3.5 w-full max-w-sm grid grid-cols-4 gap-2 sm:gap-2.5"
+              className="mt-2.5 w-full max-w-sm grid grid-cols-4 gap-2 sm:gap-2.5"
               role="tablist"
               aria-label="Book preview thumbnails"
             >
@@ -342,7 +346,7 @@ export default function EbookDetailsPage() {
           </h1>
 
 
-          <div className="mt-4 flex items-center justify-between gap-2 flex-nowrap whitespace-nowrap">
+          <div className="mt-4 flex items-center gap-2.5 sm:gap-3 flex-nowrap whitespace-nowrap">
             <div className="inline-flex items-center gap-1 sm:gap-1.5 min-w-0">
               <Star className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-amber-400 text-amber-400 shrink-0" />
               <span className="text-xs sm:text-sm font-bold text-slate-900">{book.rating}</span>
@@ -597,7 +601,7 @@ export default function EbookDetailsPage() {
       {relatedBooks.length > 0 && (
         <section className="mt-12">
           <h2 className="text-2xl font-extrabold text-slate-900 mb-5">Related E-Books</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
             {relatedBooks.map((item) => (
               <BookCard key={item.id} book={item} />
             ))}
