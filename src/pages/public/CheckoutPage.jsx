@@ -1,15 +1,14 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import {
-  Smartphone,
-  CreditCard,
-  Building2,
-  Wallet,
   ShieldCheck,
   Lock,
   Loader2,
   CheckCircle2,
   ShoppingBag,
+  Plus,
+  Check,
+  Sparkles,
 } from 'lucide-react';
 import { useCart } from '../../context/CartContext';
 import { useAuth } from '../../context/AuthContext';
@@ -21,41 +20,13 @@ import SEO from '../../components/common/SEO';
 import EmptyState from '../../components/common/EmptyState';
 import { formatPrice } from '../../utils/formatters';
 
-const PAYMENT_METHODS = [
-  {
-    id: 'upi',
-    label: 'UPI (Google Pay / PhonePe / Paytm)',
-    gateway: 'Razorpay',
-    icon: Smartphone,
-    desc: 'Instant simulated UPI approval',
-  },
-  {
-    id: 'card',
-    label: 'Credit / Debit Card',
-    gateway: 'Razorpay',
-    icon: CreditCard,
-    desc: 'Visa, Mastercard, RuPay (Demo)',
-  },
-  {
-    id: 'netbanking',
-    label: 'Net Banking',
-    gateway: 'Razorpay',
-    icon: Building2,
-    desc: 'HDFC, ICICI, SBI, Axis (Demo)',
-  },
-  {
-    id: 'wallet',
-    label: 'Digital Wallet',
-    gateway: 'Stripe',
-    icon: Wallet,
-    desc: 'Amazon Pay / Paytm Wallet (Demo)',
-  },
-];
-
 export default function CheckoutPage() {
   const navigate = useNavigate();
   const {
     cartItems,
+    addToCart,
+    removeFromCart,
+    isInCart,
     subtotal,
     discount,
     appliedCoupon,
@@ -64,16 +35,23 @@ export default function CheckoutPage() {
   } = useCart();
   const { customerUser, ensureCustomerSessionForCheckout } = useAuth();
   const { placeMockOrder } = useOrders();
-  const { incrementBooksSales } = useEbooks();
+  const { publishedEbooks, incrementBooksSales } = useEbooks();
   const { toast } = useToast();
 
   const [fullName, setFullName] = useState(customerUser?.name || '');
   const [email, setEmail] = useState(customerUser?.email || '');
   const [mobile, setMobile] = useState(customerUser?.mobile || '');
-  const [selectedMethodId, setSelectedMethodId] = useState('upi');
-  const [upiId, setUpiId] = useState('aarav@okicici');
-  const [selectedBank, setSelectedBank] = useState('HDFC Bank');
   const [isProcessing, setIsProcessing] = useState(false);
+
+  const [initialCartIds] = useState(() => new Set(cartItems.map((b) => b.id)));
+
+  const recommendedBooks = useMemo(() => {
+    const cartCategoryIds = new Set(cartItems.map((b) => b.categoryId));
+    const candidates = publishedEbooks.filter((b) => !initialCartIds.has(b.id));
+    const sameCategory = candidates.filter((b) => cartCategoryIds.has(b.categoryId));
+    const others = candidates.filter((b) => !cartCategoryIds.has(b.categoryId));
+    return [...sameCategory, ...others].slice(0, 4);
+  }, [publishedEbooks, cartItems, initialCartIds]);
 
   if (cartItems.length === 0 && !isProcessing) {
     return (
@@ -95,7 +73,15 @@ export default function CheckoutPage() {
     );
   }
 
-  const activeMethod = PAYMENT_METHODS.find((m) => m.id === selectedMethodId) || PAYMENT_METHODS[0];
+  const handleToggleAddon = (book) => {
+    if (isInCart(book.id)) {
+      removeFromCart(book.id);
+      toast.info(`Removed "${book.title}" from your order.`);
+    } else {
+      addToCart(book.id);
+      toast.success(`Added "${book.title}" to your order.`);
+    }
+  };
 
   const handlePlaceOrder = (e) => {
     e.preventDefault();
@@ -124,8 +110,8 @@ export default function CheckoutPage() {
         discount,
         couponCode: appliedCoupon?.code || null,
         totalAmount: finalAmount,
-        paymentMethod: activeMethod.label,
-        paymentGateway: activeMethod.gateway,
+        paymentMethod: 'Instant Digital Checkout',
+        paymentGateway: 'Razorpay',
       });
 
       incrementBooksSales(cartItems);
@@ -163,9 +149,7 @@ export default function CheckoutPage() {
             Simulated instant digital checkout — your e-books unlock immediately after placing the order.
           </p>
         </div>
-        <span className="inline-flex self-start sm:self-auto shrink-0 items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold">
-          <Lock className="w-3.5 h-3.5" /> Demo Secure Payment Flow
-        </span>
+
       </div>
 
       <form onSubmit={handlePlaceOrder} className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
@@ -223,119 +207,80 @@ export default function CheckoutPage() {
             </div>
           </div>
 
-          {/* Payment Method Selection */}
-          <div className="bg-white rounded-2xl border border-yellow-400 p-6 shadow-xs">
-            <h2 className="text-lg font-extrabold text-slate-900 mb-1">
-              2. Payment Method (Simulated)
-            </h2>
-            <p className="text-xs text-slate-500 mb-5">
-              No real money is charged. Select any demo payment method to simulate checkout.
-            </p>
+          {/* Recommended Add-On E-Books */}
+          {recommendedBooks.length > 0 && (
+            <div className="bg-white rounded-2xl border border-yellow-400 p-6 shadow-xs">
+              <div className="flex items-center gap-2 mb-1">
+                <Sparkles className="w-4 h-4 text-amber-500" />
+                <h2 className="text-lg font-extrabold text-slate-900">
+                  2. Add More Related E-Books
+                </h2>
+              </div>
+              <p className="text-xs text-slate-500 mb-5">
+                Select any book below to add it to your order right away.
+              </p>
 
-            <div className="space-y-3">
-              {PAYMENT_METHODS.map((method) => {
-                const Icon = method.icon;
-                const active = selectedMethodId === method.id;
-                return (
-                  <div
-                    key={method.id}
-                    onClick={() => setSelectedMethodId(method.id)}
-                    className={`rounded-2xl border p-4 cursor-pointer transition-all ${
-                      active
-                        ? 'border-brand-600 bg-brand-50/30 ring-2 ring-brand-500/10'
-                        : 'border-slate-200 hover:border-slate-300 bg-white'
-                    }`}
-                  >
-                    <div className="flex items-center justify-between gap-3">
-                      <div className="flex items-center gap-3">
-                        <div
-                          className={`w-10 h-10 rounded-xl flex items-center justify-center ${
-                            active
-                              ? 'bg-brand-600 text-white'
-                              : 'bg-slate-100 text-slate-600'
-                          }`}
-                        >
-                          <Icon className="w-5 h-5" />
-                        </div>
-                        <div>
-                          <p className="text-sm font-bold text-slate-900">{method.label}</p>
-                          <p className="text-xs text-slate-500">{method.desc}</p>
-                        </div>
-                      </div>
-                      <input
-                        type="radio"
-                        name="paymentMethod"
-                        checked={active}
-                        onChange={() => setSelectedMethodId(method.id)}
-                        className="accent-brand-600 w-4 h-4"
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                {recommendedBooks.map((book) => {
+                  const selected = isInCart(book.id);
+                  return (
+                    <button
+                      key={book.id}
+                      type="button"
+                      onClick={() => handleToggleAddon(book)}
+                      aria-pressed={selected}
+                      className={`text-left rounded-2xl border p-3 flex items-center gap-3 transition-all ${selected
+                          ? 'border-blue-600 bg-blue-50/50 ring-2 ring-blue-500/15'
+                          : 'border-slate-200 hover:border-yellow-400 bg-white'
+                        }`}
+                    >
+                      <img
+                        src={book.coverImage}
+                        alt={book.title}
+                        className="w-14 aspect-[3/4] object-cover rounded-xl shadow-xs shrink-0"
                       />
-                    </div>
-
-                    {active && method.id === 'upi' && (
-                      <div className="mt-4 pt-3 border-t border-slate-200/70">
-                        <label className="text-xs font-semibold text-slate-700 block mb-1.5">
-                          Demo UPI ID
-                        </label>
-                        <input
-                          type="text"
-                          value={upiId}
-                          onChange={(e) => setUpiId(e.target.value)}
-                          className="w-full sm:w-72 px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold"
-                        />
-                      </div>
-                    )}
-
-                    {active && method.id === 'card' && (
-                      <div className="mt-4 pt-3 border-t border-slate-200/70 grid grid-cols-1 sm:grid-cols-3 gap-3">
-                        <div className="sm:col-span-3">
-                          <input
-                            type="text"
-                            readOnly
-                            value="4242 •••• •••• 4242 (Demo Test Card)"
-                            className="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-700"
-                          />
+                      <div className="min-w-0 flex-1">
+                        <p className="text-[11px] font-bold uppercase tracking-wide text-slate-500 truncate">
+                          {book.category}
+                        </p>
+                        <p className="text-sm font-bold text-slate-900 line-clamp-2 leading-snug mt-0.5">
+                          {book.title}
+                        </p>
+                        <div className="mt-1.5 flex items-baseline gap-1.5">
+                          <span className="text-sm font-extrabold text-slate-900">
+                            {formatPrice(book.price)}
+                          </span>
+                          {book.originalPrice > book.price && (
+                            <span className="text-xs text-slate-400 line-through">
+                              {formatPrice(book.originalPrice)}
+                            </span>
+                          )}
                         </div>
-                        <input
-                          type="text"
-                          readOnly
-                          value="12 / 29"
-                          className="px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-700"
-                        />
-                        <input
-                          type="text"
-                          readOnly
-                          value="CVV: •••"
-                          className="px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-700"
-                        />
                       </div>
-                    )}
-
-                    {active && method.id === 'netbanking' && (
-                      <div className="mt-4 pt-3 border-t border-slate-200/70">
-                        <select
-                          value={selectedBank}
-                          onChange={(e) => setSelectedBank(e.target.value)}
-                          className="w-full sm:w-64 px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold"
-                        >
-                          <option>HDFC Bank</option>
-                          <option>ICICI Bank</option>
-                          <option>State Bank of India</option>
-                          <option>Axis Bank</option>
-                        </select>
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
+                      <span
+                        className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 transition-colors ${selected
+                            ? 'bg-blue-600 text-white'
+                            : 'bg-slate-100 text-slate-600'
+                          }`}
+                      >
+                        {selected ? <Check className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
-          </div>
+          )}
         </div>
 
         {/* Right: Order Summary */}
         <div className="lg:col-span-5 bg-white rounded-2xl border border-yellow-400 p-6 shadow-xs sticky top-36 space-y-5">
           <div className="flex items-center justify-between">
             <h2 className="text-lg font-extrabold text-slate-900">Order Summary</h2>
-            <Link to="/cart" className="text-xs font-bold text-brand-600 hover:underline">
+            <Link
+              to="/cart"
+              className="inline-flex items-center px-3 py-1.5 rounded-xl border border-red-600 bg-red-600 text-white hover:bg-red-700 hover:border-red-700 shadow-2xs text-xs font-extrabold transition-all hover:shadow-sm"
+            >
               Edit Cart
             </Link>
           </div>
@@ -385,7 +330,7 @@ export default function CheckoutPage() {
           <button
             type="submit"
             disabled={isProcessing}
-            className="w-full py-4 rounded-full bg-gradient-to-r from-brand-500 to-rose-500 hover:from-brand-600 hover:to-rose-600 disabled:opacity-70 text-white text-sm font-extrabold shadow-lg shadow-rose-500/25 inline-flex items-center justify-center gap-2 transition-all"
+            className="w-full py-4 rounded-full bg-red-600 hover:bg-red-700 disabled:opacity-70 text-white text-sm font-extrabold uppercase tracking-wide shadow-lg shadow-red-600/25 inline-flex items-center justify-center gap-2 transition-all"
           >
             {isProcessing ? (
               <>

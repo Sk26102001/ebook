@@ -14,6 +14,7 @@ export function useContinuousScroller({
   const loopWidthRef = useRef(0);
   const isHoveredRef = useRef(false);
   const isTouchingRef = useRef(false);
+  const lastTouchTimeRef = useRef(0);
   const resumeTimerRef = useRef(null);
   const suppressClickUntilRef = useRef(0);
   const dragStateRef = useRef({
@@ -51,8 +52,13 @@ export function useContinuousScroller({
     };
 
     measureAndCenter();
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(measureAndCenter) : null;
+    if (ro) ro.observe(el);
     window.addEventListener('resize', measureAndCenter);
-    return () => window.removeEventListener('resize', measureAndCenter);
+    return () => {
+      if (ro) ro.disconnect();
+      window.removeEventListener('resize', measureAndCenter);
+    };
   }, [itemCount, wrapPosition]);
 
   useEffect(() => {
@@ -97,8 +103,8 @@ export function useContinuousScroller({
   const handleManualScroll = () => {
     const el = trackRef.current;
     if (!el) return;
-    const loopWidth = loopWidthRef.current;
-    if (Math.abs(el.scrollLeft - posRef.current) > 2) {
+    const loopWidth = loopWidthRef.current || el.scrollWidth / 3;
+    if (Math.abs(el.scrollLeft - posRef.current) > 4) {
       let synced = el.scrollLeft;
       if (loopWidth > 0 && (synced >= loopWidth * 2 || synced < loopWidth * 0.5)) {
         synced = wrapPosition(synced, loopWidth);
@@ -109,6 +115,7 @@ export function useContinuousScroller({
   };
 
   const pauseTemporarilyAfterTouch = () => {
+    lastTouchTimeRef.current = Date.now();
     if (resumeTimerRef.current) clearTimeout(resumeTimerRef.current);
     resumeTimerRef.current = setTimeout(() => {
       isTouchingRef.current = false;
@@ -181,11 +188,16 @@ export function useContinuousScroller({
     trackRef,
     dragStateRef,
     viewportProps: {
-      onMouseEnter: () => {
+      onPointerEnter: (e) => {
+        if (e.pointerType !== 'mouse') return;
+        if (Date.now() - lastTouchTimeRef.current < 1000) return;
+        if (typeof window !== 'undefined' && window.matchMedia?.('(hover: none)').matches) return;
         isHoveredRef.current = true;
       },
-      onMouseLeave: () => {
-        isHoveredRef.current = false;
+      onPointerLeave: (e) => {
+        if (e.pointerType === 'mouse') {
+          isHoveredRef.current = false;
+        }
         handlePointerEnd();
       },
     },
@@ -197,10 +209,12 @@ export function useContinuousScroller({
       onPointerUp: handlePointerEnd,
       onPointerCancel: handlePointerEnd,
       onTouchStart: () => {
+        lastTouchTimeRef.current = Date.now();
         if (resumeTimerRef.current) clearTimeout(resumeTimerRef.current);
         isTouchingRef.current = true;
       },
       onTouchEnd: pauseTemporarilyAfterTouch,
+      onTouchCancel: pauseTemporarilyAfterTouch,
       onFocus: () => {
         isHoveredRef.current = true;
       },

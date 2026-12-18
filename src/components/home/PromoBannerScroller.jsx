@@ -17,7 +17,7 @@ export default function PromoBannerScroller({ banners = [], promoGradients = {} 
   if (banners.length === 0) return null;
 
   return (
-    <div {...viewportProps} className="relative overflow-hidden">
+    <div {...viewportProps} className="relative w-full overflow-hidden">
       <div
         {...scrollerProps}
         aria-label="Promotional deals horizontal scroller"

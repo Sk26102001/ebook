@@ -53,4 +53,20 @@
     border-top-left-radius: inherit;
     border-bottom-left-radius: inherit;
   }
+
+  .whatsapp-pulse-shadow {
+    animation: whatsappShadowPulse 2.1s ease-out infinite;
+  }
+}
+
+@keyframes whatsappShadowPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.6), 0 10px 24px -6px rgba(16, 185, 129, 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 14px rgba(37, 211, 102, 0), 0 14px 28px -6px rgba(16, 185, 129, 0.5);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0), 0 10px 24px -6px rgba(16, 185, 129, 0.45);
+  }
 }

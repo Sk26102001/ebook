@@ -28,7 +28,7 @@ export default function StarRating({
             <Star
               className={`${iconClass} ${
                 filled
-                  ? 'fill-amber-400 text-amber-400'
+                  ? 'fill-yellow-400 text-yellow-400'
                   : 'fill-slate-100 text-slate-300'
               }`}
             />

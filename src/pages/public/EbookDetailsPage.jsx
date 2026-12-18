@@ -25,6 +25,7 @@ import { useCart } from '../../context/CartContext';
 import { useToast } from '../../context/ToastContext';
 import { useAuth } from '../../context/AuthContext';
 import { useMobileDrawer } from '../../hooks/useMobileDrawer';
+import { useContinuousScroller } from '../../hooks/useContinuousScroller';
 import Breadcrumb from '../../components/common/Breadcrumb';
 import SEO from '../../components/common/SEO';
 import StarRating from '../../components/common/StarRating';
@@ -32,6 +33,57 @@ import BookCard from '../../components/ebooks/BookCard';
 import EmptyState from '../../components/common/EmptyState';
 import { formatPrice, formatDate } from '../../utils/formatters';
 import { getBookPreviewImages } from '../../utils/previewGallery';
+
+function MobileReviewsScroller({ reviews }) {
+  const { viewportProps, scrollerProps } = useContinuousScroller({
+    itemCount: reviews.length,
+    speedPxPerSec: 28,
+    resumeDelayMs: 1500,
+  });
+
+  if (reviews.length === 0) return null;
+
+  return (
+    <div {...viewportProps} className="md:hidden relative -mx-6 overflow-hidden">
+      <div
+        {...scrollerProps}
+        aria-label="Verified reader reviews horizontal scroller"
+        className="flex items-stretch overflow-x-auto no-scrollbar select-none cursor-grab active:cursor-grabbing py-1"
+      >
+        {[0, 1, 2].map((copyIdx) => {
+          const isPrimary = copyIdx === 1;
+          return (
+            <div
+              key={copyIdx}
+              aria-hidden={!isPrimary}
+              className="flex items-stretch gap-3 shrink-0 pr-3"
+            >
+              {reviews.map((rev) => (
+                <div
+                  key={`${copyIdx}-${rev.id}`}
+                  className="w-[78vw] max-w-[300px] shrink-0 p-4 rounded-2xl border border-slate-200 bg-slate-50/50 space-y-2 flex flex-col justify-between"
+                >
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-sm font-bold text-slate-900 truncate">
+                        {rev.customerName}
+                      </span>
+                      <span className="text-xs text-slate-400 shrink-0">
+                        {formatDate(rev.createdAt)}
+                      </span>
+                    </div>
+                    <StarRating rating={rev.rating} size="sm" />
+                    <p className="text-sm text-slate-600 leading-relaxed">{rev.comment}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
 
 export default function EbookDetailsPage() {
   const { id } = useParams();
@@ -122,7 +174,7 @@ export default function EbookDetailsPage() {
   const otherBooks = publishedEbooks.filter(
     (b) => b.id !== book.id && b.categoryId !== book.categoryId
   );
-  const relatedBooks = [...sameCategoryBooks, ...otherBooks].slice(0, 4);
+  const relatedBooks = [...sameCategoryBooks, ...otherBooks].slice(0, 6);
 
   const handleAddToCart = () => {
     if (inCart) {
@@ -235,7 +287,7 @@ export default function EbookDetailsPage() {
       />
 
       {/* Main Product Showcase */}
-      <div className="mt-2.5 sm:mt-3 bg-white rounded-3xl border border-yellow-400 p-3 sm:p-6 lg:p-8 shadow-card grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 lg:gap-10">
+      <div className="mt-2.5 sm:mt-3 bg-white rounded-3xl border border-yellow-400 p-3 sm:p-6 lg:p-8 shadow-card grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-8 lg:gap-10">
         {/* Left: Cover & Interactive Preview Gallery */}
         <div className="lg:col-span-5 flex flex-col items-center">
           <div className="relative w-full max-w-sm flex flex-col items-center justify-center">
@@ -267,7 +319,7 @@ export default function EbookDetailsPage() {
               type="button"
               onClick={() => setLightboxOpen(true)}
               aria-label={`Zoom ${activePreview.label}`}
-              className="group relative w-full focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 rounded-2xl"
+              className="group relative w-full max-w-[220px] sm:max-w-full focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 rounded-2xl"
             >
               <div
                 className={`w-full aspect-[3/4] rounded-2xl overflow-hidden shadow-book bg-white transition-transform duration-200 group-hover:scale-[1.01] ${activePreview.isCover ? 'book-spine-effect' : ''
@@ -285,7 +337,7 @@ export default function EbookDetailsPage() {
               </span>
             </button>
 
-            <div className="mt-2.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/90 border border-amber-200/80 text-[11px] font-extrabold text-slate-700 shadow-2xs">
+            <div className="mt-1.5 sm:mt-2.5 inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full bg-white/90 border border-amber-200/80 text-[10px] sm:text-[11px] font-extrabold text-slate-700 shadow-2xs">
               <span>{activePreview.label}</span>
               {previewImages.length > 1 && (
                 <span className="text-cyan-700">
@@ -298,7 +350,7 @@ export default function EbookDetailsPage() {
           {/* Clickable Preview Thumbnails Strip Below Main Image */}
           {previewImages.length > 1 && (
             <div
-              className="mt-2.5 w-full max-w-sm grid grid-cols-4 gap-2 sm:gap-2.5"
+              className="mt-2 sm:mt-2.5 w-full max-w-[300px] sm:max-w-sm grid grid-cols-4 gap-1.5 sm:gap-2.5"
               role="tablist"
               aria-label="Book preview thumbnails"
             >
@@ -312,7 +364,7 @@ export default function EbookDetailsPage() {
                     aria-selected={isActive}
                     aria-label={`View ${img.label}`}
                     onClick={() => setActiveImageIndex(idx)}
-                    className={`group flex flex-col items-center rounded-2xl p-1.5 bg-white border transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${isActive
+                    className={`group flex flex-col items-center rounded-xl sm:rounded-2xl p-1 sm:p-1.5 bg-white border transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${isActive
                       ? 'border-black ring-1 ring-black shadow-sm'
                       : 'border-yellow-400 hover:border-yellow-500 opacity-85 hover:opacity-100'
                       }`}
@@ -341,14 +393,14 @@ export default function EbookDetailsPage() {
         <div className="lg:col-span-7 flex flex-col">
 
 
-          <h1 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-900 tracking-tight leading-tight">
+          <h1 className="font-display text-lg sm:text-3xl lg:text-4xl font-bold text-slate-900 tracking-tight leading-tight">
             {book.title}
           </h1>
 
 
-          <div className="mt-4 flex items-center gap-2.5 sm:gap-3 flex-nowrap whitespace-nowrap">
+          <div className="mt-2 sm:mt-4 flex items-center gap-2.5 sm:gap-3 flex-nowrap whitespace-nowrap">
             <div className="inline-flex items-center gap-1 sm:gap-1.5 min-w-0">
-              <Star className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-amber-400 text-amber-400 shrink-0" />
+              <Star className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-yellow-400 text-yellow-400 shrink-0" />
               <span className="text-xs sm:text-sm font-bold text-slate-900">{book.rating}</span>
               <span className="text-[11px] sm:text-sm text-slate-500">
                 ({approvedReviews.length || book.reviewCount} reviews)
@@ -396,9 +448,9 @@ export default function EbookDetailsPage() {
             <button
               type="button"
               onClick={handleAddToCart}
-              className={`w-full sm:w-auto sm:flex-initial inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-sm font-extrabold transition-colors ${inCart
-                ? 'bg-cyan-600 hover:bg-cyan-700 text-white'
-                : 'bg-white border-2 border-cyan-600 text-cyan-700 hover:bg-cyan-50'
+              className={`w-full sm:w-auto sm:flex-initial inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-sm font-extrabold uppercase tracking-wide transition-colors ${inCart
+                ? 'bg-blue-700 hover:bg-blue-800 text-white'
+                : 'bg-blue-600 hover:bg-blue-700 text-white'
                 }`}
             >
               <ShoppingCart className="w-4 h-4" />
@@ -407,7 +459,7 @@ export default function EbookDetailsPage() {
             <button
               type="button"
               onClick={handleBuyNow}
-              className="w-full sm:w-auto sm:flex-initial inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-gradient-to-r from-brand-500 to-rose-500 hover:from-brand-600 hover:to-rose-600 text-white text-sm font-extrabold shadow-lg shadow-rose-500/25 transition-all"
+              className="w-full sm:w-auto sm:flex-initial inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-red-600 hover:bg-red-700 text-white text-sm font-extrabold uppercase tracking-wide shadow-lg shadow-red-600/25 transition-all"
             >
               <Zap className="w-4 h-4" />
               Buy Printable PDF
@@ -453,7 +505,7 @@ export default function EbookDetailsPage() {
         <div className="flex overflow-x-auto border-b border-slate-200 bg-slate-50/70 px-4 sm:px-8">
           {[
             { id: 'overview', label: "Description & What You'll Learn", icon: Lightbulb },
-            { id: 'toc', label: 'Table of Contents', icon: ListOrdered },
+
             { id: 'reviews', label: `Reviews (${approvedReviews.length})`, icon: MessageSquare },
           ].map((tab) => {
             const Icon = tab.icon;
@@ -500,48 +552,31 @@ export default function EbookDetailsPage() {
             </div>
           )}
 
-          {activeTab === 'toc' && (
-            <div className="max-w-3xl">
-              <h2 className="text-xl font-extrabold text-slate-900 mb-4">Table of Contents</h2>
-              <div className="divide-y divide-slate-200 border border-slate-200 rounded-2xl overflow-hidden">
-                {(book.toc || []).map((item, idx) => (
-                  <div
-                    key={idx}
-                    className="flex items-center justify-between gap-4 px-5 py-4 bg-white hover:bg-slate-50"
-                  >
-                    <div>
-                      <span className="text-xs font-bold uppercase tracking-wider text-brand-600">
-                        {item.chapter}
-                      </span>
-                      <p className="text-sm font-bold text-slate-900 mt-0.5">{item.title}</p>
-                    </div>
-                    <span className="text-xs font-semibold text-slate-500 bg-slate-100 px-3 py-1 rounded-full shrink-0">
-                      Pages {item.pages}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
+
 
           {activeTab === 'reviews' && (
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
               <div className="lg:col-span-7 space-y-4">
                 <h2 className="text-xl font-extrabold text-slate-900">Verified Reader Reviews</h2>
                 {approvedReviews.length > 0 ? (
-                  approvedReviews.map((rev) => (
-                    <div
-                      key={rev.id}
-                      className="p-4 rounded-2xl border border-slate-200 bg-slate-50/50 space-y-2"
-                    >
-                      <div className="flex items-center justify-between">
-                        <span className="text-sm font-bold text-slate-900">{rev.customerName}</span>
-                        <span className="text-xs text-slate-400">{formatDate(rev.createdAt)}</span>
-                      </div>
-                      <StarRating rating={rev.rating} size="sm" />
-                      <p className="text-sm text-slate-600 leading-relaxed">{rev.comment}</p>
+                  <>
+                    <MobileReviewsScroller reviews={approvedReviews} />
+                    <div className="hidden md:block space-y-4">
+                      {approvedReviews.map((rev) => (
+                        <div
+                          key={rev.id}
+                          className="p-4 rounded-2xl border border-slate-200 bg-slate-50/50 space-y-2"
+                        >
+                          <div className="flex items-center justify-between">
+                            <span className="text-sm font-bold text-slate-900">{rev.customerName}</span>
+                            <span className="text-xs text-slate-400">{formatDate(rev.createdAt)}</span>
+                          </div>
+                          <StarRating rating={rev.rating} size="sm" />
+                          <p className="text-sm text-slate-600 leading-relaxed">{rev.comment}</p>
+                        </div>
+                      ))}
                     </div>
-                  ))
+                  </>
                 ) : (
                   <p className="text-sm text-slate-500">
                     No approved reviews yet. Be the first reader to leave a review!
@@ -602,8 +637,8 @@ export default function EbookDetailsPage() {
         <section className="mt-12">
           <h2 className="text-2xl font-extrabold text-slate-900 mb-5">Related E-Books</h2>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
-            {relatedBooks.map((item) => (
-              <BookCard key={item.id} book={item} />
+            {relatedBooks.map((item, idx) => (
+              <BookCard key={item.id} book={item} index={idx} />
             ))}
           </div>
         </section>

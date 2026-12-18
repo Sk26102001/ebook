@@ -390,7 +390,7 @@ export default function BrowseEbooksPage() {
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="hidden lg:flex items-center gap-3">
           <button
             type="button"
             onClick={() => setMobileDrawerOpen(true)}
@@ -476,7 +476,7 @@ export default function BrowseEbooksPage() {
 
         {/* Product Grid */}
         <div className="lg:col-span-9">
-          <div className="mb-4 flex items-center justify-between text-xs sm:text-sm text-slate-500">
+          <div className="hidden lg:flex mb-4 items-center justify-between text-xs sm:text-sm text-slate-500">
             <span>
               Found <strong className="text-slate-900">{filteredBooks.length}</strong> digital{' '}
               {filteredBooks.length === 1 ? 'edition' : 'editions'}
@@ -486,8 +486,8 @@ export default function BrowseEbooksPage() {
           {paginatedBooks.length > 0 ? (
             <>
               <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4">
-                {paginatedBooks.map((book) => (
-                  <BookCard key={book.id} book={book} />
+                {paginatedBooks.map((book, idx) => (
+                  <BookCard key={book.id} book={book} index={idx} />
                 ))}
               </div>
               <div className="mt-6">

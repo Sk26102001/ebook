@@ -89,16 +89,14 @@ export default function CartPage() {
                 <div className="flex-1 min-w-0">
                   <div className="flex items-start justify-between gap-2 sm:gap-3">
                     <div className="min-w-0">
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-indigoPro-600">
-                        {book.category}
-                      </span>
+
                       <Link
                         to={`/ebooks/${book.id}`}
                         className="block text-base sm:text-lg font-bold text-slate-900 hover:text-brand-600 transition-colors mt-0.5 line-clamp-2"
                       >
                         {book.title}
                       </Link>
-                      <p className="text-xs sm:text-sm text-slate-500 mt-0.5">by {book.author}</p>
+
                     </div>
 
                     <button
@@ -118,7 +116,7 @@ export default function CartPage() {
                       </span>
                       <span>{book.pages} pages</span>
                       <span>•</span>
-                      <span>{book.fileSize}</span>
+
                     </div>
 
                     <div className="flex items-baseline gap-2">
@@ -164,10 +162,7 @@ export default function CartPage() {
                     <span>− {formatPrice(discount)}</span>
                   </div>
                 )}
-                <div className="flex justify-between text-slate-500">
-                  <span>Digital Delivery</span>
-                  <span className="text-emerald-600 font-bold">FREE</span>
-                </div>
+
                 <div className="pt-3 border-t border-slate-200 flex justify-between items-baseline">
                   <span className="text-base font-extrabold text-slate-900">Final Amount</span>
                   <span className="text-2xl font-extrabold text-slate-900">
@@ -179,7 +174,7 @@ export default function CartPage() {
               <button
                 type="button"
                 onClick={() => navigate('/checkout')}
-                className="w-full py-3.5 rounded-full bg-gradient-to-r from-brand-500 to-rose-500 hover:from-brand-600 hover:to-rose-600 text-white text-sm font-extrabold shadow-lg shadow-rose-500/25 inline-flex items-center justify-center gap-2 transition-all"
+                className="w-full py-3.5 rounded-full bg-red-600 hover:bg-red-700 text-white text-sm font-extrabold uppercase tracking-wide shadow-lg shadow-red-600/25 inline-flex items-center justify-center gap-2 transition-all"
               >
                 Proceed to Checkout
                 <ArrowRight className="w-4 h-4" />

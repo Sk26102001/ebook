@@ -18,11 +18,7 @@ import BrandLogo from '../components/common/BrandLogo';
 import { useMobileDrawer } from '../hooks/useMobileDrawer';
 
 const NAV_LINKS = [
-  { to: '/account', label: 'Overview', icon: LayoutDashboard, end: true },
   { to: '/account/orders', label: 'My Orders', icon: Package },
-  { to: '/account/downloads', label: 'My Downloads', icon: Download },
-  { to: '/account/wishlist', label: 'Wishlist', icon: Heart },
-  { to: '/account/profile', label: 'My Profile', icon: User },
 ];
 
 export default function CustomerLayout() {
@@ -95,7 +91,7 @@ export default function CustomerLayout() {
         noIndex
       />
       {/* Top Header */}
-      <header className="sticky top-0 z-30 bg-white border-b border-yellow-400/70 px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4">
+      <header className="sticky top-0 z-30 bg-white border-b border-slate-200 px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4">
         <div className="flex items-center gap-2 sm:gap-3 min-w-0">
           <button
             type="button"
@@ -140,7 +136,7 @@ export default function CustomerLayout() {
 
       <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
         {/* Desktop Sidebar */}
-        <aside className="hidden lg:block lg:col-span-3 bg-white rounded-2xl border border-yellow-400 shadow-xs overflow-hidden sticky top-24">
+        <aside className="hidden lg:block lg:col-span-3 bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden sticky top-24">
           <SidebarNav />
         </aside>
 

@@ -128,18 +128,18 @@ function OrangeUnderline({ widthClass = 'w-24' }) {
 
 const FOOTER_CARD_THEMES = {
   quickLinks: {
-    card: 'bg-gradient-to-br from-[#EBF7FF] via-[#F5FAFF] to-[#DFF2FE] border border-sky-200/85 shadow-[0_10px_28px_-14px_rgba(14,165,233,0.28)] hover:border-sky-300',
-    glowTop: 'bg-sky-300/25',
-    glowBottom: 'bg-cyan-300/20',
+    card: 'bg-transparent',
+    glowTop: 'hidden',
+    glowBottom: 'hidden',
     icon: 'text-[#0284C7]',
-    hoverLink: 'hover:text-sky-700 hover:bg-white/75',
+    hoverLink: 'hover:text-sky-700 hover:bg-slate-100/70',
   },
   support: {
-    card: 'bg-gradient-to-br from-[#F4F0FF] via-[#FAF7FF] to-[#FCEEF8] border border-violet-200/80 shadow-[0_10px_28px_-14px_rgba(139,92,246,0.24)] hover:border-violet-300',
-    glowTop: 'bg-violet-300/25',
-    glowBottom: 'bg-pink-300/20',
+    card: 'bg-transparent',
+    glowTop: 'hidden',
+    glowBottom: 'hidden',
     icon: 'text-violet-600',
-    hoverLink: 'hover:text-violet-700 hover:bg-white/75',
+    hoverLink: 'hover:text-violet-700 hover:bg-slate-100/70',
   },
   payments: {
     card: 'bg-gradient-to-br from-[#ECFEF5] via-[#F5FFF9] to-[#DDFBEE] border border-emerald-200/85 shadow-[0_10px_28px_-14px_rgba(16,185,129,0.24)] hover:border-emerald-300',

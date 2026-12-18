@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import {
   ArrowRight,
   Zap,
@@ -13,14 +13,14 @@ import {
   Tag,
 } from 'lucide-react';
 import { useEbooks } from '../../context/EbookContext';
-import { useOrders } from '../../context/OrderContext';
+import { useCart } from '../../context/CartContext';
 import SEO from '../../components/common/SEO';
 import HeroBannerCarousel from '../../components/home/HeroBannerCarousel';
 import ShowcaseBannerSlider from '../../components/home/ShowcaseBannerSlider';
 import PromoBannerScroller from '../../components/home/PromoBannerScroller';
+import TestimonialScroller from '../../components/home/TestimonialScroller';
 import { useToast } from '../../context/ToastContext';
 import BookCard from '../../components/ebooks/BookCard';
-import StarRating from '../../components/common/StarRating';
 import Pagination from '../../components/common/Pagination';
 
 const HOME_SECTION_PAGE_SIZE = 10;
@@ -54,6 +54,7 @@ function SectionHeader({
   ctaTo,
   ctaLabel,
   ctaClassName,
+  centered = false,
 }) {
   return (
     <div className="mb-6 sm:mb-7">
@@ -67,11 +68,11 @@ function SectionHeader({
           </span>
         </div>
       )}
-      <div className="flex items-center justify-between gap-3">
+      <div className={`flex items-center gap-3 ${centered ? 'justify-center text-center' : 'justify-between'}`}>
         <h2 className="font-display text-xl sm:text-3xl font-bold text-slate-900 min-w-0">
           {title}
         </h2>
-        {ctaTo && ctaLabel && (
+        {!centered && ctaTo && ctaLabel && (
           <Link
             to={ctaTo}
             className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-xl border shadow-2xs text-xs sm:text-sm font-extrabold shrink-0 whitespace-nowrap transition-all hover:shadow-sm ${ctaClassName}`}
@@ -85,14 +86,10 @@ function SectionHeader({
 }
 
 export default function HomePage() {
+  const navigate = useNavigate();
   const { publishedEbooks, activeCategories, homepageContent } = useEbooks();
-  const { settings } = useOrders();
+  const { addToCart, isInCart } = useCart();
   const { toast } = useToast();
-
-  const whatsappDigits = (settings?.supportPhone || '+91 80 4123 9800').replace(/\D/g, '') || '918041239800';
-  const whatsappUrl = `https://wa.me/${whatsappDigits}?text=${encodeURIComponent(
-    "Hi! I need help choosing kids printable PDF coloring books."
-  )}`;
 
   const slides = (homepageContent.heroSlides || []).filter((s) => s.isActive !== false);
   const [newsletterEmail, setNewsletterEmail] = useState('');
@@ -136,6 +133,17 @@ export default function HomePage() {
   const activePromoBanners = (homepageContent.promoBanners || []).filter(
     (b) => b.isActive !== false
   );
+
+  const handleBuyBundle = () => {
+    const bundleBooks =
+      bestSellerBooks.length > 0 ? bestSellerBooks : publishedEbooks.slice(0, 4);
+    bundleBooks.forEach((book) => {
+      if (!isInCart(book.id)) {
+        addToCart(book.id);
+      }
+    });
+    navigate('/checkout');
+  };
 
   const handleNewsletter = (e) => {
     e.preventDefault();
@@ -237,7 +245,7 @@ export default function HomePage() {
           title="New Launch"
           ctaTo="/ebooks"
           ctaLabel="View All"
-          ctaClassName="border-rose-200 bg-rose-50/70 text-brand-600 hover:bg-rose-100/80 hover:border-rose-300 hover:text-brand-700"
+          ctaClassName="border-red-600 bg-red-600 text-white hover:bg-red-700 hover:border-red-700 hover:text-white"
         />
 
         <div className="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
@@ -291,12 +299,12 @@ export default function HomePage() {
           title="New Launch"
           ctaTo="/ebooks?sort=popular"
           ctaLabel="View all"
-          ctaClassName="border-rose-200 bg-rose-50/70 text-brand-600 hover:bg-rose-100/80 hover:border-rose-300 hover:text-brand-700"
+          ctaClassName="border-red-600 bg-red-600 text-white hover:bg-red-700 hover:border-red-700 hover:text-white"
         />
 
         <div className="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
-          {paginatedTrendingBooks.map((book) => (
-            <BookCard key={book.id} book={book} />
+          {paginatedTrendingBooks.map((book, idx) => (
+            <BookCard key={book.id} book={book} index={idx} />
           ))}
         </div>
 
@@ -317,7 +325,7 @@ export default function HomePage() {
         <SectionHeader
           badgeText="Bundle & Save Deals"
           BadgeIcon={Tag}
-          badgeClassName="bg-[#2FCFAD] border-[#20B896] text-white shadow-2xs"
+          badgeClassName="bg-red-600 border-red-600 text-white shadow-2xs"
           ctaClassName="border-amber-200 bg-amber-50/70 text-amber-700 hover:bg-amber-100/80 hover:border-amber-300 hover:text-amber-800"
         />
         <div className="rounded-3xl bg-white border border-yellow-400 shadow-card overflow-hidden">
@@ -333,13 +341,14 @@ export default function HomePage() {
               </p>
             </div>
 
-            <div className="shrink-0">
-              <Link
-                to="/ebooks"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-brand-500 to-rose-500 hover:from-brand-600 hover:to-rose-600 text-white text-sm font-extrabold shadow-md shadow-rose-500/20 transition-all"
+            <div className="shrink-0 flex justify-center lg:justify-end">
+              <button
+                type="button"
+                onClick={handleBuyBundle}
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-red-600 hover:bg-red-700 text-white text-sm font-extrabold uppercase tracking-wide shadow-md shadow-red-600/20 transition-all"
               >
                 Buy Bundle PDFs <ArrowRight className="w-4 h-4" />
-              </Link>
+              </button>
             </div>
           </div>
         </div>
@@ -350,21 +359,22 @@ export default function HomePage() {
 
       {/* 4. PROMOTIONAL BANNERS */}
       {activePromoBanners.length > 0 && (
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14">
-          <SectionHeader
-            // badgeText="Bundle & Save Deals"
-            BadgeIcon={Tag}
-            badgeClassName="bg-amber-100 border-amber-200 text-amber-800"
-            title="Shop By Category"
-            ctaTo="/ebooks"
-            ctaLabel="View All Category"
-            ctaClassName="border-amber-200 bg-amber-50/70 text-amber-700 hover:bg-amber-100/80 hover:border-amber-300 hover:text-amber-800"
-          />
+        <section className="w-full pt-14">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <SectionHeader
+              // badgeText="Bundle & Save Deals"
+              BadgeIcon={Tag}
+              badgeClassName="bg-amber-100 border-amber-200 text-amber-800"
+              title="Shop By Category"
+              ctaTo="/ebooks"
+              ctaLabel="View All"
+              ctaClassName="border-red-600 bg-red-600 text-white hover:bg-red-700 hover:border-red-700 hover:text-white"
+            />
+          </div>
 
           <PromoBannerScroller banners={activePromoBanners} promoGradients={PROMO_GRADIENTS} />
         </section>
-      )
-      }
+      )}
 
       {/* 5. BEST-SELLING BOOKS */}
       {/* <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14">
@@ -411,6 +421,7 @@ export default function HomePage() {
             badgeText="Our Kid-Safe PDF Promise"
             badgeClassName="bg-amber-100 border-transparent text-amber-900"
             title="Why Families Love Our Ebooks"
+            centered
           />
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -460,41 +471,17 @@ export default function HomePage() {
       </section>
 
       {/* 9. CUSTOMER REVIEWS */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14">
-        <SectionHeader
-          badgeText="Verified Parent & Teacher Love"
-          badgeClassName="bg-indigo-50 border-indigo-200 text-indigoPro-600"
-          title="What Happy Families Say"
-        />
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          {(homepageContent.testimonials || []).map((t) => (
-            <div
-              key={t.id}
-              className="rounded-3xl bg-white border border-yellow-400 p-6 shadow-card flex flex-col justify-between"
-            >
-              <div>
-                <StarRating rating={t.rating} size="sm" />
-                <p className="text-sm font-medium text-slate-700 mt-3 leading-relaxed italic">
-                  "{t.quote}"
-                </p>
-              </div>
-              <div className="mt-5 pt-4 border-t border-amber-100 flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-gradient-to-br from-cyan-500 to-indigo-500 text-white text-xs font-extrabold flex items-center justify-center shadow-xs">
-                  {t.name
-                    .split(' ')
-                    .map((n) => n[0])
-                    .join('')
-                    .slice(0, 2)}
-                </div>
-                <div>
-                  <p className="text-sm font-extrabold text-slate-900">{t.name}</p>
-                  <p className="text-xs font-medium text-slate-500">{t.role}</p>
-                </div>
-              </div>
-            </div>
-          ))}
+      <section className="w-full pt-14">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <SectionHeader
+            badgeText="Verified Parent & Teacher Love"
+            badgeClassName="bg-indigo-50 border-indigo-200 text-indigoPro-600"
+            title="What Happy Families Say"
+            centered
+          />
         </div>
+
+        <TestimonialScroller testimonials={homepageContent.testimonials || []} />
       </section>
 
       {/* 10. NEWSLETTER */}
@@ -532,25 +519,6 @@ export default function HomePage() {
           </form>
         </div>
       </section>
-
-      {/* Floating WhatsApp Icon Circle Button (Home Page) */}
-      <a
-        href={whatsappUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Chat on WhatsApp"
-        title="Chat with us on WhatsApp"
-        className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 w-12 h-12 sm:w-14 sm:h-14 inline-flex items-center justify-center rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white shadow-xl shadow-emerald-700/25 ring-4 ring-white/95 hover:scale-105 active:scale-95 transition-all"
-      >
-        <svg
-          viewBox="0 0 32 32"
-          className="w-6 h-6 sm:w-7 sm:h-7 shrink-0"
-          fill="currentColor"
-          aria-hidden="true"
-        >
-          <path d="M16.01 3.2c-7.07 0-12.8 5.73-12.8 12.8 0 2.26.6 4.47 1.72 6.41L3.1 28.8l6.55-1.72a12.76 12.76 0 0 0 6.36 1.7h.01c7.06 0 12.8-5.73 12.8-12.8 0-3.42-1.33-6.64-3.75-9.05A12.72 12.72 0 0 0 16.01 3.2zm7.44 18.08c-.31.88-1.82 1.68-2.51 1.78-.65.1-1.48.14-2.39-.15-.55-.18-1.26-.41-2.16-.8-3.8-1.64-6.28-5.47-6.47-5.72-.19-.26-1.54-2.05-1.54-3.91 0-1.86.98-2.77 1.32-3.15.34-.38.75-.48 1-.48h.72c.23 0 .54-.09.85.65.31.75 1.07 2.61 1.16 2.8.1.19.16.41.03.66-.13.26-.19.41-.38.63-.19.22-.4.5-.57.67-.19.19-.39.4-.17.78.22.38.98 1.62 2.11 2.62 1.45 1.29 2.68 1.69 3.06 1.88.38.19.6.16.82-.1.22-.26.95-1.1 1.2-1.48.25-.38.51-.31.85-.19.35.13 2.2 1.04 2.58 1.23.38.19.63.28.72.44.1.16.1.91-.21 1.79z" />
-        </svg>
-      </a>
     </div >
   );
 }

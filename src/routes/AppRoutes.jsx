@@ -145,7 +145,7 @@ export default function AppRoutes() {
 
         {/* Customer Dashboard (Open directly without user login/register) */}
         <Route path="/account" element={<CustomerLayout />}>
-          <Route index element={<DashboardOverviewPage />} />
+          <Route index element={<Navigate to="/account/orders" replace />} />
           <Route path="profile" element={<MyProfilePage />} />
           <Route path="orders" element={<MyOrdersPage />} />
           <Route path="downloads" element={<MyDownloadsPage />} />
