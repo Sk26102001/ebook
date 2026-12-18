@@ -13,7 +13,7 @@ export default function BookCard({ book, compact = false, index = 0 }) {
   const { toggleWishlist, isInWishlist } = useWishlist();
   const { toast } = useToast();
 
-  const [isClicked, setIsClicked] = useState(false);
+  const [isPressed, setIsPressed] = useState(false);
 
   const inCart = isInCart(book.id);
   const wishlisted = isInWishlist(book.id);
@@ -57,11 +57,15 @@ export default function BookCard({ book, compact = false, index = 0 }) {
       whileHover={{ y: -5, scale: 1.01, transition: { duration: 0.25, ease: [0.16, 1, 0.3, 1], delay: 0 } }}
       whileTap={{ scale: 0.99, transition: { duration: 0.12, delay: 0 } }}
       transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1], delay: (index % 5) * 0.06 }}
-      onPointerDown={() => setIsClicked(true)}
-      onClick={() => setIsClicked(true)}
-      onBlur={() => setIsClicked(false)}
-      className={`group bg-white rounded-2xl border transition-[border-color,box-shadow] duration-200 will-change-transform flex flex-col overflow-hidden active:border-red-500 active:ring-2 active:ring-red-500/40 active:shadow-[0_14px_30px_-6px_rgba(239,68,68,0.45)] focus-within:border-red-500 focus-within:ring-2 focus-within:ring-red-500/40 focus-within:shadow-[0_14px_30px_-6px_rgba(239,68,68,0.45)] ${
-        isClicked
+      onPointerDown={() => setIsPressed(true)}
+      onPointerUp={() => setIsPressed(false)}
+      onPointerCancel={() => setIsPressed(false)}
+      onPointerLeave={() => setIsPressed(false)}
+      onTouchStart={() => setIsPressed(true)}
+      onTouchEnd={() => setIsPressed(false)}
+      onTouchCancel={() => setIsPressed(false)}
+      className={`group bg-white rounded-2xl border transition-[border-color,box-shadow] duration-150 will-change-transform flex flex-col overflow-hidden active:border-red-500 active:ring-2 active:ring-red-500/40 active:shadow-[0_14px_30px_-6px_rgba(239,68,68,0.45)] ${
+        isPressed
           ? 'border-red-500 ring-2 ring-red-500/40 shadow-[0_14px_30px_-6px_rgba(239,68,68,0.45)]'
           : 'border-yellow-400 hover:border-yellow-500 shadow-card hover:shadow-card-hover'
       }`}
