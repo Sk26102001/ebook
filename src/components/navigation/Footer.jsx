@@ -200,7 +200,10 @@ function FooterNavColumn({ title, items, underlineWidth, theme }) {
 export default function Footer() {
   const { settings } = useOrders();
   const socialLinks = settings.socialLinks || {};
-  const visibleSocials = SOCIAL_NETWORKS.filter((item) => Boolean(socialLinks[item.key]));
+  const socialVisibility = settings.socialVisibility || {};
+  const visibleSocials = SOCIAL_NETWORKS.filter(
+    (item) => socialVisibility[item.key] !== false && Boolean(socialLinks[item.key])
+  );
 
   return (
     <>
@@ -341,7 +344,7 @@ export default function Footer() {
         </Link>
       </section>
 
-      <footer className="relative mt-0 overflow-hidden bg-gradient-to-b from-[#FFFFFF] via-[#F9FCFF] to-[#EEF7FF] border-t border-slate-200/75 text-slate-700">
+      <footer className="relative mt-0 overflow-hidden bg-white border-t border-slate-200/75 text-slate-700">
       {/* Top Decorative Paper Airplane, Stars & Corner Rainbow Pencil Cup */}
       <div className="pointer-events-none absolute inset-x-0 top-0 h-72" aria-hidden="true">
         {/* Small Yellow Star Top-Left (above title area, never overlapping letters) */}

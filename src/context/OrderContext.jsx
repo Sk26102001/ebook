@@ -30,6 +30,14 @@ export function OrderProvider({ children }) {
       ...initialSettings.socialLinks,
       ...(baseSettings?.socialLinks || {}),
     },
+    socialVisibility: {
+      youtube: true,
+      facebook: true,
+      instagram: true,
+      twitter: true,
+      linkedin: true,
+      ...(baseSettings?.socialVisibility || {}),
+    },
   };
 
   const upsertCustomer = ({ id, name, email, mobile, city }) => {

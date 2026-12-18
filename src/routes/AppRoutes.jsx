@@ -40,6 +40,7 @@ import AdminTransactionsPage from '../pages/admin/AdminTransactionsPage';
 import AdminDownloadsPage from '../pages/admin/AdminDownloadsPage';
 import AdminCouponsPage from '../pages/admin/AdminCouponsPage';
 import AdminHomepageContentPage from '../pages/admin/AdminHomepageContentPage';
+import AdminBundlePdfPage from '../pages/admin/AdminBundlePdfPage';
 import AdminReviewsPage from '../pages/admin/AdminReviewsPage';
 import AdminReportsPage from '../pages/admin/AdminReportsPage';
 import AdminSettingsPage from '../pages/admin/AdminSettingsPage';
@@ -176,15 +177,16 @@ export default function AppRoutes() {
           <Route path="ebooks" element={<AdminEbooksPage />} />
           <Route path="ebooks/create" element={<AdminCreateEbookPage />} />
           <Route path="ebooks/:id/edit" element={<AdminEditEbookPage />} />
+          <Route path="bundle-pdf" element={<AdminBundlePdfPage />} />
           <Route path="categories" element={<AdminCategoriesPage />} />
           <Route path="orders" element={<AdminOrdersPage />} />
-          <Route path="customers" element={<AdminCustomersPage />} />
-          <Route path="transactions" element={<AdminTransactionsPage />} />
-          <Route path="downloads" element={<AdminDownloadsPage />} />
-          <Route path="coupons" element={<AdminCouponsPage />} />
+          <Route path="customers" element={<Navigate to="/admin/dashboard" replace />} />
+          <Route path="transactions" element={<Navigate to="/admin/dashboard" replace />} />
+          <Route path="downloads" element={<Navigate to="/admin/dashboard" replace />} />
+          <Route path="coupons" element={<Navigate to="/admin/dashboard" replace />} />
           <Route path="content" element={<AdminHomepageContentPage />} />
           <Route path="reviews" element={<AdminReviewsPage />} />
-          <Route path="reports" element={<AdminReportsPage />} />
+          <Route path="reports" element={<Navigate to="/admin/dashboard" replace />} />
           <Route path="settings" element={<AdminSettingsPage />} />
         </Route>
 

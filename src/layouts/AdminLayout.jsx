@@ -19,6 +19,7 @@ import {
   Menu,
   X,
   ChevronRight,
+  FileText,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
@@ -31,15 +32,11 @@ const ADMIN_NAV = [
   { to: '/admin/dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { to: '/admin/ebooks', label: 'E-Books', icon: BookOpen, end: true },
   { to: '/admin/ebooks/create', label: 'Add New E-Book', icon: PlusCircle },
+  { to: '/admin/bundle-pdf', label: 'Bundle PDF', icon: FileText },
   { to: '/admin/categories', label: 'Categories', icon: FolderTree },
   { to: '/admin/orders', label: 'Orders', icon: ShoppingBag },
-  { to: '/admin/customers', label: 'Customers', icon: Users },
-  { to: '/admin/transactions', label: 'Transactions', icon: CreditCard },
-
-  { to: '/admin/coupons', label: 'Coupons & Discounts', icon: TicketPercent },
   { to: '/admin/content', label: 'Homepage Management', icon: LayoutTemplate },
   { to: '/admin/reviews', label: 'Reviews', icon: MessageSquareText },
-
   { to: '/admin/settings', label: 'Settings', icon: Settings },
 ];
 
@@ -47,15 +44,11 @@ const ROUTE_TITLES = {
   '/admin/dashboard': 'Dashboard',
   '/admin/ebooks': 'E-Books',
   '/admin/ebooks/create': 'Add New E-Book',
+  '/admin/bundle-pdf': 'Bundle PDF',
   '/admin/categories': 'Categories',
   '/admin/orders': 'Orders',
-  '/admin/customers': 'Customers',
-  '/admin/transactions': 'Transactions',
-  '/admin/downloads': 'Downloads',
-  '/admin/coupons': 'Coupons & Discounts',
   '/admin/content': 'Homepage Management',
   '/admin/reviews': 'Reviews',
-  '/admin/reports': 'Reports & Analytics',
   '/admin/settings': 'Settings',
 };
 

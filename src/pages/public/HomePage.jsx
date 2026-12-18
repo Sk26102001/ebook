@@ -134,9 +134,24 @@ export default function HomePage() {
     (b) => b.isActive !== false
   );
 
+  const activeBundle =
+    (homepageContent.pdfBundles || []).find((b) => b.isActive !== false) || null;
+
   const handleBuyBundle = () => {
+    const selectedBundleIds =
+      activeBundle?.bookIds?.length > 0
+        ? activeBundle.bookIds
+        : homepageContent.bundleBookIds || [];
+    const customBundleBooks =
+      selectedBundleIds.length > 0
+        ? publishedEbooks.filter((book) => selectedBundleIds.includes(book.id))
+        : [];
     const bundleBooks =
-      bestSellerBooks.length > 0 ? bestSellerBooks : publishedEbooks.slice(0, 4);
+      customBundleBooks.length > 0
+        ? customBundleBooks
+        : bestSellerBooks.length > 0
+        ? bestSellerBooks
+        : publishedEbooks.slice(0, 4);
     bundleBooks.forEach((book) => {
       if (!isInCart(book.id)) {
         addToCart(book.id);
@@ -334,10 +349,14 @@ export default function HomePage() {
           <div className="p-5 sm:p-8 lg:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-5 sm:gap-6">
             <div className="max-w-3xl space-y-3">
               <h1 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-900 leading-tight">
-                Print, Draw &amp; Color Happy Cartoon Adventures at Home!
+                {activeBundle?.title ||
+                  homepageContent.bundleTitle ||
+                  'Print, Draw & Color Happy Cartoon Adventures at Home!'}
               </h1>
               <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-medium">
-                Every book on {'Educational Downloadable Ebook'} comes in crisp downloadable PDF form — ready for crayons, markers, colored pencils, or tablet drawing apps whenever creative inspiration strikes.
+                {activeBundle?.description ||
+                  homepageContent.bundleDescription ||
+                  'Every book on Educational Downloadable Ebook comes in crisp downloadable PDF form — ready for crayons, markers, colored pencils, or tablet drawing apps whenever creative inspiration strikes.'}
               </p>
             </div>
 
@@ -475,7 +494,7 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeader
             badgeText="Verified Parent & Teacher Love"
-            badgeClassName="bg-indigo-50 border-indigo-200 text-indigoPro-600"
+            badgeClassName="bg-amber-100 border-transparent text-amber-900"
             title="What Happy Families Say"
             centered
           />

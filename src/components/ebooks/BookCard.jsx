@@ -120,48 +120,42 @@ export default function BookCard({ book, compact = false, index = 0 }) {
         </Link>
         {/* <p className="text-[10px] sm:text-xs font-medium text-slate-500 mt-0.5 sm:mt-1 truncate">by {book.author}</p> */}
 
-        <div className="mt-auto pt-2 flex flex-col">
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 sm:gap-2 mb-1.5 sm:mb-2">
-            <div className="flex items-baseline gap-1.5 min-w-0">
-              <span className="text-xl sm:text-2xl font-extrabold text-slate-900 leading-none">{formatPrice(book.price)}</span>
-              {book.originalPrice > book.price && (
-                <span className="text-xs sm:text-sm text-slate-400 line-through">
-                  {formatPrice(book.originalPrice)}
-                </span>
-              )}
-            </div>
-            <button
-              type="button"
-              onClick={handleAddToCart}
-              className={`w-full sm:w-auto sm:ml-auto shrink-0 inline-flex items-center justify-center gap-1 px-2 sm:px-2.5 py-1.5 lg:py-1 rounded-full text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wide transition-all whitespace-nowrap ${inCart
-                ? 'bg-blue-700 hover:bg-blue-800 text-white shadow-xs'
-                : 'bg-blue-600 hover:bg-blue-700 text-white shadow-xs'
-                }`}
-            >
-              {inCart ? (
-                <>
-                  <Check className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
-                  Go to Cart
-                </>
-              ) : (
-                <>
-                  <ShoppingCart className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
-                  Add to Cart
-                </>
-              )}
-            </button>
+        <div className="mt-auto pt-2 flex flex-col gap-1.5 sm:gap-2">
+          <div className="flex items-baseline gap-1.5 min-w-0 mb-0.5">
+            <span className="text-xl sm:text-2xl font-extrabold text-slate-900 leading-none">{formatPrice(book.price)}</span>
+            {book.originalPrice > book.price && (
+              <span className="text-xs sm:text-sm text-slate-400 line-through">
+                {formatPrice(book.originalPrice)}
+              </span>
+            )}
           </div>
 
-          <div className="pt-0.5 flex items-center gap-2">
-            <button
-              type="button"
-              onClick={handleDownloadNow}
-              className="flex-1 inline-flex items-center justify-center gap-1 sm:gap-1.5 py-2 px-2 sm:px-3 rounded-full text-[10px] sm:text-xs font-extrabold uppercase sm:tracking-wide whitespace-nowrap transition-all bg-red-600 hover:bg-red-700 text-white shadow-md shadow-red-600/20"
-            >
-              <Download className="w-3 h-3 sm:w-4 sm:h-4 shrink-0" />
-              Download Now
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={handleAddToCart}
+            className="w-full inline-flex items-center justify-center gap-1 sm:gap-1.5 py-2 px-2 sm:px-3 rounded-full text-[10px] sm:text-xs font-extrabold uppercase sm:tracking-wide whitespace-nowrap bg-cyan-50 hover:bg-cyan-100 border border-cyan-200 text-cyan-800 transition-colors"
+          >
+            {inCart ? (
+              <>
+                <Check className="w-3 h-3 sm:w-4 sm:h-4 shrink-0" />
+                Go to Cart
+              </>
+            ) : (
+              <>
+                <ShoppingCart className="w-3 h-3 sm:w-4 sm:h-4 shrink-0" />
+                Add to Cart
+              </>
+            )}
+          </button>
+
+          <button
+            type="button"
+            onClick={handleDownloadNow}
+            className="w-full inline-flex items-center justify-center gap-1 sm:gap-1.5 py-2 px-2 sm:px-3 rounded-full text-[10px] sm:text-xs font-extrabold uppercase sm:tracking-wide whitespace-nowrap transition-all bg-red-600 hover:bg-red-700 text-white shadow-md shadow-red-600/20"
+          >
+            <Download className="w-3 h-3 sm:w-4 sm:h-4 shrink-0" />
+            Download Now
+          </button>
         </div>
       </div>
     </motion.div>

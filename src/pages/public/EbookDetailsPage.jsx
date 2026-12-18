@@ -365,7 +365,7 @@ export default function EbookDetailsPage() {
                     aria-label={`View ${img.label}`}
                     onClick={() => setActiveImageIndex(idx)}
                     className={`group flex flex-col items-center rounded-xl sm:rounded-2xl p-1 sm:p-1.5 bg-white border transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${isActive
-                      ? 'border-black ring-1 ring-black shadow-sm'
+                      ? 'border-black/80 shadow-sm'
                       : 'border-yellow-400 hover:border-yellow-500 opacity-85 hover:opacity-100'
                       }`}
                   >
@@ -448,10 +448,7 @@ export default function EbookDetailsPage() {
             <button
               type="button"
               onClick={handleAddToCart}
-              className={`w-full sm:w-auto sm:flex-initial inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-sm font-extrabold uppercase tracking-wide transition-colors ${inCart
-                ? 'bg-blue-700 hover:bg-blue-800 text-white'
-                : 'bg-blue-600 hover:bg-blue-700 text-white'
-                }`}
+              className="w-full sm:w-auto sm:flex-initial inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-sm font-extrabold uppercase tracking-wide bg-cyan-50 hover:bg-cyan-100 border border-cyan-200 text-cyan-800 transition-colors"
             >
               <ShoppingCart className="w-4 h-4" />
               {inCart ? 'Go to Cart' : 'Add to Cart'}
@@ -719,7 +716,7 @@ export default function EbookDetailsPage() {
                       onClick={() => setActiveImageIndex(idx)}
                       aria-label={`Select ${img.label}`}
                       className={`w-12 aspect-[3/4] rounded-xl overflow-hidden border shrink-0 transition-all ${idx === safeImageIndex
-                        ? 'border-black ring-1 ring-black scale-105'
+                        ? 'border-black/80 scale-105'
                         : 'border-yellow-400 opacity-75 hover:opacity-100'
                         }`}
                     >

@@ -2,8 +2,7 @@ import React, { useState } from 'react';
 import {
   Globe,
   Phone,
-  CreditCard,
-  Cloud,
+  Share2,
   UserCheck,
   Save,
   UploadCloud,
@@ -16,9 +15,8 @@ import BrandLogo from '../../components/common/BrandLogo';
 
 const TABS = [
   { id: 'general', label: 'General & Branding', icon: Globe },
-  { id: 'contact', label: 'Contact & Socials', icon: Phone },
-  { id: 'payments', label: 'Payment Gateways', icon: CreditCard },
-  { id: 'cloudinary', label: 'Cloudinary Media UI', icon: Cloud },
+  { id: 'contact', label: 'Contact Info', icon: Phone },
+  { id: 'social', label: 'Footer Social Icons', icon: Share2 },
   { id: 'admin', label: 'Admin Profile & Password', icon: UserCheck },
 ];
 
@@ -30,9 +28,6 @@ export default function AdminSettingsPage() {
   const [activeTab, setActiveTab] = useState('general');
   const [form, setForm] = useState(() => JSON.parse(JSON.stringify(settings)));
 
-  // Non-persisted demo-only display values for secret inputs (never saved to localStorage)
-  const [demoRazorpayKeyMask, setDemoRazorpayKeyMask] = useState('rzp_test_demo_xxxxxxxx');
-  const [demoCloudinaryApiMask, setDemoCloudinaryApiMask] = useState('demo_key_placeholder');
   const [logoPreview, setLogoPreview] = useState(settings?.logoUrl || '');
 
   const [adminName, setAdminName] = useState(adminUser?.name || 'Siddharth Mehta');
@@ -52,6 +47,7 @@ export default function AdminSettingsPage() {
       supportPhone: form.supportPhone,
       officeAddress: form.officeAddress,
       socialLinks: form.socialLinks,
+      socialVisibility: form.socialVisibility,
       paymentGateways: form.paymentGateways,
       cloudinaryDisplay: form.cloudinaryDisplay,
     });
@@ -188,20 +184,6 @@ export default function AdminSettingsPage() {
                 </div>
               </div>
 
-              <label className="flex items-center justify-between p-4 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer">
-                <div>
-                  <p className="text-xs font-bold text-slate-900">Maintenance Mode</p>
-                  <p className="text-[11px] text-slate-500">
-                    Temporarily display maintenance notice to visitors
-                  </p>
-                </div>
-                <input
-                  type="checkbox"
-                  checked={Boolean(form.maintenanceMode)}
-                  onChange={(e) => setForm({ ...form, maintenanceMode: e.target.checked })}
-                  className="accent-indigoPro-600 w-4 h-4"
-                />
-              </label>
 
               <button
                 type="submit"
@@ -216,7 +198,7 @@ export default function AdminSettingsPage() {
           {activeTab === 'contact' && (
             <form onSubmit={handleSaveGeneral} className="space-y-4">
               <h2 className="text-base font-extrabold text-slate-900">
-                Contact Information &amp; Social Media Links
+                Contact Information
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
@@ -252,24 +234,6 @@ export default function AdminSettingsPage() {
                     className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm"
                   />
                 </div>
-                {['instagram', 'facebook', 'youtube', 'twitter', 'linkedin'].map((net) => (
-                  <div key={net}>
-                    <label className="block text-xs font-bold text-slate-700 mb-1.5 capitalize">
-                      {net} URL
-                    </label>
-                    <input
-                      type="url"
-                      value={form.socialLinks?.[net] || ''}
-                      onChange={(e) =>
-                        setForm({
-                          ...form,
-                          socialLinks: { ...form.socialLinks, [net]: e.target.value },
-                        })
-                      }
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm"
-                    />
-                  </div>
-                ))}
               </div>
               <button
                 type="submit"
@@ -281,143 +245,72 @@ export default function AdminSettingsPage() {
             </form>
           )}
 
-          {activeTab === 'payments' && (
+          {activeTab === 'social' && (
             <form onSubmit={handleSaveGeneral} className="space-y-4">
-              <h2 className="text-base font-extrabold text-slate-900">
-                Payment Gateway Configuration UI
-              </h2>
+              <div>
+                <h2 className="text-base font-extrabold text-slate-900">
+                  Manage Footer Social Media Icons
+                </h2>
+                <p className="text-xs text-slate-500 mt-1">
+                  Enable or hide each social icon in the website footer and update its link URL.
+                </p>
+              </div>
               <div className="space-y-3">
                 {[
-                  { key: 'razorpayEnabled', label: 'Razorpay (UPI, Cards, NetBanking)' },
-                  { key: 'stripeEnabled', label: 'Stripe Global Cards' },
-                  { key: 'upiInstantEnabled', label: 'Direct UPI Intent Simulation' },
-                ].map((gw) => (
-                  <label
-                    key={gw.key}
-                    className="flex items-center justify-between p-4 rounded-xl border border-slate-200 cursor-pointer"
-                  >
-                    <span className="text-sm font-bold text-slate-800">{gw.label}</span>
-                    <input
-                      type="checkbox"
-                      checked={Boolean(form.paymentGateways?.[gw.key])}
-                      onChange={(e) =>
-                        setForm({
-                          ...form,
-                          paymentGateways: {
-                            ...form.paymentGateways,
-                            [gw.key]: e.target.checked,
-                          },
-                        })
-                      }
-                      className="accent-indigoPro-600 w-4 h-4"
-                    />
-                  </label>
-                ))}
-              </div>
-
-              <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1.5">
-                  Demo Public Key Placeholder (Not Persisted)
-                </label>
-                <input
-                  type="text"
-                  value={demoRazorpayKeyMask}
-                  onChange={(e) => setDemoRazorpayKeyMask(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-mono bg-slate-50"
-                />
-              </div>
-
-              <button
-                type="submit"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigoPro-600 text-white text-sm font-bold"
-              >
-                <Save className="w-4 h-4" />
-                Save Gateway Preferences
-              </button>
-            </form>
-          )}
-
-          {activeTab === 'cloudinary' && (
-            <form onSubmit={handleSaveGeneral} className="space-y-4">
-              <h2 className="text-base font-extrabold text-slate-900">
-                Cloudinary Configuration UI
-              </h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1.5">
-                    Cloud Name
-                  </label>
-                  <input
-                    type="text"
-                    value={form.cloudinaryDisplay?.cloudName || ''}
-                    onChange={(e) =>
-                      setForm({
-                        ...form,
-                        cloudinaryDisplay: {
-                          ...form.cloudinaryDisplay,
-                          cloudName: e.target.value,
-                        },
-                      })
-                    }
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1.5">
-                    Upload Preset (Unsigned)
-                  </label>
-                  <input
-                    type="text"
-                    value={form.cloudinaryDisplay?.uploadPreset || ''}
-                    onChange={(e) =>
-                      setForm({
-                        ...form,
-                        cloudinaryDisplay: {
-                          ...form.cloudinaryDisplay,
-                          uploadPreset: e.target.value,
-                        },
-                      })
-                    }
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1.5">
-                    Covers Folder
-                  </label>
-                  <input
-                    type="text"
-                    value={form.cloudinaryDisplay?.coversFolder || ''}
-                    onChange={(e) =>
-                      setForm({
-                        ...form,
-                        cloudinaryDisplay: {
-                          ...form.cloudinaryDisplay,
-                          coversFolder: e.target.value,
-                        },
-                      })
-                    }
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1.5">
-                    API Key Placeholder (Not Persisted)
-                  </label>
-                  <input
-                    type="password"
-                    value={demoCloudinaryApiMask}
-                    onChange={(e) => setDemoCloudinaryApiMask(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-slate-50"
-                  />
-                </div>
+                  { key: 'youtube', label: 'YouTube' },
+                  { key: 'facebook', label: 'Facebook' },
+                  { key: 'instagram', label: 'Instagram' },
+                  { key: 'twitter', label: 'X (Twitter)' },
+                  { key: 'linkedin', label: 'LinkedIn' },
+                ].map((net) => {
+                  const isVisible = form.socialVisibility?.[net.key] !== false;
+                  return (
+                    <div
+                      key={net.key}
+                      className="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-2.5"
+                    >
+                      <div className="flex items-center justify-between gap-3">
+                        <span className="text-sm font-bold text-slate-900">{net.label}</span>
+                        <label className="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+                          <input
+                            type="checkbox"
+                            checked={isVisible}
+                            onChange={(e) =>
+                              setForm({
+                                ...form,
+                                socialVisibility: {
+                                  ...(form.socialVisibility || {}),
+                                  [net.key]: e.target.checked,
+                                },
+                              })
+                            }
+                            className="accent-indigoPro-600 w-4 h-4"
+                          />
+                          Show in Footer
+                        </label>
+                      </div>
+                      <input
+                        type="url"
+                        value={form.socialLinks?.[net.key] || ''}
+                        onChange={(e) =>
+                          setForm({
+                            ...form,
+                            socialLinks: { ...form.socialLinks, [net.key]: e.target.value },
+                          })
+                        }
+                        placeholder={`https://${net.key}.com/...`}
+                        className="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-sm"
+                      />
+                    </div>
+                  );
+                })}
               </div>
               <button
                 type="submit"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigoPro-600 text-white text-sm font-bold"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigoPro-600 hover:bg-indigoPro-700 text-white text-sm font-bold"
               >
                 <Save className="w-4 h-4" />
-                Save Display Config
+                Save Footer Social Icons
               </button>
             </form>
           )}

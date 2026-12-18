@@ -173,17 +173,7 @@ export default function AdminHomepageContentPage() {
         </div>
       </div>
 
-      {/* Top Announcement Bar */}
-      <section className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-3">
-        <h2 className="text-base font-extrabold text-slate-900">Top Announcement Strip</h2>
-        <input
-          type="text"
-          value={draft.announcementText || ''}
-          onChange={(e) => setDraft({ ...draft, announcementText: e.target.value })}
-          className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm"
-        />
-      </section>
-
+  
       {/* Hero Banner Slides (3 Sliding Images Controlled Here) */}
       <section className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -319,75 +309,11 @@ export default function AdminHomepageContentPage() {
                         className="hidden"
                       />
                     </label>
-                    <button
-                      type="button"
-                      onClick={() => applyPresetBanner(idx, 'fest')}
-                      className="px-2.5 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-[11px] font-bold text-slate-700"
-                    >
-                      Preset: Book Fest
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => applyPresetBanner(idx, 'tech')}
-                      className="px-2.5 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-[11px] font-bold text-slate-700"
-                    >
-                      Preset: Tech &amp; AI
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => applyPresetBanner(idx, 'wealth')}
-                      className="px-2.5 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-[11px] font-bold text-slate-700"
-                    >
-                      Preset: Wealth
-                    </button>
                   </div>
                 </div>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                <div>
-                  <label className="block text-[11px] font-bold text-slate-600 mb-1">Badge</label>
-                  <input
-                    type="text"
-                    value={slide.badge || ''}
-                    onChange={(e) => updateHeroSlide(idx, 'badge', e.target.value)}
-                    placeholder="Badge text"
-                    className="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold"
-                  />
-                </div>
-                <div>
-                  <label className="block text-[11px] font-bold text-slate-600 mb-1">
-                    Primary CTA Label &amp; Link
-                  </label>
-                  <div className="grid grid-cols-2 gap-2">
-                    <input
-                      type="text"
-                      value={slide.ctaText || ''}
-                      onChange={(e) => updateHeroSlide(idx, 'ctaText', e.target.value)}
-                      placeholder="CTA Label"
-                      className="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold"
-                    />
-                    <input
-                      type="text"
-                      value={slide.ctaLink || ''}
-                      onChange={(e) => updateHeroSlide(idx, 'ctaLink', e.target.value)}
-                      placeholder="/ebooks"
-                      className="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs"
-                    />
-                  </div>
-                </div>
-                <div className="md:col-span-2">
-                  <label className="block text-[11px] font-bold text-slate-600 mb-1">
-                    Hero Headline
-                  </label>
-                  <input
-                    type="text"
-                    value={slide.title || ''}
-                    onChange={(e) => updateHeroSlide(idx, 'title', e.target.value)}
-                    placeholder="Hero Headline"
-                    className="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-sm font-bold"
-                  />
-                </div>
                 <div className="md:col-span-2">
                   <label className="block text-[11px] font-bold text-slate-600 mb-1">
                     Subtitle
@@ -415,8 +341,8 @@ export default function AdminHomepageContentPage() {
               <label
                 key={cat.id}
                 className={`flex items-center gap-2.5 p-3 rounded-xl border cursor-pointer text-xs font-bold transition-colors ${checked
-                    ? 'border-indigoPro-600 bg-indigo-50 text-indigoPro-800'
-                    : 'border-slate-200 text-slate-600'
+                  ? 'border-indigoPro-600 bg-indigo-50 text-indigoPro-800'
+                  : 'border-slate-200 text-slate-600'
                   }`}
               >
                 <input
@@ -623,8 +549,8 @@ export default function AdminHomepageContentPage() {
                       type="button"
                       onClick={() => setPreviewSlideIdx(i)}
                       className={`px-3 py-1 rounded-lg text-xs font-bold ${previewSlideIdx % activePreviewSlides.length === i
-                          ? 'bg-indigoPro-600 text-white'
-                          : 'bg-slate-100 text-slate-700'
+                        ? 'bg-indigoPro-600 text-white'
+                        : 'bg-slate-100 text-slate-700'
                         }`}
                     >
                       Slide #{i + 1}

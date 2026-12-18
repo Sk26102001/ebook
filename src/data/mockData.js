@@ -1809,6 +1809,47 @@ export const initialHomepageContent = {
     'ebk-126',
   ],
   bestSellerBookIds: ['ebk-104', 'ebk-106', 'ebk-101', 'ebk-107', 'ebk-102', 'ebk-103'],
+  bundleTitle: 'Print, Draw & Color Happy Cartoon Adventures at Home!',
+  bundleDescription:
+    'Every book on Educational Downloadable Ebook comes in crisp downloadable PDF form — ready for crayons, markers, colored pencils, or tablet drawing apps whenever creative inspiration strikes.',
+  bundlePdfName: 'Kids-Super-Coloring-Activity-Mega-Bundle.pdf',
+  bundlePdfSize: '4.85 MB',
+  bundlePdfUrl: '',
+  bundleBookIds: ['ebk-101', 'ebk-102', 'ebk-104', 'ebk-106'],
+  pdfBundles: [
+    {
+      id: 'bnd-101',
+      title: 'Print, Draw & Color Happy Cartoon Adventures at Home!',
+      description:
+        'Every book on Educational Downloadable Ebook comes in crisp downloadable PDF form — ready for crayons, markers, colored pencils, or tablet drawing apps whenever creative inspiration strikes.',
+      badge: 'MEGA BUNDLE • 45% OFF',
+      price: 599,
+      originalPrice: 1096,
+      pdfName: 'Kids-Super-Coloring-Activity-Mega-Bundle.pdf',
+      pdfSize: '4.85 MB',
+      pdfUrl: '',
+      bookIds: ['ebk-101', 'ebk-102', 'ebk-104', 'ebk-106'],
+      isActive: true,
+      downloads: 412,
+      createdAt: '2026-11-10T10:00:00Z',
+    },
+    {
+      id: 'bnd-102',
+      title: 'Dino, Space & Unicorn Coloring 3-Pack PDF Bundle',
+      description:
+        'Three kid-favorite printable coloring & activity e-books bundled together for weekend creative fun at home or in the classroom.',
+      badge: 'BESTSELLER PACK',
+      price: 399,
+      originalPrice: 697,
+      pdfName: 'Dino-Space-Unicorn-Coloring-3Pack.pdf',
+      pdfSize: '3.20 MB',
+      pdfUrl: '',
+      bookIds: ['ebk-107', 'ebk-109', 'ebk-111'],
+      isActive: true,
+      downloads: 238,
+      createdAt: '2026-11-18T14:30:00Z',
+    },
+  ],
   promoBanners: [
     {
       id: 'promo-1',
