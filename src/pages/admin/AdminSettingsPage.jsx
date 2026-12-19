@@ -80,16 +80,7 @@ export default function AdminSettingsPage() {
         </p>
       </div>
 
-      {/* Security Notice */}
-      <div className="rounded-2xl bg-amber-50 border border-amber-200 p-4 flex items-start gap-3 text-xs text-amber-900">
-        <ShieldAlert className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
-        <div>
-          <p className="font-bold">Frontend Demonstration Mode</p>
-          <p className="mt-0.5 leading-relaxed">
-            Gateway and Cloudinary configuration screens are UI demonstrations only. Actual API secrets and private keys are never stored in browser <code>localStorage</code>.
-          </p>
-        </div>
-      </div>
+
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Settings Tab Nav */}
@@ -133,15 +124,7 @@ export default function AdminSettingsPage() {
                     className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm"
                   />
                 </div>
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1.5">Currency</label>
-                  <input
-                    type="text"
-                    value={form.currency}
-                    onChange={(e) => setForm({ ...form, currency: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm"
-                  />
-                </div>
+
                 <div className="sm:col-span-2">
                   <label className="block text-xs font-bold text-slate-700 mb-1.5">Tagline</label>
                   <input
@@ -345,7 +328,7 @@ export default function AdminSettingsPage() {
                 </div>
                 <div className="sm:col-span-2">
                   <label className="block text-xs font-bold text-slate-700 mb-1.5">
-                    New Admin Password (Demo UI)
+                    New Admin Password
                   </label>
                   <input
                     type="password"

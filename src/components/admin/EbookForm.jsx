@@ -8,6 +8,8 @@ import {
   X,
   Plus,
   Sparkles,
+  Video,
+  Play,
 } from 'lucide-react';
 import { useEbooks } from '../../context/EbookContext';
 import { useToast } from '../../context/ToastContext';
@@ -42,6 +44,14 @@ export default function EbookForm({ initialData = null, onSubmit, mode = 'create
 
   const [coverImage, setCoverImage] = useState(initialData?.coverImage || '');
   const [coverUploadProgress, setCoverUploadProgress] = useState(initialData?.coverImage ? 100 : 0);
+  const [previewImages, setPreviewImages] = useState(
+    Array.isArray(initialData?.previewImages) ? initialData.previewImages : []
+  );
+  const [subImageUrlInput, setSubImageUrlInput] = useState('');
+  const [previewVideos, setPreviewVideos] = useState(
+    Array.isArray(initialData?.previewVideos) ? initialData.previewVideos : []
+  );
+  const [videoUrlInput, setVideoUrlInput] = useState('');
 
   const [pdfFileName, setPdfFileName] = useState(initialData?.pdfFileName || '');
   const [pdfFileSize, setPdfFileSize] = useState(initialData?.pdfFileSize || '');
@@ -50,8 +60,6 @@ export default function EbookForm({ initialData = null, onSubmit, mode = 'create
   const [status, setStatus] = useState(initialData?.status || 'Published');
   const [isFeatured, setIsFeatured] = useState(Boolean(initialData?.isFeatured));
   const [isBestSeller, setIsBestSeller] = useState(Boolean(initialData?.isBestSeller));
-  const [seoTitle, setSeoTitle] = useState(initialData?.seoTitle || '');
-  const [seoDescription, setSeoDescription] = useState(initialData?.seoDescription || '');
 
   const [coverDragOver, setCoverDragOver] = useState(false);
   const [pdfDragOver, setPdfDragOver] = useState(false);
@@ -80,6 +88,60 @@ export default function EbookForm({ initialData = null, onSubmit, mode = 'create
         setter(current);
       }
     }, 120);
+  };
+
+  const handleSubImagesUpload = (fileList) => {
+    const files = Array.from(fileList || []).filter((f) => f.type.startsWith('image/'));
+    if (files.length === 0) {
+      toast.error('Please select valid PNG, JPG, or WEBP images.');
+      return;
+    }
+    files.forEach((file) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        if (typeof reader.result === 'string') {
+          setPreviewImages((prev) => [...prev, reader.result]);
+        }
+      };
+      reader.readAsDataURL(file);
+    });
+    toast.success(`Added ${files.length} sub-image${files.length > 1 ? 's' : ''}.`);
+  };
+
+  const handleAddSubImageUrl = () => {
+    const trimmed = subImageUrlInput.trim();
+    if (!trimmed) return;
+    setPreviewImages((prev) => [...prev, trimmed]);
+    setSubImageUrlInput('');
+    toast.success('Sub-image URL added.');
+  };
+
+  const handleAddVideoUrl = () => {
+    const trimmed = videoUrlInput.trim();
+    if (!trimmed) return;
+    setPreviewVideos((prev) => [...prev, trimmed]);
+    setVideoUrlInput('');
+    toast.success('Preview video added.');
+  };
+
+  const handleVideoFileUpload = (file) => {
+    if (!file) return;
+    if (!file.type.startsWith('video/')) {
+      toast.error('Please upload a valid MP4 or WebM video file.');
+      return;
+    }
+    if (file.size > 2 * 1024 * 1024) {
+      toast.error('For local browser storage, please upload videos under 2 MB or paste a YouTube/MP4 URL.');
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === 'string') {
+        setPreviewVideos((prev) => [...prev, reader.result]);
+        toast.success(`Video "${file.name}" attached.`);
+      }
+    };
+    reader.readAsDataURL(file);
   };
 
   const handleCoverFile = (file) => {
@@ -171,13 +233,15 @@ export default function EbookForm({ initialData = null, onSubmit, mode = 'create
           accent: '#E11D48',
           motif: 'prism',
         }),
+      previewImages,
+      previewVideos,
       pdfFileName: pdfFileName || `${slugify(title)}.pdf`,
       pdfFileSize: pdfFileSize || fileSize,
       status: targetStatus || status,
       isFeatured,
       isBestSeller,
-      seoTitle: seoTitle.trim() || `${title.trim()} | Educational Downloadable Ebook`,
-      seoDescription: seoDescription.trim() || shortDescription.trim(),
+      seoTitle: `${title.trim()} | Educational Downloadable Ebook`,
+      seoDescription: shortDescription.trim(),
     });
   };
 
@@ -197,16 +261,7 @@ export default function EbookForm({ initialData = null, onSubmit, mode = 'create
               className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-indigoPro-600"
             />
           </div>
-          <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1.5">Author Name *</label>
-            <input
-              type="text"
-              value={author}
-              onChange={(e) => setAuthor(e.target.value)}
-              placeholder="e.g. Vikram Kulkarni"
-              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-indigoPro-600"
-            />
-          </div>
+
 
           <div>
             <label className="block text-xs font-bold text-slate-700 mb-1.5">Category</label>
@@ -438,11 +493,10 @@ export default function EbookForm({ initialData = null, onSubmit, mode = 'create
                 setCoverDragOver(false);
                 handleCoverFile(e.dataTransfer.files?.[0]);
               }}
-              className={`border-2 border-dashed rounded-2xl p-5 text-center transition-colors ${
-                coverDragOver
+              className={`border-2 border-dashed rounded-2xl p-5 text-center transition-colors ${coverDragOver
                   ? 'border-indigoPro-600 bg-indigo-50/50'
                   : 'border-slate-300 bg-slate-50/60'
-              }`}
+                }`}
             >
               <div className="flex flex-col sm:flex-row items-center gap-4">
                 {coverImage ? (
@@ -512,11 +566,10 @@ export default function EbookForm({ initialData = null, onSubmit, mode = 'create
                 setPdfDragOver(false);
                 handlePdfFile(e.dataTransfer.files?.[0]);
               }}
-              className={`border-2 border-dashed rounded-2xl p-5 transition-colors ${
-                pdfDragOver
+              className={`border-2 border-dashed rounded-2xl p-5 transition-colors ${pdfDragOver
                   ? 'border-indigoPro-600 bg-indigo-50/50'
                   : 'border-slate-300 bg-slate-50/60'
-              }`}
+                }`}
             >
               <div className="flex items-center gap-4">
                 <div className="w-12 h-12 rounded-xl bg-rose-50 text-brand-600 flex items-center justify-center shrink-0">
@@ -566,11 +619,165 @@ export default function EbookForm({ initialData = null, onSubmit, mode = 'create
             </div>
           </div>
         </div>
+
+        {/* Sub-Images & Preview Videos */}
+        <div className="pt-4 border-t border-slate-100 grid grid-cols-1 lg:grid-cols-2 gap-6">
+          {/* Sub-Images */}
+          <div className="space-y-3">
+            <div className="flex items-center justify-between">
+              <label className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+                <ImageIcon className="w-4 h-4 text-indigoPro-600" />
+                Sub-Images Gallery ({previewImages.length})
+              </label>
+              <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigoPro-50 hover:bg-indigoPro-100 text-indigoPro-700 text-xs font-bold cursor-pointer">
+                <UploadCloud className="w-3.5 h-3.5" />
+                Upload Sub-Images
+                <input
+                  type="file"
+                  accept="image/*"
+                  multiple
+                  onChange={(e) => {
+                    handleSubImagesUpload(e.target.files);
+                    e.target.value = '';
+                  }}
+                  className="hidden"
+                />
+              </label>
+            </div>
+
+            <div className="flex gap-2">
+              <input
+                type="url"
+                value={subImageUrlInput}
+                onChange={(e) => setSubImageUrlInput(e.target.value)}
+                placeholder="Or paste sub-image URL..."
+                className="flex-1 px-3 py-2 rounded-xl border border-slate-200 text-xs"
+              />
+              <button
+                type="button"
+                onClick={handleAddSubImageUrl}
+                className="px-3 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold hover:bg-slate-800"
+              >
+                Add
+              </button>
+            </div>
+
+            {previewImages.length > 0 ? (
+              <div className="grid grid-cols-4 sm:grid-cols-5 gap-2.5">
+                {previewImages.map((imgSrc, idx) => (
+                  <div
+                    key={`${idx}-${imgSrc.slice(0, 24)}`}
+                    className="relative group aspect-[3/4] rounded-xl overflow-hidden border border-slate-200 bg-slate-50"
+                  >
+                    <img
+                      src={imgSrc}
+                      alt={`Sub-image ${idx + 1}`}
+                      className="w-full h-full object-cover"
+                    />
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setPreviewImages((prev) => prev.filter((_, i) => i !== idx))
+                      }
+                      aria-label={`Remove sub-image ${idx + 1}`}
+                      className="absolute top-1 right-1 w-5 h-5 rounded-full bg-red-600 text-white flex items-center justify-center opacity-90 hover:opacity-100 shadow-sm"
+                    >
+                      <X className="w-3 h-3" />
+                    </button>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <p className="text-[11px] text-slate-400">
+                No custom sub-images added yet. Upload images or paste URLs above.
+              </p>
+            )}
+          </div>
+
+          {/* Preview Videos */}
+          <div className="space-y-3">
+            <div className="flex items-center justify-between">
+              <label className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+                <Video className="w-4 h-4 text-red-600" />
+                Preview Videos ({previewVideos.length})
+              </label>
+              <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 text-xs font-bold cursor-pointer">
+                <UploadCloud className="w-3.5 h-3.5" />
+                Upload Video
+                <input
+                  type="file"
+                  accept="video/mp4,video/webm,video/*"
+                  onChange={(e) => {
+                    handleVideoFileUpload(e.target.files?.[0]);
+                    e.target.value = '';
+                  }}
+                  className="hidden"
+                />
+              </label>
+            </div>
+
+            <div className="flex gap-2">
+              <input
+                type="url"
+                value={videoUrlInput}
+                onChange={(e) => setVideoUrlInput(e.target.value)}
+                placeholder="Paste YouTube, Vimeo, or MP4 video URL..."
+                className="flex-1 px-3 py-2 rounded-xl border border-slate-200 text-xs"
+              />
+              <button
+                type="button"
+                onClick={handleAddVideoUrl}
+                className="px-3 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold hover:bg-slate-800"
+              >
+                Add
+              </button>
+            </div>
+
+            {previewVideos.length > 0 ? (
+              <div className="space-y-2">
+                {previewVideos.map((vid, idx) => {
+                  const vidUrl = typeof vid === 'string' ? vid : vid?.url || '';
+                  return (
+                    <div
+                      key={`${idx}-${vidUrl.slice(0, 24)}`}
+                      className="flex items-center justify-between gap-2 p-2.5 rounded-xl border border-slate-200 bg-slate-50"
+                    >
+                      <div className="flex items-center gap-2 min-w-0">
+                        <span className="w-7 h-7 rounded-lg bg-red-100 text-red-600 flex items-center justify-center shrink-0">
+                          <Play className="w-3.5 h-3.5 fill-current" />
+                        </span>
+                        <span className="text-xs font-medium text-slate-700 truncate">
+                          {vidUrl.startsWith('data:video')
+                            ? `Uploaded Video #${idx + 1}`
+                            : vidUrl}
+                        </span>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setPreviewVideos((prev) => prev.filter((_, i) => i !== idx))
+                        }
+                        aria-label={`Remove video ${idx + 1}`}
+                        className="p-1 text-red-600 hover:bg-red-50 rounded-lg shrink-0"
+                      >
+                        <X className="w-4 h-4" />
+                      </button>
+                    </div>
+                  );
+                })}
+              </div>
+            ) : (
+              <p className="text-[11px] text-slate-400">
+                No preview videos added yet. Add a YouTube/Vimeo/MP4 link or upload a short clip.
+              </p>
+            )}
+          </div>
+        </div>
       </section>
 
-      {/* 5. Publishing & SEO */}
+      {/* 5. Publishing */}
       <section className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-4">
-        <h2 className="text-base font-extrabold text-slate-900">5. Publishing &amp; SEO</h2>
+        <h2 className="text-base font-extrabold text-slate-900">5. Publishing</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div>
             <label className="block text-xs font-bold text-slate-700 mb-1.5">Status</label>
@@ -609,31 +816,6 @@ export default function EbookForm({ initialData = null, onSubmit, mode = 'create
               className="accent-indigoPro-600 w-4 h-4"
             />
           </label>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
-          <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1.5">SEO Title</label>
-            <input
-              type="text"
-              value={seoTitle}
-              onChange={(e) => setSeoTitle(e.target.value)}
-              placeholder="Meta title for search engines"
-              className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm"
-            />
-          </div>
-          <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1.5">
-              SEO Description
-            </label>
-            <input
-              type="text"
-              value={seoDescription}
-              onChange={(e) => setSeoDescription(e.target.value)}
-              placeholder="Meta description snippet"
-              className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm"
-            />
-          </div>
         </div>
       </section>
 

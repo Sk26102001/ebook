@@ -43,6 +43,7 @@ function buildInitialBundles(homepageContent) {
       pdfUrl: homepageContent?.bundlePdfUrl || '',
       bookIds: homepageContent?.bundleBookIds || [],
       isActive: true,
+      isBestseller: true,
       downloads: 0,
       createdAt: new Date().toISOString(),
     },
@@ -61,6 +62,7 @@ const EMPTY_FORM = {
   pdfUrl: '',
   bookIds: [],
   isActive: true,
+  isBestseller: true,
 };
 
 export default function AdminBundlePdfPage() {
@@ -168,6 +170,7 @@ export default function AdminBundlePdfPage() {
       pdfUrl: bundle.pdfUrl || '',
       bookIds: Array.isArray(bundle.bookIds) ? [...bundle.bookIds] : [],
       isActive: bundle.isActive !== false,
+      isBestseller: bundle.isBestseller !== false,
     });
     setBookSearch('');
     setModalOpen(true);
@@ -279,6 +282,7 @@ export default function AdminBundlePdfPage() {
       pdfUrl: form.pdfUrl,
       bookIds: form.bookIds,
       isActive: form.isActive,
+      isBestseller: form.isBestseller,
       downloads: editingId
         ? bundles.find((b) => b.id === editingId)?.downloads || 0
         : 0,
@@ -436,6 +440,11 @@ export default function AdminBundlePdfPage() {
                     >
                       {bundle.isActive ? 'Active' : 'Hidden'}
                     </span>
+                    {bundle.isBestseller !== false && (
+                      <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-red-600 text-white">
+                        Bestseller
+                      </span>
+                    )}
                     {bundle.badge && (
                       <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-red-50 text-red-700 border border-red-200">
                         {bundle.badge}
@@ -580,7 +589,7 @@ export default function AdminBundlePdfPage() {
               />
             </div>
 
-            <div className="flex items-end">
+            <div className="flex flex-col sm:flex-row gap-2.5 sm:items-end">
               <label className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 w-full cursor-pointer">
                 <input
                   type="checkbox"
@@ -589,7 +598,18 @@ export default function AdminBundlePdfPage() {
                   className="accent-indigo-600 w-4 h-4"
                 />
                 <span className="text-xs font-bold text-slate-700">
-                  Active &amp; Visible on Storefront
+                  Active on Storefront
+                </span>
+              </label>
+              <label className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-red-200 bg-red-50/50 w-full cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={form.isBestseller}
+                  onChange={(e) => setForm({ ...form, isBestseller: e.target.checked })}
+                  className="accent-red-600 w-4 h-4"
+                />
+                <span className="text-xs font-bold text-red-700">
+                  Bestseller Tag
                 </span>
               </label>
             </div>

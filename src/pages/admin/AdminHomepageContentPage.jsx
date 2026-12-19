@@ -127,12 +127,6 @@ export default function AdminHomepageContentPage() {
     toast.info('Slide removed. Save changes to update storefront.');
   };
 
-  const updatePromoBanner = (idx, key, value) => {
-    const banners = [...(draft.promoBanners || [])];
-    banners[idx] = { ...banners[idx], [key]: value };
-    setDraft({ ...draft, promoBanners: banners });
-  };
-
   const updateTestimonial = (idx, key, value) => {
     const list = [...(draft.testimonials || [])];
     list[idx] = { ...list[idx], [key]: value };
@@ -410,47 +404,6 @@ export default function AdminHomepageContentPage() {
           </div>
         </section>
       </div>
-
-      {/* Promotional Banners */}
-      <section className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-4">
-        <h2 className="text-base font-extrabold text-slate-900">Promotional Deal Banners</h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {(draft.promoBanners || []).map((banner, idx) => (
-            <div key={banner.id} className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-extrabold text-slate-700">Banner #{idx + 1}</span>
-                <label className="flex items-center gap-1.5 text-xs font-semibold cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={banner.isActive !== false}
-                    onChange={(e) => updatePromoBanner(idx, 'isActive', e.target.checked)}
-                    className="accent-indigoPro-600"
-                  />
-                  Active
-                </label>
-              </div>
-              <input
-                type="text"
-                value={banner.tag}
-                onChange={(e) => updatePromoBanner(idx, 'tag', e.target.value)}
-                className="w-full px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-bold"
-              />
-              <input
-                type="text"
-                value={banner.title}
-                onChange={(e) => updatePromoBanner(idx, 'title', e.target.value)}
-                className="w-full px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-bold"
-              />
-              <textarea
-                rows={2}
-                value={banner.subtitle}
-                onChange={(e) => updatePromoBanner(idx, 'subtitle', e.target.value)}
-                className="w-full px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-xs"
-              />
-            </div>
-          ))}
-        </div>
-      </section>
 
       {/* Testimonials */}
       <section className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-4">

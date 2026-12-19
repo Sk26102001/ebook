@@ -19,6 +19,7 @@ import {
   X,
   Star,
   Check,
+  Play,
 } from 'lucide-react';
 import { useEbooks } from '../../context/EbookContext';
 import { useCart } from '../../context/CartContext';
@@ -315,42 +316,60 @@ export default function EbookDetailsPage() {
               </>
             )}
 
-            <button
-              type="button"
-              onClick={() => setLightboxOpen(true)}
-              aria-label={`Zoom ${activePreview.label}`}
-              className="group relative w-full max-w-[220px] sm:max-w-full focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 rounded-2xl"
-            >
-              <div
-                className={`w-full aspect-[3/4] rounded-2xl overflow-hidden shadow-book bg-white transition-transform duration-200 group-hover:scale-[1.01] ${activePreview.isCover ? 'book-spine-effect' : ''
-                  }`}
-              >
-                <img
-                  src={activePreview.src}
-                  alt={activePreview.alt}
-                  className="w-full h-full object-cover"
-                />
+            {activePreview.type === 'video' ? (
+              <div className="w-full max-w-[220px] sm:max-w-full aspect-[3/4] rounded-2xl overflow-hidden shadow-book bg-slate-950">
+                {activePreview.videoKind === 'embed' ? (
+                  <iframe
+                    src={activePreview.src}
+                    title={activePreview.alt}
+                    className="w-full h-full border-0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                  />
+                ) : (
+                  <video
+                    src={activePreview.src}
+                    controls
+                    playsInline
+                    className="w-full h-full object-cover"
+                  />
+                )}
               </div>
-              <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-2 py-1 rounded-full bg-slate-900/70 text-white text-[10px] font-bold opacity-85 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
-                <ZoomIn className="w-3 h-3" />
-                Zoom
-              </span>
-            </button>
-
-            <div className="mt-1.5 sm:mt-2.5 inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full bg-white/90 border border-amber-200/80 text-[10px] sm:text-[11px] font-extrabold text-slate-700 shadow-2xs">
-              <span>{activePreview.label}</span>
-              {previewImages.length > 1 && (
-                <span className="text-cyan-700">
-                  • {safeImageIndex + 1}/{previewImages.length}
+            ) : (
+              <button
+                type="button"
+                onClick={() => setLightboxOpen(true)}
+                aria-label={`Zoom ${activePreview.label}`}
+                className="group relative w-full max-w-[220px] sm:max-w-full focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 rounded-2xl"
+              >
+                <div
+                  className={`w-full aspect-[3/4] rounded-2xl overflow-hidden shadow-book bg-white transition-transform duration-200 group-hover:scale-[1.01] ${activePreview.isCover ? 'book-spine-effect' : ''
+                    }`}
+                >
+                  <img
+                    src={activePreview.src}
+                    alt={activePreview.alt}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-2 py-1 rounded-full bg-slate-900/70 text-white text-[10px] font-bold opacity-85 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
+                  <ZoomIn className="w-3 h-3" />
+                  Zoom
                 </span>
-              )}
-            </div>
+              </button>
+            )}
+
+            {previewImages.length > 1 && (
+              <div className="mt-1.5 sm:mt-2.5 inline-flex items-center px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full bg-white/90 border border-amber-200/80 text-[10px] sm:text-[11px] font-extrabold text-cyan-700 shadow-2xs">
+                {safeImageIndex + 1} / {previewImages.length}
+              </div>
+            )}
           </div>
 
           {/* Clickable Preview Thumbnails Strip Below Main Image */}
           {previewImages.length > 1 && (
             <div
-              className="mt-2 sm:mt-2.5 w-full max-w-[300px] sm:max-w-sm grid grid-cols-4 gap-1.5 sm:gap-2.5"
+              className="mt-2 sm:mt-2.5 w-full max-w-[340px] sm:max-w-md grid grid-cols-6 gap-1.5 sm:gap-2"
               role="tablist"
               aria-label="Book preview thumbnails"
             >
@@ -362,26 +381,27 @@ export default function EbookDetailsPage() {
                     type="button"
                     role="tab"
                     aria-selected={isActive}
-                    aria-label={`View ${img.label}`}
+                    aria-label={`View image ${idx + 1}`}
                     onClick={() => setActiveImageIndex(idx)}
-                    className={`group flex flex-col items-center rounded-xl sm:rounded-2xl p-1 sm:p-1.5 bg-white border transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${isActive
+                    className={`group flex flex-col items-center rounded-xl p-1 bg-white border transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${isActive
                       ? 'border-black/80 shadow-sm'
                       : 'border-yellow-400 hover:border-yellow-500 opacity-85 hover:opacity-100'
                       }`}
                   >
-                    <div className="w-full aspect-[3/4] rounded-xl overflow-hidden bg-amber-50/50">
+                    <div className="relative w-full aspect-[3/4] rounded-lg overflow-hidden bg-amber-50/50">
                       <img
-                        src={img.src}
+                        src={img.thumbSrc || img.src}
                         alt={img.alt}
                         className="w-full h-full object-cover"
                       />
+                      {img.type === 'video' && (
+                        <span className="absolute inset-0 flex items-center justify-center bg-slate-900/35">
+                          <span className="w-6 h-6 rounded-full bg-red-600 text-white flex items-center justify-center shadow-sm">
+                            <Play className="w-3 h-3 fill-white ml-0.5" />
+                          </span>
+                        </span>
+                      )}
                     </div>
-                    <span
-                      className={`mt-1 text-[10px] font-extrabold leading-tight truncate max-w-full ${isActive ? 'text-black' : 'text-slate-600'
-                        }`}
-                    >
-                      {img.shortLabel || img.label}
-                    </span>
                   </button>
                 );
               })}
@@ -689,11 +709,29 @@ export default function EbookDetailsPage() {
                   </button>
                 )}
                 <div className="w-60 sm:w-80 max-h-[65dvh] aspect-[3/4] rounded-2xl overflow-hidden bg-white shadow-xl border border-yellow-400">
-                  <img
-                    src={activePreview.src}
-                    alt={activePreview.alt}
-                    className="w-full h-full object-cover"
-                  />
+                  {activePreview.type === 'video' ? (
+                    activePreview.videoKind === 'embed' ? (
+                      <iframe
+                        src={activePreview.src}
+                        title={activePreview.alt}
+                        className="w-full h-full border-0"
+                        allowFullScreen
+                      />
+                    ) : (
+                      <video
+                        src={activePreview.src}
+                        controls
+                        playsInline
+                        className="w-full h-full object-cover"
+                      />
+                    )
+                  ) : (
+                    <img
+                      src={activePreview.src}
+                      alt={activePreview.alt}
+                      className="w-full h-full object-cover"
+                    />
+                  )}
                 </div>
                 {previewImages.length > 1 && (
                   <button
@@ -715,12 +753,17 @@ export default function EbookDetailsPage() {
                       type="button"
                       onClick={() => setActiveImageIndex(idx)}
                       aria-label={`Select ${img.label}`}
-                      className={`w-12 aspect-[3/4] rounded-xl overflow-hidden border shrink-0 transition-all ${idx === safeImageIndex
+                      className={`relative w-12 aspect-[3/4] rounded-xl overflow-hidden border shrink-0 transition-all ${idx === safeImageIndex
                         ? 'border-black/80 scale-105'
                         : 'border-yellow-400 opacity-75 hover:opacity-100'
                         }`}
                     >
-                      <img src={img.src} alt={img.alt} className="w-full h-full object-cover" />
+                      <img src={img.thumbSrc || img.src} alt={img.alt} className="w-full h-full object-cover" />
+                      {img.type === 'video' && (
+                        <span className="absolute inset-0 flex items-center justify-center bg-slate-900/35">
+                          <Play className="w-3.5 h-3.5 fill-white text-white" />
+                        </span>
+                      )}
                     </button>
                   ))}
                 </div>

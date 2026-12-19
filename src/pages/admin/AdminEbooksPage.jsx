@@ -162,7 +162,7 @@ export default function AdminEbooksPage() {
             <thead className="bg-slate-50 text-xs text-slate-500 uppercase border-b border-slate-200">
               <tr>
                 <th className="px-5 py-3.5 font-bold">Book Cover &amp; Title</th>
-                <th className="px-5 py-3.5 font-bold">Author</th>
+
                 <th className="px-5 py-3.5 font-bold">Category</th>
                 <th className="px-5 py-3.5 font-bold">Price</th>
                 <th className="px-5 py-3.5 font-bold">Sales</th>
@@ -191,7 +191,7 @@ export default function AdminEbooksPage() {
                       </div>
                     </div>
                   </td>
-                  <td className="px-5 py-3.5 text-slate-700 whitespace-nowrap">{book.author}</td>
+
                   <td className="px-5 py-3.5 text-slate-600 whitespace-nowrap">
                     {book.category}
                   </td>
@@ -219,8 +219,7 @@ export default function AdminEbooksPage() {
                         onClick={() => {
                           toggleEbookStatus(book.id);
                           toast.info(
-                            `"${book.title}" is now ${
-                              book.status === 'Published' ? 'Draft' : 'Published'
+                            `"${book.title}" is now ${book.status === 'Published' ? 'Draft' : 'Published'
                             }.`
                           );
                         }}

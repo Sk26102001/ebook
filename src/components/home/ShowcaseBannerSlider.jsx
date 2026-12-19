@@ -94,10 +94,10 @@ export default function ShowcaseBannerSlider() {
 
                 <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-slate-950/40 to-transparent z-[1]" />
 
-                <span className="absolute top-3.5 left-3.5 z-10 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/95 border border-amber-200 text-amber-900 text-xs font-extrabold shadow-sm pointer-events-none">
+                {/* <span className="absolute top-3.5 left-3.5 z-10 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/95 border border-amber-200 text-amber-900 text-xs font-extrabold shadow-sm pointer-events-none">
                   <Palette className="w-3.5 h-3.5 text-brand-600" />
                   {slide.badgeTop}
-                </span>
+                </span> */}
 
                 <span className="hidden sm:inline-flex absolute bottom-3.5 right-4 z-10 items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-cyan-600/95 text-white text-xs font-extrabold shadow-sm pointer-events-none">
                   <Sparkles className="w-3.5 h-3.5 text-amber-300" />

@@ -22,6 +22,7 @@ import TestimonialScroller from '../../components/home/TestimonialScroller';
 import { useToast } from '../../context/ToastContext';
 import BookCard from '../../components/ebooks/BookCard';
 import Pagination from '../../components/common/Pagination';
+import { formatPrice } from '../../utils/formatters';
 
 const HOME_SECTION_PAGE_SIZE = 10;
 
@@ -150,8 +151,8 @@ export default function HomePage() {
       customBundleBooks.length > 0
         ? customBundleBooks
         : bestSellerBooks.length > 0
-        ? bestSellerBooks
-        : publishedEbooks.slice(0, 4);
+          ? bestSellerBooks
+          : publishedEbooks.slice(0, 4);
     bundleBooks.forEach((book) => {
       if (!isInCart(book.id)) {
         addToCart(book.id);
@@ -343,11 +344,20 @@ export default function HomePage() {
           badgeClassName="bg-red-600 border-red-600 text-white shadow-2xs"
           ctaClassName="border-amber-200 bg-amber-50/70 text-amber-700 hover:bg-amber-100/80 hover:border-amber-300 hover:text-amber-800"
         />
-        <div className="rounded-3xl bg-white border border-yellow-400 shadow-card overflow-hidden">
-          <ShowcaseBannerSlider />
+        <div className="rounded-3xl bg-white border border-red-500 shadow-card overflow-hidden">
+          <div className="relative">
+            <ShowcaseBannerSlider />
+            {(activeBundle?.isBestseller ?? true) && (
+              <span className="absolute top-3 left-3 sm:top-4 sm:left-4 z-10 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-600 text-white text-[11px] sm:text-xs font-extrabold uppercase tracking-wider shadow-md">
+
+                Bestseller
+              </span>
+            )}
+          </div>
 
           <div className="p-5 sm:p-8 lg:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-5 sm:gap-6">
             <div className="max-w-3xl space-y-3">
+
               <h1 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-900 leading-tight">
                 {activeBundle?.title ||
                   homepageContent.bundleTitle ||
@@ -358,6 +368,16 @@ export default function HomePage() {
                   homepageContent.bundleDescription ||
                   'Every book on Educational Downloadable Ebook comes in crisp downloadable PDF form — ready for crayons, markers, colored pencils, or tablet drawing apps whenever creative inspiration strikes.'}
               </p>
+              <div className="flex flex-wrap items-baseline gap-2.5 pt-1">
+                <span className="text-2xl sm:text-3xl font-extrabold text-slate-900">
+                  {formatPrice(activeBundle?.price ?? 599)}
+                </span>
+                {(activeBundle?.originalPrice ?? 1096) > (activeBundle?.price ?? 599) && (
+                  <span className="text-sm sm:text-base font-semibold text-slate-400 line-through">
+                    {formatPrice(activeBundle?.originalPrice ?? 1096)}
+                  </span>
+                )}
+              </div>
             </div>
 
             <div className="shrink-0 flex justify-center lg:justify-end">
@@ -376,12 +396,11 @@ export default function HomePage() {
 
 
 
-      {/* 4. PROMOTIONAL BANNERS */}
-      {activePromoBanners.length > 0 && (
+      {/* 4. SHOP BY CATEGORY */}
+      {activeCategories.length > 0 && (
         <section className="w-full pt-14">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <SectionHeader
-              // badgeText="Bundle & Save Deals"
               BadgeIcon={Tag}
               badgeClassName="bg-amber-100 border-amber-200 text-amber-800"
               title="Shop By Category"
@@ -391,7 +410,21 @@ export default function HomePage() {
             />
           </div>
 
-          <PromoBannerScroller banners={activePromoBanners} promoGradients={PROMO_GRADIENTS} />
+          <PromoBannerScroller
+            banners={activeCategories.map((cat, idx) => ({
+              id: cat.id,
+              title: cat.name,
+              subtitle: cat.description,
+              badgeText: cat.badgeText || '',
+              ctaLink: `/ebooks?category=${cat.id}`,
+              accentColor:
+                cat.accentColor || ['rose', 'indigo', 'emerald', 'amber'][idx % 4],
+              mediaType: cat.mediaType || (cat.videoUrl ? 'video' : 'image'),
+              image: cat.image,
+              videoUrl: cat.videoUrl || '',
+            }))}
+            promoGradients={PROMO_GRADIENTS}
+          />
         </section>
       )}
 

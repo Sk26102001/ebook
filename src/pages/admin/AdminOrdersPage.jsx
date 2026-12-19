@@ -71,11 +71,10 @@ export default function AdminOrdersPage() {
                 setStatusFilter(tab.id);
                 setPage(1);
               }}
-              className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-colors ${
-                statusFilter === tab.id
+              className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-colors ${statusFilter === tab.id
                   ? 'bg-indigoPro-600 text-white shadow-xs'
                   : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50'
-              }`}
+                }`}
             >
               {tab.label}
             </button>
@@ -107,7 +106,7 @@ export default function AdminOrdersPage() {
                 <th className="px-5 py-3.5 font-bold">Customer</th>
                 <th className="px-5 py-3.5 font-bold">Purchased E-Books</th>
                 <th className="px-5 py-3.5 font-bold">Amount</th>
-                <th className="px-5 py-3.5 font-bold">Payment Method</th>
+
                 <th className="px-5 py-3.5 font-bold">Status</th>
                 <th className="px-5 py-3.5 font-bold">Date</th>
                 <th className="px-5 py-3.5 font-bold text-right">Actions</th>
@@ -135,9 +134,7 @@ export default function AdminOrdersPage() {
                   <td className="px-5 py-4 font-extrabold text-slate-900 whitespace-nowrap">
                     {formatPrice(order.totalAmount)}
                   </td>
-                  <td className="px-5 py-4 text-xs text-slate-600 whitespace-nowrap">
-                    {order.paymentMethod}
-                  </td>
+
                   <td className="px-5 py-4 whitespace-nowrap">
                     <StatusBadge status={order.paymentStatus} />
                   </td>
@@ -260,11 +257,10 @@ export default function AdminOrdersPage() {
                             `Download access ${ent.accessEnabled ? 'disabled' : 'enabled'} for ${ent.bookTitle}.`
                           );
                         }}
-                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-bold ${
-                          ent.accessEnabled
+                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-bold ${ent.accessEnabled
                             ? 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100'
                             : 'bg-rose-50 text-rose-700 hover:bg-rose-100'
-                        }`}
+                          }`}
                       >
                         {ent.accessEnabled ? (
                           <>

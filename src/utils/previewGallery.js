@@ -247,20 +247,63 @@ function generateInsideSpreadSvg(book) {
   return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
 }
 
+function parseVideoEntry(raw, fallbackThumb) {
+  const url = typeof raw === 'string' ? raw.trim() : raw?.url?.trim() || '';
+  if (!url) return null;
+
+  const ytMatch = url.match(
+    /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/
+  );
+  if (ytMatch) {
+    const vid = ytMatch[1];
+    return {
+      kind: 'embed',
+      src: `https://www.youtube.com/embed/${vid}`,
+      thumbSrc: `https://img.youtube.com/vi/${vid}/hqdefault.jpg`,
+    };
+  }
+
+  const vimeoMatch = url.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+  if (vimeoMatch) {
+    return {
+      kind: 'embed',
+      src: `https://player.vimeo.com/video/${vimeoMatch[1]}`,
+      thumbSrc: fallbackThumb || '',
+    };
+  }
+
+  return {
+    kind: 'video',
+    src: url,
+    thumbSrc: fallbackThumb || '',
+  };
+}
+
 /**
- * Returns a deduplicated list of showcase + preview images for EbookDetailsPage.
+ * Returns a deduplicated list of showcase + preview images & videos for EbookDetailsPage.
  */
 export function getBookPreviewImages(book) {
   if (!book) return [];
 
-  const sceneCandidates = SCENE_IMAGE_BY_CATEGORY[book.categoryId] || [kidsDrawingImg, heroBanner1Img];
-  const sceneSrc = sceneCandidates.find((src) => src && src !== book.coverImage) || kidsDrawingImg;
+  const sceneCandidates = [
+    ...(SCENE_IMAGE_BY_CATEGORY[book.categoryId] || []),
+    kidsDrawingImg,
+    heroBanner1Img,
+    heroBanner2Img,
+    heroBanner3Img,
+  ].filter((src) => src && src !== book.coverImage);
+
+  const uniqueScenes = Array.from(new Set(sceneCandidates));
+  const sceneSrc = uniqueScenes[0] || kidsDrawingImg;
+  const sceneSrc2 = uniqueScenes[1] || heroBanner2Img;
+  const sceneSrc3 = uniqueScenes[2] || heroBanner3Img;
 
   const customExtras = Array.isArray(book.previewImages)
     ? book.previewImages
         .filter((src) => typeof src === 'string' && src.trim() && src !== book.coverImage)
         .map((src, idx) => ({
           id: `custom-${idx}`,
+          type: 'image',
           src,
           alt: `${book.title} preview ${idx + 2}`,
           label: `Preview ${idx + 2}`,
@@ -269,9 +312,30 @@ export function getBookPreviewImages(book) {
         }))
     : [];
 
+  const customVideos = Array.isArray(book.previewVideos)
+    ? book.previewVideos
+        .map((v, idx) => {
+          const parsed = parseVideoEntry(v, book.coverImage);
+          if (!parsed) return null;
+          return {
+            id: `video-${idx}`,
+            type: 'video',
+            videoKind: parsed.kind,
+            src: parsed.src,
+            thumbSrc: parsed.thumbSrc || book.coverImage,
+            alt: `${book.title} video preview ${idx + 1}`,
+            label: `Video ${idx + 1}`,
+            shortLabel: `Video`,
+            isCover: false,
+          };
+        })
+        .filter(Boolean)
+    : [];
+
   const baseGallery = [
     {
       id: 'cover',
+      type: 'image',
       src: book.coverImage,
       alt: `${book.title} front cover`,
       label: 'Front Cover',
@@ -279,8 +343,10 @@ export function getBookPreviewImages(book) {
       isCover: true,
     },
     ...customExtras,
+    ...customVideos,
     {
       id: 'coloring-sample',
+      type: 'image',
       src: generateColoringSampleSvg(book),
       alt: `${book.title} printable coloring sheet sample`,
       label: 'Coloring Page',
@@ -289,6 +355,7 @@ export function getBookPreviewImages(book) {
     },
     {
       id: 'inside-spread',
+      type: 'image',
       src: generateInsideSpreadSvg(book),
       alt: `${book.title} inside chapters and activity preview`,
       label: 'Inside Pages',
@@ -297,18 +364,38 @@ export function getBookPreviewImages(book) {
     },
     {
       id: 'activity-scene',
+      type: 'image',
       src: sceneSrc,
       alt: `${book.title} kids creative activity preview`,
-      label: 'Activity Scene',
-      shortLabel: 'Scene',
+      label: 'Preview 4',
+      shortLabel: '4',
+      isCover: false,
+    },
+    {
+      id: 'activity-scene-2',
+      type: 'image',
+      src: sceneSrc2,
+      alt: `${book.title} printable page preview 5`,
+      label: 'Preview 5',
+      shortLabel: '5',
+      isCover: false,
+    },
+    {
+      id: 'activity-scene-3',
+      type: 'image',
+      src: sceneSrc3,
+      alt: `${book.title} printable page preview 6`,
+      label: 'Preview 6',
+      shortLabel: '6',
       isCover: false,
     },
   ];
 
   const seen = new Set();
   return baseGallery.filter((item) => {
-    if (!item.src || seen.has(item.src)) return false;
-    seen.add(item.src);
+    const key = `${item.type}:${item.src}`;
+    if (!item.src || seen.has(key)) return false;
+    seen.add(key);
     return true;
   });
 }

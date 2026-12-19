@@ -7,6 +7,8 @@ import {
   ToggleLeft,
   ToggleRight,
   X,
+  Image as ImageIcon,
+  Video,
 } from 'lucide-react';
 import { useEbooks } from '../../context/EbookContext';
 import { useToast } from '../../context/ToastContext';
@@ -33,6 +35,10 @@ export default function AdminCategoriesPage() {
   const [name, setName] = useState('');
   const [description, setDescription] = useState('');
   const [image, setImage] = useState('');
+  const [mediaType, setMediaType] = useState('image');
+  const [videoUrl, setVideoUrl] = useState('');
+  const [badgeText, setBadgeText] = useState('');
+  const [accentColor, setAccentColor] = useState('rose');
   const [subcategories, setSubcategories] = useState([]);
   const [subInput, setSubInput] = useState('');
   const [isActive, setIsActive] = useState(true);
@@ -42,6 +48,10 @@ export default function AdminCategoriesPage() {
     setName('');
     setDescription('');
     setImage('');
+    setMediaType('image');
+    setVideoUrl('');
+    setBadgeText('');
+    setAccentColor('rose');
     setSubcategories([]);
     setIsActive(true);
     setModalOpen(true);
@@ -52,6 +62,10 @@ export default function AdminCategoriesPage() {
     setName(cat.name);
     setDescription(cat.description || '');
     setImage(cat.image || '');
+    setMediaType(cat.mediaType || (cat.videoUrl ? 'video' : 'image'));
+    setVideoUrl(cat.videoUrl || '');
+    setBadgeText(cat.badgeText || '');
+    setAccentColor(cat.accentColor || 'rose');
     setSubcategories(cat.subcategories || []);
     setIsActive(cat.isActive);
     setModalOpen(true);
@@ -65,7 +79,26 @@ export default function AdminCategoriesPage() {
     const reader = new FileReader();
     reader.onload = () => {
       setImage(reader.result);
+      setMediaType('image');
       toast.success('Category banner image loaded.');
+    };
+    reader.readAsDataURL(file);
+  };
+
+  const handleVideoUpload = (file) => {
+    if (!file || !file.type.startsWith('video/')) {
+      toast.error('Please select a valid MP4 or WebM video file.');
+      return;
+    }
+    if (file.size > 2 * 1024 * 1024) {
+      toast.error('Please upload videos under 2 MB or paste a YouTube/Vimeo/MP4 URL.');
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      setVideoUrl(reader.result);
+      setMediaType('video');
+      toast.success('Category video clip loaded.');
     };
     reader.readAsDataURL(file);
   };
@@ -98,6 +131,10 @@ export default function AdminCategoriesPage() {
         name: name.trim(),
         description: description.trim(),
         image: finalImage,
+        mediaType,
+        videoUrl: videoUrl.trim(),
+        badgeText: badgeText.trim(),
+        accentColor,
         subcategories,
         isActive,
       });
@@ -107,6 +144,10 @@ export default function AdminCategoriesPage() {
         name: name.trim(),
         description: description.trim(),
         image: finalImage,
+        mediaType,
+        videoUrl: videoUrl.trim(),
+        badgeText: badgeText.trim(),
+        accentColor,
         subcategories,
         isActive,
       });
@@ -144,6 +185,12 @@ export default function AdminCategoriesPage() {
             >
               <div className="h-32 bg-slate-100 relative overflow-hidden">
                 <img src={cat.image} alt={cat.name} className="w-full h-full object-cover" />
+                {cat.mediaType === 'video' && cat.videoUrl && (
+                  <span className="absolute top-3 left-3 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-red-600 text-white text-[10px] font-bold shadow-xs">
+                    <Video className="w-3 h-3" />
+                    Video
+                  </span>
+                )}
                 <div className="absolute top-3 right-3">
                   <StatusBadge status={cat.isActive ? 'Active' : 'Inactive'} />
                 </div>
@@ -249,24 +296,113 @@ export default function AdminCategoriesPage() {
             />
           </div>
 
-          <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1.5">
-              Category Image
+          <div className="space-y-3">
+            <label className="block text-xs font-bold text-slate-700">
+              Category Media (Image or Video for Shop By Category)
             </label>
-            <div className="flex items-center gap-3">
-              {image && (
-                <img src={image} alt="Preview" className="w-20 h-14 object-cover rounded-lg border" />
-              )}
-              <label className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-bold cursor-pointer">
-                <UploadCloud className="w-4 h-4" />
-                Upload Image
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setMediaType('image')}
+                className={`flex-1 inline-flex items-center justify-center gap-1.5 py-2 rounded-xl text-xs font-bold border transition-colors ${
+                  mediaType === 'image'
+                    ? 'bg-slate-900 text-white border-slate-900'
+                    : 'bg-white text-slate-600 border-slate-200'
+                }`}
+              >
+                <ImageIcon className="w-3.5 h-3.5" />
+                Image
+              </button>
+              <button
+                type="button"
+                onClick={() => setMediaType('video')}
+                className={`flex-1 inline-flex items-center justify-center gap-1.5 py-2 rounded-xl text-xs font-bold border transition-colors ${
+                  mediaType === 'video'
+                    ? 'bg-red-600 text-white border-red-600'
+                    : 'bg-white text-slate-600 border-slate-200'
+                }`}
+              >
+                <Video className="w-3.5 h-3.5" />
+                Video
+              </button>
+            </div>
+
+            {mediaType === 'video' ? (
+              <div className="space-y-2 p-3 rounded-xl bg-slate-50 border border-slate-200">
                 <input
-                  type="file"
-                  accept="image/*"
-                  onChange={(e) => handleImageUpload(e.target.files?.[0])}
-                  className="hidden"
+                  type="url"
+                  value={videoUrl}
+                  onChange={(e) => setVideoUrl(e.target.value)}
+                  placeholder="Paste YouTube, Vimeo, or MP4 video URL..."
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs"
                 />
+                <label className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 text-xs font-bold cursor-pointer">
+                  <UploadCloud className="w-4 h-4" />
+                  Upload Video Clip
+                  <input
+                    type="file"
+                    accept="video/mp4,video/webm,video/*"
+                    onChange={(e) => {
+                      handleVideoUpload(e.target.files?.[0]);
+                      e.target.value = '';
+                    }}
+                    className="hidden"
+                  />
+                </label>
+              </div>
+            ) : (
+              <div className="flex flex-wrap items-center gap-3">
+                {image && (
+                  <img src={image} alt="Preview" className="w-20 h-14 object-cover rounded-lg border" />
+                )}
+                <input
+                  type="url"
+                  value={typeof image === 'string' && !image.startsWith('data:') ? image : ''}
+                  onChange={(e) => setImage(e.target.value)}
+                  placeholder="Or paste image URL..."
+                  className="flex-1 min-w-[160px] px-3 py-2 rounded-xl border border-slate-200 text-xs"
+                />
+                <label className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-bold cursor-pointer">
+                  <UploadCloud className="w-4 h-4" />
+                  Upload Image
+                  <input
+                    type="file"
+                    accept="image/*"
+                    onChange={(e) => handleImageUpload(e.target.files?.[0])}
+                    className="hidden"
+                  />
+                </label>
+              </div>
+            )}
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                Badge Text (Optional)
               </label>
+              <input
+                type="text"
+                value={badgeText}
+                onChange={(e) => setBadgeText(e.target.value)}
+                placeholder="e.g. Starting ₹149"
+                className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                Card Color Theme
+              </label>
+              <select
+                value={accentColor}
+                onChange={(e) => setAccentColor(e.target.value)}
+                className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs bg-white font-semibold"
+              >
+                <option value="rose">Rose Theme</option>
+                <option value="indigo">Blue Theme</option>
+                <option value="emerald">Emerald Theme</option>
+                <option value="amber">Amber Theme</option>
+              </select>
             </div>
           </div>
 
